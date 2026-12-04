@@ -1,5 +1,7 @@
 # Thinking Harness
 
+**[Semana 12 · Objetivos y variables](academic/doc-0009-objectives-and-variables.md)** · Matriz propuesta, evidencia del piloto y alcance del siguiente experimento.
+
 **Automejora del prompt · Semana 8**
 
 **[Notebook en GitHub](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb)** · Caso, prompts y resultados de Qwen3 8B y GPT-4o mini.
