@@ -1,6 +1,12 @@
 # Thinking Harness
 
-Buscamos que un sistema pueda construir y mejorar el harness de un agente a partir de un caso y sus reglas. El harness organiza las instrucciones, las herramientas y las llamadas al modelo. La idea es reducir el tiempo de construir agentes. En la primera prueba medimos si ajustar las instrucciones y el flujo reduce los tokens sin perder calidad.
+Se busca que un sistema pueda construir y mejorar el harness de un agente a partir de un caso de uso y sus reglas. El harness es el software que rodea al modelo de lenguaje (LLM) y lo conecta con datos y herramientas para ejecutar tareas.
+
+$$
+\text{Agente} \approx \text{harness} + \text{LLM}
+$$
+
+La idea es reducir el tiempo de construcción de agentes. En la primera prueba medimos si ajustar las instrucciones y el flujo reduce los tokens sin perder calidad.
 
 ```mermaid
 ---
@@ -9,7 +15,7 @@ config:
     htmlLabels: false
 ---
 flowchart LR
-    A["Caso y reglas"] --> B["Proponer un harness"]
+    A["Caso de uso y reglas"] --> B["Proponer un harness"]
     B --> C["Ejecutar casos de validación"]
     C --> D{"¿Cumple calidad y ahorra tokens?"}
     D -->|Sí| E["Conservar la configuración"]

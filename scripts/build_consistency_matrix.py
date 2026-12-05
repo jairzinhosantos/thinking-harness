@@ -40,8 +40,8 @@ def register_fonts(directory=None):
 def math_text(value):
     value = value.replace(r'\widehat', '').replace(r'\mathbf', '').strip()
     value = re.sub(r'\\mathrm\{([^}]+)\}', r'\1', value)
-    for raw, cooked in [(r'\Delta', 'Δ'), (r'\rho', 'ρ'), (r'\ge', '≥'),
-                        (r'\le', '≤'), (r'\in', '∈'), (r'\{', '{'), (r'\}', '}')]:
+    for raw, cooked in [(r'\Delta', 'Δ'), (r'\rho', 'ρ'), (r'\geq', '≥'), (r'\ge', '≥'),
+                        (r'\leq', '≤'), (r'\le', '≤'), (r'\in', '∈'), (r'\{', '{'), (r'\}', '}')]:
         value = value.replace(raw, cooked)
     value = escape(value)
     value = re.sub(r'_\{([^}]+)\}', r'<sub>\1</sub>', value)
@@ -63,7 +63,7 @@ def build(font_dir=None):
     document = SOURCE.read_text()
     rows = [line.split('|')[1:-1] for line in document.splitlines()
             if line.startswith(('| **PG**', '| **PE1**', '| **PE2**'))]
-    if len(rows) != 3 or any(len(row) != 5 for row in rows):
+    if len(rows) != 3 or any(len(row) != 6 for row in rows):
         raise ValueError('Expected general objective and two specific objectives in the README')
     navy = colors.HexColor('#203348')
     burgundy = colors.HexColor('#7F3440')
@@ -80,13 +80,13 @@ def build(font_dir=None):
     story = [Paragraph('THINKING HARNESS  /  PROYECTO DE TESIS II', label), Spacer(1, 5),
              Paragraph('Matriz de consistencia', heading),
              Paragraph('Automejora de harnesses agénticos con modelos de pesos abiertos', title), Spacer(1, 8)]
-    summary = ('**Problema.**', '**Decisión correcta.**', '**Restricciones críticas.**', '**Calidad requerida.**')
+    summary = ('**Problema.**', '**Decisión correcta.**', '**Restricciones críticas.**', '**Calidad requerida.**', '**Símbolos.**')
     paragraphs = [next(line for line in document.splitlines() if line.startswith(prefix))
                   for prefix in summary]
     story += [Paragraph(rich(paragraphs[0]), style), Spacer(1, 8)]
-    cells = [[Paragraph(x, th) for x in ['Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Cómo se comprueba']]]
+    cells = [[Paragraph(x, th) for x in ['Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Cómo se comprueba', 'Fórmula']]]
     cells += [[Paragraph(rich(value.strip()), style) for value in row] for row in rows]
-    table = Table(cells, colWidths=[109, 160, 155, 107, usable - 531], repeatRows=1)
+    table = Table(cells, colWidths=[101, 136, 137, 102, usable - 601, 125], repeatRows=1)
     table.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), navy), ('VALIGN', (0, 0), (-1, -1), 'TOP'),
         ('LEFTPADDING', (0, 0), (-1, -1), 7), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
