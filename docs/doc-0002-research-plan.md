@@ -2,7 +2,7 @@
 id: doc-0002
 title: "Plan de investigación"
 status: in-review
-revision: 24
+revision: 25
 created: 2026-09-29
 updated: 2026-12-04
 ---
@@ -24,7 +24,7 @@ Se propone adaptar [DSRM](https://doi.org/10.2753/MIS0742-1222240302) para const
 Mantener una lectura profunda y una tarea técnica en curso. El
 [modelo operativo](operating-model.md) define el flujo; el [Project](project-links.md),
 el estado de tareas. La [métrica de progreso](designs/doc-0004-progress-and-hitl.md)
-sigue pendiente. El [piloto multiagente](designs/doc-0003-agentic-development-strategy.md)
+sigue pendiente. El [prueba con varios agentes](designs/doc-0003-agentic-development-strategy.md)
 requiere una decisión posterior.
 
 Esta revisión integra la motivación de doc-0001, retirado sin reutilizar su ID.

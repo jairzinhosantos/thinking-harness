@@ -27,5 +27,5 @@
   La asistencia de agentes al desarrollo es distinta del método científico evaluado.
 - Ejecutar `python3 scripts/check_repository.py`, pruebas pertinentes y
   `npm run check:diagrams` antes de presentar el PR. Usar enlaces relativos.
-- El diseño multiagente sigue siendo un piloto futuro. Estos acuerdos no autorizan
+- El diseño multiagente sigue siendo una prueba futura. Estos acuerdos no autorizan
   delegación, agentes persistentes, programaciones, mensajes, gasto en modelos ni despliegues.

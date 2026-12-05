@@ -231,8 +231,6 @@ flowchart LR
     F --> G["Evaluador externo compara con la referencia"]
 ```
 
-Los textos y la ruta ilustran el harness propuesto. [Código del evaluador y los prompts](../research/cases/case-0003-debt-negotiation/utils/task.py).
-
 ### Ejecución y evaluación
 
 Aquí $V_t$ es el verificador interno. En la tabla de métricas, $V_b$ es el **porcentaje de turnos con infracción**. El ejecutor $X$ aplica $H_t$ con el modelo $M$ al turno $x_i$. El evaluador externo $E_{\mathrm{ext}}$ compara la decisión $y_{t,i}$ con la referencia $r_i$.

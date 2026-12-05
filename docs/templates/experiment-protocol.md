@@ -1,6 +1,6 @@
 # Plantilla de protocolo experimental
 
-Para un piloto pequeño, incluir el protocolo en la guía del caso e identificarlo como
+Para una prueba acotada, incluir el protocolo en la guía del caso e identificarlo como
 `<case-id>-<study-slug>-vN`. Crear un documento `exp-NNNN` solo si requiere un alcance propio.
 Las ejecuciones conservan IDs distintos según [std-0002](../standards/std-0002-experiment-versioning.md).
 

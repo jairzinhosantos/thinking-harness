@@ -2,9 +2,9 @@
 id: dec-0008
 title: "Español principal y notas de investigación"
 status: in-review
-revision: 1
+revision: 2
 created: 2026-10-17
-updated: 2026-10-17
+updated: 2026-12-04
 ---
 
 # Español principal y notas de investigación
@@ -33,7 +33,7 @@ las decisiones históricas se conservan con esa aclaración.
 
 No cambia el objetivo experimental, prompts, configuración, evaluador ni resultados registrados.
 El cambio de ruta de la guía solo actualiza dónde se lee el mismo objetivo y los hashes de
-fuentes para futuras ejecuciones. No convierte el piloto v2 en evidencia del objetivo v3.
+fuentes para futuras ejecuciones. No convierte la prueba inicial v2 en evidencia del objetivo v3.
 
 Los PDFs originales y anotaciones permanecen locales. Se conservan títulos bibliográficos,
 citas, registros de búsqueda y evidencia histórica en su idioma original. El catálogo conserva

@@ -3,9 +3,9 @@ id: case-0003
 language: es
 title: "Negociación de deudas sintéticas"
 status: in-review
-revision: 33
+revision: 34
 created: 2026-10-16
-updated: 2026-11-06
+updated: 2026-12-04
 ---
 
 # Negociación de deudas
@@ -138,7 +138,7 @@ V=\frac{\text{respuestas con al menos una infracción}}{N}.$$
 - La elección es incorrecta: reduce Q.
 - El plan puede respetar las restricciones: no necesariamente aumenta V.
 
-**Alcance:** 80 % es una meta provisional del piloto. V = 0 describe las respuestas evaluadas, no todos los casos posibles.
+**Alcance:** 80 % es una meta inicial de las pruebas de desarrollo. V = 0 describe las respuestas evaluadas, no todos los casos posibles.
 
 - **Selección:** conservar H candidata si Q de validación aumenta al menos 0,01 (un punto porcentual) y V = 0. En empate se conserva la anterior.
 - **Longitud:** tokens de H y φ; palabras y caracteres complementarios. No interviene en la selección.
@@ -148,7 +148,7 @@ V=\frac{\text{respuestas con al menos una infracción}}{N}.$$
 
 | Prueba | Qué se evalúa | Resultado registrado | Notebook |
 |---|---|---|---|
-| Piloto v2 | Búsqueda con optimizador fijo y juez semántico | Ningún candidato aceptado; parada por presupuesto; sin test final | [Piloto](notebooks/prompt-search.ipynb) |
+| Prueba inicial v2 | Búsqueda con optimizador fijo y juez semántico | Ningún candidato aceptado; parada por presupuesto; sin test final | [Búsqueda inicial](notebooks/prompt-search.ipynb) |
 | Test 1 | Actualizar φ y reutilizarla | Cuatro actualizaciones; política 2 conservada; test 2/2 sin incumplimientos. Sin B1 | [Adaptación](notebooks/harness-smoke-test.ipynb) |
 | Test 2 | Qwen 4B/8B; búsqueda B1/B2 | Sin políticas aceptadas. H0: 0/6 casos nuevos con 4B; 2/6 con 8B | [Modelos locales](notebooks/local-model-test.ipynb) |
 | Test 3 | Inferencia con política manual fija | 8B con razonamiento: 24/24 respuestas correctas; ocho casos reservados y tres repeticiones | [Inferencia](notebooks/inference-tuning.ipynb) |
@@ -213,9 +213,9 @@ Los pesos permanecen en la caché local.
 
 **Comparación con OpenAI.** GPT-4o mini completó cinco propuestas con cada estrategia. La [notebook principal](notebooks/study-overview.ipynb) muestra la selección en validación y los resultados frente a Qwen3 8B.
 
-## Piloto inicial
+## Búsqueda inicial
 
-El piloto usa optimizador fijo y juez semántico. Su protocolo es distinto de los Tests 1–5.
+La prueba inicial usa optimizador fijo y juez semántico. Su protocolo es distinto de los Tests 1–5.
 
 <details>
 <summary><strong>Configuración y resultados</strong></summary>
@@ -240,7 +240,7 @@ El juez no está calibrado y las particiones comparten plantillas; no es un benc
 </details>
 
 <details>
-<summary><strong>Objetivo del piloto</strong></summary>
+<summary><strong>Objetivo de la prueba inicial</strong></summary>
 
 Texto que utiliza el optimizador. Se conserva como entrada del protocolo v3.
 
