@@ -26,7 +26,7 @@ flowchart LR
 | Revisar | Contenido |
 |---|---|
 | Matriz de consistencia | Preguntas, objetivos, hipótesis e indicadores. [Ver cuadro](#matriz-de-consistencia) |
-| Modelado | Ejemplo de instrucciones, rutas y reglas de evaluación. [Ver modelo](#modelado-propuesto) |
+| Modelado | Harness evaluado y extensión propuesta. [Ver modelo](#modelo-del-harness) |
 | Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
 | Notebook | Pruebas de desarrollo y resultados. [Ver notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
 
@@ -38,7 +38,7 @@ Se busca reducir el tiempo que toma construir un agente automatizando parte de s
 
 ### Caso de cobranzas
 
-El caso de uso es un agente que negocia deudas en una simulación. La primera prueba de automejora usa **Qwen3 8B**, un modelo de lenguaje de pesos abiertos.
+El caso de uso es un agente que negocia deudas en una simulación. La comparación B1/B2 de referencia usa **Qwen3 8B**, un modelo de lenguaje de pesos abiertos.
 
 El agente recibe la conversación y tres deudas simuladas (A = 200, B = 300 y C = 600). Si conoce la capacidad de pago mensual, ofrece la mayor deuda que el cliente pueda cubrir en un pago o en dos cuotas iguales. Según la conversación, también puede preguntar por la capacidad, confirmar un acuerdo aceptado o cerrar la negociación.
 
@@ -138,20 +138,22 @@ Los **flujos seleccionados** son configuraciones del harness. Cada una define qu
 
 ### Símbolos y calidad
 
-| Símbolo | Significado |
-|---|---|
-| $b$ | Configuración evaluada (B0, B1 o B2). |
-| $S_b$ | Tokens de la búsqueda, incluidas las propuestas, actualizaciones, evaluaciones y candidatas descartadas. En B0 este costo es cero. |
-| $N$ | Usos previstos del flujo. Se fijan antes de probar y sirven para repartir el costo de búsqueda. |
-| $E_b$ | Tokens de entrada y salida de todas las llamadas del flujo en la prueba. Incluye la revisión si se activa y el razonamiento registrado, contado una sola vez. |
-| $m$ | Número de turnos de prueba previstos para cada flujo. |
-| $R_b$ | Tokens promedio al responder un turno. Se calcula como $E_b / m$. |
-| $Y_b(N)$ | Tokens totales por turno. Suma $R_b$ y la parte de la búsqueda que corresponde a cada uso ($S_b / N$). |
-| $a_b$ | Turnos correctos que cumplen todas las reglas. |
-| $i_b$ | Turnos con al menos una infracción. Cada turno cuenta una vez. |
-| $Q_b$, $V_b$ | Porcentaje de aciertos sin infracciones y porcentaje de turnos con alguna infracción. |
-| $\delta_Q$ | Caída máxima admisible de aciertos, en puntos porcentuales. Se fija antes de la prueba. |
-| $M$ | Modelo de lenguaje. Se usa el mismo en cada contraste B1/B2. |
+La columna de ejemplo combina registros de búsqueda y transferencia de B1. El horizonte $N$ y el margen $\delta_Q$ son ilustrativos.
+
+| Símbolo | Significado | Ejemplo |
+|---|---|---|
+| $b$ | Identifica la configuración evaluada (B0, B1 o B2). | $b=\mathrm{B1}$ o $b=\mathrm{B2}$. |
+| $S_b$ | Tokens de la búsqueda, incluidas propuestas, actualizaciones y evaluaciones. En B0 el costo de búsqueda es cero. | $S_{\mathrm{B1}}$ = 37.722 tokens. |
+| $N$ | Usos previstos del flujo entre los que se reparte el costo de búsqueda. Se fija antes de la prueba. | 300 turnos futuros estimados. |
+| $E_b$ | Tokens de entrada y salida de todas las llamadas del flujo en la prueba, incluido el razonamiento registrado. | $E_{\mathrm{B1}}=E_{\mathrm{B2}}$ = 16.548 tokens en transferencia. |
+| $m$ | Turnos de prueba previstos para medir cada flujo. | 12 turnos en transferencia. |
+| $R_b$ | Tokens promedio al responder un turno. Se calcula como $E_b / m$. | $R_{\mathrm{B1}}$ = 16.548 / 12 = 1.379 tokens por turno. |
+| $Y_b(N)$ | Tokens totales por turno, incluida la parte de la búsqueda que corresponde a cada uso. | $Y_{\mathrm{B1}}(300)$ = 1.504,74 tokens por turno. |
+| $a_b$ | Turnos correctos que cumplen todas las reglas. | B1 acertó 10 de 12 turnos. |
+| $i_b$ | Turnos con al menos una infracción. Cada turno cuenta una vez. | B1 registró 0 de 12 turnos con infracciones. |
+| $Q_b$, $V_b$ | Porcentaje de aciertos sin infracciones y porcentaje de turnos con alguna infracción. | B1 obtuvo 83,3 % y 0 %, respectivamente. |
+| $\delta_Q$ | Caída máxima admisible de aciertos, en puntos porcentuales. Se fija antes de la prueba. | Con 0 puntos de margen, B1 y B2 deben igualar o superar a B0. B2 también debe igualar o superar a B1. |
+| $M$ | Modelo de lenguaje. Se usa el mismo en cada contraste B1/B2. | Qwen3 8B cuantizado a 4 bits. |
 
 En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y cuota esperados. Además, la salida debe tener un formato válido, respetar la capacidad de pago y el plan permitido, detenerse ante un rechazo y confirmar solo un plan aceptado.
 
@@ -173,7 +175,40 @@ flowchart LR
     C -->|No| E["Registrar el incumplimiento"]
 ```
 
-## Modelado propuesto
+## Modelo del harness
+
+### Harness evaluado
+
+En las pruebas B1/B2 se modifica la política del negociador. El harness combina esa política con un contrato fijo de respuesta, envía el historial y las deudas al modelo en una sola llamada por turno y devuelve la decisión estructurada.
+
+$$
+H^{\mathrm{base}}_t = (P_t,W_0,C_0).
+$$
+
+| Componente | En las pruebas |
+|---|---|
+| $P_t$ · Política | Texto editable del negociador. Parte de la política inicial $P_0$. |
+| $W_0$ · Flujo fijo | Prepara la llamada al negociador, aplica el formato de salida y devuelve la decisión. |
+| $C_0$ · Contexto fijo | Forma de preparar la entrada. Cada caso aporta su historial, deudas y planes permitidos. |
+
+B0 ejecuta la configuración de partida. B1 y B2 proponen cambios en $P_t$. En B2 también pueden adaptarse las instrucciones del mejorador ($\phi_t$). El evaluador externo mide la decisión de cada caso con las mismas reglas. [Pruebas ejecutadas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#2-pruebas-ejecutadas).
+
+### Modelado propuesto
+
+La siguiente etapa permite modificar también $W_t$, es decir, cuándo se hace una llamada adicional. El modelo representa seis componentes, aunque el primer contraste ampliado permite modificar solo la política y la ruta.
+
+$$
+H_t = (P_t, W_t, T_t, C_t, K_t, V_t).
+$$
+
+| Componente | Qué representa | Alcance inicial |
+|---|---|---|
+| $P_t$ | Prompts y políticas de los agentes. | Editable. Instrucciones del negociador. |
+| $W_t$ | Orden de llamadas y condiciones que abren cada ruta. | Editable. Respuesta directa o segunda llamada cuando cambia la capacidad. |
+| $T_t$ | Herramientas disponibles. | Fijas por caso. |
+| $C_t$ | Datos y contexto que recibe cada llamada. | Fija la forma de preparar el historial y las deudas. |
+| $K_t$ | Memoria y habilidades reutilizables. | Fijas o ausentes según el harness. |
+| $V_t$ | Revisión interna del flujo antes de responder. | Revisor fijo. Su activación se decide en $W_t$. |
 
 ### Prompt y ruta
 
@@ -196,24 +231,9 @@ flowchart LR
     F --> G["Evaluador externo compara con la referencia"]
 ```
 
-Los textos y la ruta ilustran la configuración del harness. [Código del evaluador y los prompts](../research/cases/case-0003-debt-negotiation/utils/task.py).
+Los textos y la ruta ilustran el harness propuesto. [Código del evaluador y los prompts](../research/cases/case-0003-debt-negotiation/utils/task.py).
 
-### Modelo del harness
-
-Se representa el harness en el intento $t$ con seis componentes. Los resultados de la comparación inicial entre modelos ayudarán a decidir qué piezas conviene modificar.
-
-$$
-H_t = (P_t, W_t, T_t, C_t, K_t, V_t).
-$$
-
-| Componente | Qué representa | Alcance inicial |
-|---|---|---|
-| $P_t$ | Prompts y políticas de los agentes. | Editable. Instrucciones del negociador. |
-| $W_t$ | Workflow: orden de llamadas y condiciones que abren cada ruta. | Editable. Respuesta directa o segunda llamada cuando cambia la capacidad. |
-| $T_t$ | Herramientas disponibles. | Fijas por caso. |
-| $C_t$ | Datos y contexto que recibe cada llamada. | Fija la forma de preparar el historial y las deudas. |
-| $K_t$ | Memoria y habilidades reutilizables. | Fijas o ausentes según el harness. |
-| $V_t$ | Verificación interna del flujo, como la revisión antes de responder. | Verificador fijo. Su activación se decide en $W_t$. |
+### Ejecución y evaluación
 
 Aquí $V_t$ es el verificador interno. En la tabla de métricas, $V_b$ es el **porcentaje de turnos con infracción**. El ejecutor $X$ aplica $H_t$ con el modelo $M$ al turno $x_i$. El evaluador externo $E_{\mathrm{ext}}$ compara la decisión $y_{t,i}$ con la referencia $r_i$.
 
@@ -225,7 +245,7 @@ $$
 
 Aquí $a_{t,i}$ vale 1 si la decisión es correcta y cumple las reglas. $v_{t,i}$ vale 1 si hay alguna infracción.
 
-El primer contraste permite modificar $P_t$ y $W_t$. Si los fallos muestran que otra pieza limita el resultado, se podrá probar un cambio adicional en herramientas, contexto, memoria o verificación interna.
+Si los fallos muestran que otra pieza limita el resultado, se podrá probar un cambio adicional en herramientas, contexto, memoria o verificación interna.
 
 ### Proponer y seleccionar
 
