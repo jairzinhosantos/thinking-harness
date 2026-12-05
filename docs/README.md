@@ -6,7 +6,7 @@ $$
 \text{Agente} \approx \text{harness} + \text{LLM}
 $$
 
-La idea es reducir el tiempo de construcción de agentes. En la primera prueba medimos si ajustar las instrucciones y el flujo reduce los tokens sin perder calidad.
+La idea es reducir el tiempo de construcción de agentes. El estudio comprueba si ajustar las instrucciones y el flujo reduce los tokens por turno sin perder calidad.
 
 ```mermaid
 ---
@@ -28,7 +28,7 @@ flowchart LR
 | Matriz de consistencia | Preguntas, objetivos, hipótesis e indicadores. [Ver cuadro](#matriz-de-consistencia) |
 | Modelado | Ejemplo de instrucciones, rutas y reglas de evaluación. [Ver modelo](#modelado-propuesto) |
 | Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
-| Notebook | Pruebas ejecutadas del piloto. [Ver notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
+| Notebook | Pruebas de desarrollo y resultados. [Ver notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
 
 ## Problema y alcance
 
@@ -126,9 +126,7 @@ flowchart TD
 Los **flujos seleccionados** son configuraciones del harness. Cada una define qué instrucciones usa el agente y qué llamadas hace.
 
 - **Evaluador externo.** Durante la prueba, compara la decisión final con la respuesta esperada y aplica las mismas reglas a B0, B1 y B2.
-- **Revisión interna.** Es una llamada opcional del propio agente para revisar su propuesta antes de responder. Se plantea como extensión del flujo. En el piloto, B2 adapta las instrucciones del mejorador.
-
-**Orden de las pruebas.** Primero se compara el flujo inicial con un modelo de pesos abiertos y otro de mayor capacidad sobre los mismos casos. Se revisa si cambiar el modelo mejora las decisiones y cuánto cuesta responder. Con esa evidencia se elige el modelo del primer contraste B1/B2 y se decide qué parte del harness conviene ampliar. Para probar un segundo harness se conserva el modelo elegido.
+- **Revisión interna.** Es una llamada opcional del propio agente para revisar su propuesta antes de responder. Está prevista como una opción del flujo.
 
 ## Matriz de consistencia
 
@@ -163,7 +161,7 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 - **Cero infracciones.** Se revisan todas las respuestas. Si alguna infringe una regla, el flujo incumple este criterio aunque supere el 80 %. $V_b = 100 i_b / m$ y se exige $V_b=0$.
 - **Margen.** B1 y B2 pueden quedar como máximo $\delta_Q$ puntos por debajo de B0 en aciertos. El mismo límite se aplica a B2 frente a B1. Con margen cero, B2 debe igualar o superar a B1. El margen se fija antes de la prueba.
 
-**Por qué 80 %.** Se mantiene el umbral del piloto para comparar flujos a partir de un mínimo común. Un 100 % exigiría acertar todos los turnos y descartaría flujos por un solo error que no infringe las reglas del caso. Las infracciones críticas siguen teniendo tolerancia cero. El 80 % es un criterio experimental que se fija antes de abrir los casos reservados.
+**Por qué 80 %.** Se mantiene el umbral de las primeras pruebas para comparar flujos a partir de un mínimo común. Un 100 % exigiría acertar todos los turnos y descartaría flujos por un solo error que no infringe las reglas del caso. Las infracciones críticas siguen teniendo tolerancia cero. El 80 % es un criterio experimental que se fija antes de abrir los casos reservados.
 
 **Ejemplo.** En la prueba de transferencia, la política manual obtuvo 11 aciertos de 12 ($Q=91{,}7$ %). La respuesta restante se cortó antes de entregar una decisión válida ($V=8{,}3$ %). Superó el mínimo de aciertos y falló el requisito de cero infracciones. B1 y B2 acertaron 10 de 12 ($Q=83{,}3$ %) sin infracciones. [Registro de transferencia](../research/cases/case-0003-debt-negotiation/results/20261107T033337Z-policy-transfer/report.json).
 
@@ -186,7 +184,7 @@ En un turno de cobranzas, el cliente indica que puede pagar 225 al mes. Las deud
 | **Instrucciones del negociador** | «Si ya se conoce la capacidad, ofrece la mayor deuda cuya cuota pueda pagar el cliente». El modelo recibe ese texto al decidir la oferta. |
 | **Ruta del harness** | «Si el cliente cambió su capacidad de pago durante la conversación, activa una segunda llamada que revise la propuesta. En los demás turnos, entrega la primera respuesta». Esta regla indica qué llamadas ejecuta el software y cuándo. |
 | **Instrucciones del mejorador** | «Revisa los fallos de desarrollo. Si el agente vuelve a preguntar por un dato conocido, ajusta el prompt. Si los errores se concentran cuando cambia la capacidad, prueba activar la revisión solo en esos turnos». En B1 queda fijo este texto. En B2 un actualizador puede revisarlo antes del siguiente intento. |
-| **Reglas del evaluador externo** | Compara la salida con la referencia del caso, incluidos deuda, pagos y cuota. Comprueba además si la cuota supera 225 y si se respetó el consentimiento. En el piloto estas reglas se ejecutan en Python. |
+| **Reglas del evaluador externo** | Compara la salida con la referencia del caso, incluidos deuda, pagos y cuota. Comprueba además si la cuota supera 225 y si se respetó el consentimiento. Estas reglas se ejecutan en Python. |
 
 ```mermaid
 flowchart LR
@@ -198,7 +196,7 @@ flowchart LR
     F --> G["Evaluador externo compara con la referencia"]
 ```
 
-Los textos y la ruta son ejemplos de diseño. El piloto probado cambia el texto que recibe el negociador y mantiene fija la secuencia de llamadas. [Código del evaluador y los prompts del piloto](../research/cases/case-0003-debt-negotiation/utils/task.py).
+Los textos y la ruta ilustran la configuración del harness. [Código del evaluador y los prompts](../research/cases/case-0003-debt-negotiation/utils/task.py).
 
 ### Modelo del harness
 
@@ -262,7 +260,7 @@ $$
 
 Un empate en consumo conserva la versión vigente. Si se prueban varias candidatas en un intento, se aplica el mismo tope de recursos en B1 y B2 y se elige la admisible de menor consumo, con un desempate predefinido. El costo de las candidatas descartadas también se cuenta.
 
-El piloto usa una regla distinta: acepta una política cuando aumenta la calidad en validación y mantiene cero infracciones. La regla de ahorro se evaluará en el siguiente contraste. La selección usa validación. El objetivo general se comprueba con los flujos congelados en casos reservados, incluyendo el costo real de búsqueda. [Regla del piloto](../research/cases/case-0003-debt-negotiation/utils/task.py#L165).
+La selección usa casos de validación. El objetivo general se comprueba probando las configuraciones conservadas en casos reservados e incluyendo el costo real de la búsqueda.
 
 ## Cómo se mide
 
@@ -296,23 +294,6 @@ El mejorador recibe la configuración editable, los fallos y el consumo a travé
 **Caso candidato.** Derivación de solicitudes de soporte con datos sintéticos. El agente selecciona la cola, la prioridad y si debe pedir información. Se conserva una ruta directa y una revisión opcional para casos ambiguos. Una solicitud crítica enviada a una cola incorrecta se registraría como infracción. El protocolo debe fijar la referencia y esas reglas antes de la prueba.
 
 Para la réplica se conserva el modelo de cobranzas y se repite la comparación entre la mejora fija y la adaptable. Primero se verifica que el mejorador genere configuraciones ejecutables en el segundo harness. Luego se compara si la mejora adaptable usa menos tokens por turno que la fija, con los mismos casos reservados y la calidad requerida.
-
-## Evidencia del piloto
-
-**B1** propone cambios con instrucciones de mejora fijas. **B2** puede actualizar esas instrucciones entre intentos. Ambas estrategias usaron el mismo modelo Qwen3 8B y partieron de la misma política inicial.
-
-| Indicador | Política inicial | B1 | B2 |
-|---|---:|---:|---:|
-| Aciertos sin infracción en la prueba | 3/8 (37,5 %) | 7/8 (87,5 %) | 7/8 (87,5 %) |
-| Respuestas con infracción | 0/8 | 0/8 | 0/8 |
-| Tokens de búsqueda | | 37.722 | 63.835 |
-| Tokens registrados en toda la corrida | | 52.511 | 78.624 |
-| Aciertos sin infracción en transferencia | 3/12 | 10/12 | 10/12 |
-| Tokens en transferencia de la política congelada | 13.712 | 16.548 | 16.548 |
-
-Cada estrategia ganó **50 puntos porcentuales** frente a la política inicial. Entre B2 y B1 hubo **0 puntos** de diferencia y se conservó el mismo texto. B2 consumió **26.113 tokens más durante la búsqueda** (+69,2 % sobre B1). El +49,7 % corresponde al total de las corridas, que incluye la evaluación final. En transferencia ambas políticas tuvieron el mismo consumo registrado. Fue una búsqueda por estrategia, con una política inicial deliberadamente débil.
-
-**Evidencia del sprint** · La base integrada del parcial incluye una evaluación de transferencia que conserva las decisiones, las infracciones y el consumo de cuatro políticas congeladas. También quedó registrado un protocolo exploratorio de cinco pares B1/B2 y doce casos reservados para el objetivo anterior. La siguiente prueba incorpora una decisión de ruta. [Corrida B1](../research/cases/case-0003-debt-negotiation/results/20261106T221544Z-paired-fixed/report.json) · [Corrida B2](../research/cases/case-0003-debt-negotiation/results/20261106T222100Z-paired-adaptive/report.json) · [Transferencia](../research/cases/case-0003-debt-negotiation/results/20261107T033337Z-policy-transfer/report.json) · [Protocolo emparejado](../research/cases/case-0003-debt-negotiation/paired-seed-protocol.yaml).
 
 ## Cronograma
 
@@ -379,7 +360,11 @@ gantt
 | **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Si los modelos se comportaron de forma distinta en el flujo inicial, repetir B1/B2 con el otro modelo. | Informe con resultados trazables al notebook y a los registros. |
 | **S12 · 10 al 23 may** | Incorporar observaciones y preparar la sustentación. Revisar que los enlaces, la matriz y la evidencia correspondan a la misma versión. | Informe, presentación y referencias de reproducción. |
 
-Los pares de prueba se ejecutan cuando el piloto registra calidad y consumo de forma comparable. La réplica pasa a prueba reservada cuando el harness existente puede correr con el mismo mejorador y su propio evaluador.
+Los pares de prueba se ejecutan cuando las pruebas iniciales registran calidad y consumo de forma comparable. La réplica pasa a prueba reservada cuando el harness existente puede correr con el mismo mejorador y su propio evaluador.
+
+## Pruebas realizadas
+
+La notebook reúne el orden de las pruebas, las decisiones por caso y los gráficos de resultados. [Pruebas ejecutadas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#2-pruebas-ejecutadas).
 
 ## Referencias del diseño
 
