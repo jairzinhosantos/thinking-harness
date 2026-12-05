@@ -401,6 +401,10 @@ Los pares de prueba se ejecutan cuando las pruebas iniciales registran calidad y
 
 ## Resultados obtenidos
 
+**Transferencia con Qwen3 8B** · 12 casos nuevos
+
+<img src="../research/cases/case-0003-debt-negotiation/diagrams/transfer-results.png" alt="Aciertos en 12 casos: H0, 3; B1 y B2, 10 cada una; política manual, 11 y una infracción." width="720">
+
 - **Qwen3 8B.** B1 y B2 mejoraron de 3/8 a 7/8 aciertos. En 12 casos nuevos pasaron de 3/12 a 10/12, con cero infracciones.
 - **Consumo.** B1 y B2 conservaron la misma política y usaron los mismos tokens al responder los 12 casos nuevos. La búsqueda de B2 consumió 63.835 tokens y la de B1, 37.722.
 - **GPT-4o mini.** La política inicial y las dos estrategias quedaron en 2/8 aciertos.
