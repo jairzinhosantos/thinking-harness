@@ -83,8 +83,10 @@ def build(font_dir=None):
     problem = next(line for line in document.splitlines() if line.startswith('**Problema.**'))
     story += [Paragraph(rich(problem), style), Spacer(1, 8)]
     cells = [[Paragraph(x, th) for x in ['Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Cómo se comprueba', 'Fórmula']]]
-    cells += [[Paragraph(rich(value.strip()), style) for value in row] for row in rows]
-    table = Table(cells, colWidths=[106, 154, 143, 101, usable - 617, 113], repeatRows=1)
+    formula_style = ParagraphStyle('formula', parent=style, fontSize=9, leading=12)
+    cells += [[Paragraph(rich(value.strip()), formula_style if index == 5 else style)
+               for index, value in enumerate(row)] for row in rows]
+    table = Table(cells, colWidths=[103, 146, 137, 99, usable - 623, 138], repeatRows=1)
     table.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), navy), ('VALIGN', (0, 0), (-1, -1), 'TOP'),
         ('LEFTPADDING', (0, 0), (-1, -1), 7), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
@@ -97,9 +99,9 @@ def build(font_dir=None):
               Paragraph('<b>Calidad propuesta.</b> Al menos 80 % de aciertos sin infracciones, cero infracciones '
                         'observadas y dentro del margen de pérdida definido para ambas comparaciones.', small),
               Spacer(1, 4),
-              Paragraph('<b>Lectura.</b> S: tokens de búsqueda. N: usos previstos. E: tokens al responder. '
-                        'm: turnos probados. R: tokens de ejecución por turno. '
-                        'B1: mejora fija. B2: mejora adaptable. VI: variable independiente. VD: variable dependiente.', small)]
+              Paragraph('<b>Configuraciones.</b> B0: flujo inicial. B1: mejorador con instrucciones fijas. '
+                        'B2: mejorador con instrucciones revisables. El evaluador externo es el mismo. '
+                        'b identifica la configuración. VI: variable independiente. VD: variable dependiente.', small)]
     content_height = sum(flowable.wrap(usable, height)[1] for flowable in story)
     if content_height > height - 58:
         raise ValueError(f'Content needs {content_height:.1f} pt; available {height - 58:.1f}; edit content rather than overflow')
