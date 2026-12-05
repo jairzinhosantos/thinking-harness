@@ -102,7 +102,7 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 
 **Calidad requerida.**
 
-- **Aciertos.** Cada flujo debe acertar al menos el 80 % de los turnos sin infracciones.
+- **Aciertos.** B1 y B2 deben acertar, cada uno, al menos el 80 % de los turnos sin infracciones.
 - **Infracciones.** Ningún turno evaluado puede infringir las reglas.
 - **Margen.** B1 y B2 pueden quedar como máximo $\delta_Q$ puntos por debajo de B0 en aciertos. El mismo límite se aplica a B2 frente a B1. Con margen cero, B2 debe igualar o superar a B1. El margen se fija antes de la prueba.
 
@@ -113,7 +113,7 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 ```mermaid
 flowchart LR
     A["Probar B0, B1 y B2 en los mismos turnos"] --> B["Contar aciertos e infracciones"]
-    B --> C{"¿Ambos flujos tienen al menos 80 % de aciertos, cero infracciones y respetan el margen?"}
+    B --> C{"¿B1 y B2 superan el control de calidad?"}
     C -->|Sí| D["Comparar tokens por turno"]
     C -->|No| E["Registrar el incumplimiento"]
 ```
