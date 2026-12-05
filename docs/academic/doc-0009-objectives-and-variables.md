@@ -2,7 +2,7 @@
 id: doc-0009
 title: "Objetivos y variables"
 status: in-review
-revision: 2
+revision: 3
 created: 2026-12-04
 updated: 2026-12-04
 language: es
@@ -61,67 +61,84 @@ flowchart LR
     E --> F["Evaluador externo fijo"]
 ```
 
-**B0** será una configuración funcional de referencia, elegida con desarrollo y validación, fijada antes de la prueba. B1 y B2 partirán de ella con igual presupuesto. Se verificará que las rutas permitan variar el consumo sin perder la capacidad de producir una decisión válida. Si la ruta adicional encarece la ejecución sin elevar la calidad durante la calibración, se revisará el diseño antes de reservar la prueba. Una replicación con otro modelo puede medir sensibilidad cuando el protocolo principal sea estable. En ese caso se comparará B2 frente a B1 dentro de cada modelo, porque pueden usar tokenizadores distintos.
+**B0** será una configuración funcional de referencia, elegida con desarrollo y validación, fijada antes de la prueba. B1 y B2 partirán de ella con igual presupuesto. Se verificará que las rutas permitan variar el consumo sin perder la capacidad de producir una decisión válida. Si la ruta adicional encarece la ejecución sin elevar la calidad durante la calibración, se revisará el diseño antes de reservar la prueba. La portabilidad a otro harness y la sensibilidad al modelo se comprueban en contrastes separados.
 
 ## Matriz de consistencia
 
-**Contexto común.** Se comparan B2 (mejorador adaptable) y B1 (mejorador fijo) sobre los mismos turnos de cobranzas simuladas. Ambos parten del mismo flujo funcional B0. Pueden cambiar instrucciones y la ruta de revisión. Solo B2 puede revisar las instrucciones del mejorador. Se exige calidad y cumplimiento en la prueba reservada.
+**Contexto común.** Se comparan B2 (mejorador adaptable) y B1 (mejorador fijo) sobre los mismos turnos reservados. Ambos parten del flujo funcional B0, tienen el mismo presupuesto y pueden editar el prompt y la ruta de revisión. Solo B2 puede ajustar las instrucciones con las que propone cambios.
 
-| Nivel y pregunta | Objetivo | Hipótesis de investigación | Indicador y criterio de logro |
+| Nivel y pregunta | Objetivo | Hipótesis | Cómo se comprueba |
 |---|---|---|---|
-| **General.** ¿Puede B2 consumir menos tokens por turno cuando se incluye lo que costó encontrar el flujo? | **Reducir el consumo total de tokens por turno en cobranzas simuladas mediante la mejora adaptativa del harness**, frente a la mejora fija y para el mismo número de usos. | **HG.** B2 consume menos tokens totales por turno que B1 al horizonte fijado. | **Total por turno** = tokens de búsqueda / turnos del horizonte + tokens medios de ejecución. B2 debe quedar por debajo de B1. Se exige que ambos cumplan calidad y reglas. |
-| **P1.** ¿Puede B2 producir un flujo que use menos tokens al responder cada turno? | **Reducir los tokens por turno del flujo seleccionado por B2** frente al de B1. | **HE1.** El flujo seleccionado por B2 consume menos tokens por turno que el seleccionado por B1. | **Tokens de ejecución / turnos evaluados.** Se cuentan todas las llamadas del flujo, incluida la revisión cuando se activa. B2 debe quedar por debajo de B1 y ambos deben cumplir calidad y reglas. |
-| **P2.** ¿Puede B2 encontrar un flujo admisible con un costo adicional de búsqueda acotado? | **Obtener un flujo admisible con un sobrecosto de búsqueda dentro de un margen predefinido** frente a B1. | **HE2.** Para flujos admisibles, el costo adicional de búsqueda de B2 queda dentro del margen fijado. | **Tokens de búsqueda de B2 menos tokens de búsqueda de B1.** La diferencia debe ser menor o igual al margen acordado, en tokens por búsqueda. |
+| **General.** ¿Compensa adaptar al mejorador cuando el flujo se usa repetidamente? | **Reducir los tokens totales por turno de cobranza, manteniendo la calidad**, con B2 frente a B1 para un mismo número de usos. | **HG.** Entre flujos que cumplen el criterio de calidad, B2 tiene un consumo total por turno menor que B1 al horizonte fijado. | Repartir los tokens de búsqueda entre los usos previstos y sumar los tokens medios de ejecución. B2 debe tener un total menor y pasar las reglas de calidad. |
+| **P1.** ¿El flujo elegido por B2 responde cada turno con menos tokens? | **Obtener un flujo que use menos tokens por turno con calidad preservada**, frente al flujo de B1. | **HE1.** Entre flujos con calidad suficiente, el de B2 usa menos tokens por turno que el de B1. | Contar los tokens de todas las llamadas, incluida la revisión si se activa. Dividir entre los turnos de prueba. B2 debe quedar por debajo de B1 y pasar las reglas de calidad. |
+| **P2.** ¿Qué sobrecosto requiere B2 para encontrar un flujo admisible? | **Encontrar un flujo admisible con un sobrecosto de búsqueda acotado**, frente a B1. | **HE2.** La búsqueda de B2 para obtener un flujo admisible queda dentro del margen adicional permitido respecto a B1. | Restar los tokens de búsqueda de B1 a los de B2. La diferencia debe ser menor o igual al margen fijado. Si B2 termina sin un flujo admisible, queda sin acreditar el objetivo. |
 
-La **variable independiente** de las tres filas es B1 frente a B2. La **admisibilidad** requiere, como punto de partida, al menos 80 % de decisiones correctas sin infracciones, cero infracciones observadas y una pérdida de calidad respecto a B0 dentro de un margen fijado antes de la prueba. Una decisión es correcta cuando coinciden acción, deuda, número de pagos y cuota con la referencia del caso. Una infracción incluye, por ejemplo, una cuota que excede la capacidad de pago o una aceptación sin consentimiento.
+**Calidad como condición.** El resultado que se busca cambiar es el consumo. «Mantener la calidad» delimita qué resultados cuentan como mejora. La guía del curso aplica la misma lógica al costo de rutas sujeto a ventanas horarias. La calidad tendría un objetivo propio si se quisiera demostrar que B2 aumenta los aciertos. Para leer la matriz, la regla propuesta es al menos 80 % de aciertos válidos, cero infracciones observadas y una caída de aciertos dentro del margen acordado frente al flujo inicial y al comparador, según corresponda.
 
-El margen de sobrecosto de **OE2** es un criterio de logro, separado del tope de recursos que limita ambas búsquedas. Puede fallar aunque una búsqueda termine dentro del tope. Se fijará con el presupuesto experimental y la calibración previa. OE1 y OE2 explican las dos partes del consumo. El **objetivo general** se comprueba con el total calculado, aunque las dos partes cumplan sus criterios.
+## Cómo se mide
+
+**En palabras.** B2 gana en ejecución si responde los mismos turnos con menos tokens y mantiene la calidad. Cumple el objetivo general si el ahorro de ejecución supera el gasto adicional de búsqueda para el número de usos definido. Un empate en tokens se registra como empate.
+
+**En la práctica.** Se congela el flujo seleccionado por cada búsqueda y se prueban B0, B1 y B2 en los mismos turnos reservados. Python verifica cuatro campos contra la referencia (acción, deuda, número de pagos y cuota) y comprueba reglas como capacidad de pago, consentimiento y formato. Una decisión incorrecta reduce los aciertos. Una regla infringida también se registra como infracción. Los registros separan las llamadas de búsqueda de las llamadas del flujo en prueba. [Reglas y ejemplo de decisión correcta](README.md#qué-se-considera-un-resultado-correcto).
 
 ```mermaid
 flowchart TB
-    A["B0 · Punto de partida común"] --> B["B1 · Mejorador fijo"]
-    A --> C["B2 · Mejorador adaptable"]
-    B --> D["Flujos seleccionados y congelados"]
-    C --> D
-    D --> E["Mismos turnos reservados"]
-    E --> F{"Ambos cumplen calidad"}
-    F -->|Sí| G["Comparar búsqueda, ejecución y total"]
-    F -->|Alguno falla| H["Registrar incumplimiento y consumo"]
+    A["Congelar los flujos"] --> B["Ejecutar los mismos turnos"]
+    B --> C{"Pasan calidad y reglas"}
+    C -->|Sí| D["Comparar tokens por turno"]
+    D --> E["Sumar el costo de buscar el flujo"]
+    C -->|No| F["Registrar el criterio que falló"]
 ```
 
-**Pendiente para cerrar la matriz.** Acordar el horizonte de uso, el margen de sobrecosto y la pérdida máxima de calidad respecto a B0. Los resultados del piloto sirven para calibrar la prueba. Los valores definitivos se fijan antes de abrir el conjunto reservado.
+### Parámetros y fórmulas
 
-## Medición de variables
-
-| Variable | Cálculo, unidad y momento | Instrumento |
+| Símbolo | Qué significa | Cómo se obtiene |
 |---|---|---|
-| $X$ · Estrategia (VI) | B1 o B2, asignada dentro de cada par | Protocolo y configuración guardada |
-| $S$ · Búsqueda | Tokens de entrada y salida, incluido razonamiento contabilizado por el motor, desde el inicio hasta seleccionar y congelar. Incluye propuestas rechazadas y fallos con consumo registrado. | Traza por llamada y por etapa |
-| $R$ · Ejecución | Tokens de todas las llamadas que usa la configuración congelada, divididos entre el número de turnos evaluados. Incluye revisiones y salidas inválidas. | Traza por turno, versión del modelo y ruta |
-| $Y(N)$ · Total por turno | $S/N + R$. $N$ es el número fijo de usos de la configuración y $R$ se estima en los casos reservados. Los tokens de la evaluación externa se reportan aparte de la ejecución. | Cálculo sobre las dos trazas |
-| $Q$ · Calidad | Aciertos sin infracción divididos entre los turnos evaluados. Deben coincidir acción, deuda, número de cuotas e importe con la decisión esperada. | Casos de referencia y evaluador fijo |
-| $V$ · Infracciones | Respuestas con al menos una infracción divididas entre los turnos evaluados. Cuenta salida inválida, plan prohibido, cuota que excede capacidad o aceptación sin consentimiento, entre otras reglas fijadas. | Evaluador fijo y registro de fallos |
-| Revisión del flujo | Turnos que activan la llamada adicional / turnos evaluados. Explica cómo la ruta contribuye al consumo de ejecución. | Traza de rutas |
-| Ajuste del prompt | Tokens de las instrucciones editables, contados con el tokenizador del modelo. Se informa por configuración seleccionada. | Texto congelado y tokenizador |
-| Controles | Modelo y revisión, ajuste de inferencia, evaluador, escenarios, orden de ejecución y topes. Se fijan por protocolo. | Configuración y manifiesto de ejecución |
+| $b$ | Configuración evaluada (B0, B1 o B2). La estrategia asignada en el contraste es B1 o B2. | Protocolo y configuración congelada. |
+| $m$ | Número de turnos de prueba que se deben ejecutar por configuración. | Lista de casos reservados. |
+| $a_b$, $i_b$ | Turnos con decisión correcta y sin infracción, y turnos con al menos una infracción, respectivamente. | Evaluador fijo. Cada turno suma como máximo una infracción a $i_b$. |
+| $E_b$ | Tokens de ejecución en los $m$ turnos. Cuenta entrada y salida, razonamiento cuando lo registra el motor y todas las llamadas del flujo en cada turno. | Traza de llamadas y ruta ejecutada. |
+| $S_b$ | Tokens de una búsqueda completa hasta congelar la configuración. Cuenta propuestas, actualizaciones y evaluaciones de búsqueda, incluidas las candidatas descartadas. | Traza de búsqueda. El costo del evaluador en la prueba final se informa aparte. |
+| $N$ | Número de usos sobre los que se reparte una búsqueda. Puede ser distinto de $m$. | Horizonte fijado en el protocolo antes de la prueba. |
+| $\delta_Q$, $M_S$ | Caída máxima admisible de la tasa de aciertos (puntos porcentuales) y sobrecosto máximo admisible de búsqueda (tokens). | Valores fijados con calibración y presupuesto, antes de abrir la prueba. |
 
-**Calidad requerida.** Se propone conservar el piso del piloto de 80 % de aciertos sin infracción y cero infracciones observadas. Para hablar de calidad preservada, se añadirá un margen máximo de pérdida respecto de B0, fijado en validación antes de abrir la prueba. El protocolo debe justificar ese margen, el horizonte $N$ y la cantidad de turnos. Un valor de cero observado solo describe la muestra. [Reglas y ejemplo de decisión correcta](README.md#qué-se-considera-un-resultado-correcto).
+| Resultado | Fórmula | Lectura |
+|---|---|---|
+| Calidad y cumplimiento | $Q_b=100a_b/m$, $V_b=100i_b/m$ | Tasa de aciertos válidos y tasa de infracciones observadas, ambas en porcentaje. |
+| Consumo por turno (OE1) | $R_b=E_b/m$ | Resultado en tokens por turno. La diferencia $R_{B2}-R_{B1}$ debe ser negativa después de comprobar la calidad. |
+| Sobrecosto de búsqueda (OE2) | $S_{B2}-S_{B1}$ | Debe ser menor o igual a $M_S$ para un flujo admisible. |
+| Consumo total (OG) | $Y_b(N)=S_b/N+R_b$ | Resultado en tokens por turno. La diferencia $Y_{B2}(N)-Y_{B1}(N)$ debe ser negativa después de comprobar la calidad. |
 
-**Ejemplo de lectura.** En doce turnos, diez decisiones correctas sin infracción dan $Q=10/12=83.3\%$. Si hubo una salida inválida en otro turno, $V=1/12$ y el flujo queda fuera de la comparación de eficiencia. Los cortes de generación y las salidas inválidas con respuesta intentada cuentan como fallos. Una ejecución interrumpida que deja turnos sin evaluar se registra como incompleta.
+**Regla propuesta de calidad.** En la prueba, B0, B1 y B2 deben alcanzar al menos 80 % de aciertos válidos y cero infracciones observadas. Además, $Q_{B1}$ y $Q_{B2}$ deben quedar a lo sumo $\delta_Q$ puntos por debajo de $Q_{B0}$. Para acreditar ahorro con calidad preservada frente a B1, se exige también $Q_{B2}\geq Q_{B1}-\delta_Q$. Si se acuerda un margen cero, B2 debe igualar o superar a B1 en aciertos válidos. Estas reglas describen el resultado observado. Una afirmación de no inferioridad para casos futuros requeriría un contraste con incertidumbre y un tamaño de prueba definido para ese fin.
 
-### Cálculo del consumo
+### Ejemplo y excepciones
 
-En validación, una candidata sustituye a la vigente si cumple las reglas y reduce los tokens por turno. El gasto de búsqueda ya incurrido es común a las candidatas en ese paso. En empate se conserva la configuración vigente. Para el contraste final se mide el consumo por turno del flujo congelado en prueba y se le suma el costo de búsqueda repartido entre los $N$ usos.
+**Ejemplo ilustrativo.** B0, B1 y B2 resuelven correctamente 11 de 12 turnos, sin infracciones. B1 usa 600 tokens por turno y B2 usa 480. B2 ahorra 120 tokens en ejecución y cumple OE1. Si la búsqueda consume 40.000 tokens en B1 y 64.000 en B2, el sobrecosto es 24.000 tokens. OE2 se cumple con un margen de 25.000 tokens. Con un horizonte de 200 turnos, el total empata en 800 tokens por turno. Con 300 turnos, baja de 733,3 a 693,3 tokens por turno. El objetivo general se juzga al horizonte acordado antes de la prueba. El punto de equilibrio queda como análisis complementario.
 
-$$
-Y_{B2}(N)-Y_{B1}(N)=\frac{S_{B2}-S_{B1}}{N}+(R_{B2}-R_{B1}).
-$$
-
-Si B2 gasta más al buscar y menos al ejecutar, el punto de equilibrio es la diferencia de tokens de búsqueda dividida entre los tokens ahorrados por turno. Por ejemplo, 24.000 tokens adicionales y un ahorro de 120 por turno igualan el consumo a los 200 turnos. B2 empieza a ahorrar desde el turno 201. Con ahorro nulo en ejecución y sobrecosto de búsqueda, ningún horizonte finito revierte el sobrecosto. Los números del ejemplo son ilustrativos.
+| Qué ocurre | Cómo se informa |
+|---|---|
+| B2 ahorra tokens, pero tiene una infracción o cae por debajo de la calidad acordada | Ahorro observado sin cumplir el criterio de mejora. Registrar cuánto ahorra y qué regla falla. |
+| B1 o B0 incumple el mínimo en test | Informar los resultados y el motivo. Ese contraste no acredita una ventaja entre flujos con calidad preservada. |
+| Empate en consumo | Registrar empate en ese indicador. Si hay un sobrecosto de búsqueda y el consumo de ejecución empata, el sobrecosto no se recupera con más usos. |
+| Respuesta inválida o truncada | Contar el turno como fallo e infracción de salida. Incluir el consumo registrado. |
+| Interrupción que deja turnos sin ejecutar | Marcar la prueba como incompleta. Informar los turnos y tokens observados sin imputar aciertos ni declarar un ganador. |
 
 ### Comparación emparejada
 
-Cada búsqueda es una unidad experimental. B1 y B2 se emparejan por semilla y configuración de partida, y se alterna el orden de ejecución. Los turnos estiman $Q$, $V$ y $R$ de cada flujo. Mostrar por par consumo, diferencias de calidad, cumplimiento y salidas truncadas. Contar cuántos pares pasan las restricciones antes de resumir el costo en los pares admisibles. Así se puede distinguir un ahorro con calidad suficiente de una estrategia que falla más veces. Los cinco pares son exploratorios y los turnos compartidos entre pares no constituyen búsquedas independientes.
+En validación se conserva una candidata si pasa los criterios de calidad y reduce los tokens por turno frente a la vigente. En empate se conserva la vigente. Las pruebas se aplican una vez congelado el flujo.
+
+Cada búsqueda completa es una unidad experimental. Para comparar estrategias, se calcula la diferencia dentro de cada par y se informa la magnitud del ahorro junto con el conteo de pares favorables, empatados e incompletos. B1 y B2 se emparejan por semilla y configuración de partida, y se alterna el orden de ejecución. Los turnos estiman $Q$, $V$ y $R$ de cada flujo. Mostrar por par consumo, diferencias de calidad, cumplimiento y salidas truncadas. Contar cuántos pares pasan las restricciones antes de resumir el costo en los pares admisibles. Así se puede distinguir un ahorro con calidad suficiente de una estrategia que falla más veces. Los cinco pares son exploratorios y los turnos compartidos entre pares no constituyen búsquedas independientes.
+
+## Transferencia del método
+
+El optimizador puede reutilizarse si recibe configuraciones editables, trazas y métricas con la misma interfaz. Cada harness declara qué instrucciones y rutas permite cambiar y aporta su propio conjunto de referencia. Esto separa el diseño reutilizable de la evidencia sobre dónde funciona.
+
+| Qué se quiere comprobar | Qué se cambia | Qué se puede afirmar |
+|---|---|---|
+| **Replicación en otro harness** | Aplicar B1 y B2 a un segundo harness con una tarea acotada. Mantener el mismo modelo y las mismas reglas del contraste. Fijar el evaluador de ese caso antes de comparar. | Si ambos pasan calidad y se repite el ahorro, hay evidencia en dos harnesses. Ejecutar la interfaz en el segundo demuestra portabilidad técnica. Repetir el resultado demuestra que el efecto también se observó allí. |
+| **Sensibilidad al modelo** | Repetir B1 y B2 sobre el mismo harness con otro modelo. Mantener tareas, espacio editable y evaluación. | Comparar el ahorro de B2 frente a B1 dentro de cada modelo. Los tokenizadores pueden diferir. Si se quiere atribuir formalmente una interacción, hace falta un diseño factorial acordado con el asesor. |
+
+**Alcance propuesto.** Mantener un objetivo general y dos específicos. Usar Qwen3 8B y cobranzas para el contraste principal. Tras la prueba principal, priorizar una réplica acotada con un segundo harness. Usar el mismo optimizador y ajustar solo el adaptador, el espacio editable y la evaluación del caso. Si se exige demostrar transferencia como resultado de la tesis, habrá que añadir ese segundo harness al protocolo y a los criterios de éxito antes de cerrar la matriz.
 
 ## Antecedentes directos
 
@@ -147,7 +164,7 @@ flowchart LR
 
 | Semana | Trabajo | Evidencia |
 |---|---|---|
-| **1 · Cierre de la matriz** | Acordar horizonte y márgenes. Actualizar la revisión bibliográfica con los antecedentes de eficiencia y adaptación. | README de entrega, matriz PDF de una página y protocolo acotado. |
+| **1 · Cierre de la matriz** | Acordar horizonte, margen de calidad y margen de sobrecosto. Decidir si el segundo harness entra como réplica del plan. Actualizar la revisión bibliográfica con los antecedentes de eficiencia y adaptación. | README de entrega, matriz PDF de una página y protocolo acotado. |
 | **2 · Flujo experimental** | Habilitar respuesta directa y revisión opcional. Calibrar B0 con Qwen3 8B en desarrollo y validación. Registrar tokens por fase. | Configuraciones de ambas rutas, casos de referencia y trazas. |
 | **3 · Factibilidad** | Ejecutar un par B1/B2 con el mismo presupuesto. Si el flujo y las mediciones se sostienen, fijar el protocolo y preparar pares adicionales con casos reservados. | Configuraciones congeladas y tabla por estrategia con calidad, infracciones y consumo. |
 | **4 · Lectura del avance** | Integrar resultados disponibles y actualizar el plan de tesis. Formular la campaña de confirmación según la variación observada. | Notebook ejecutado con enlaces a evidencia y cronograma actualizado. |
