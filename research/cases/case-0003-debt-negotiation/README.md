@@ -271,7 +271,7 @@ La mejora iterativa se compara con ese baseline; no está garantizada.
 
 ## Referencias del caso
 
-[Guía del estudio](../../../docs/README.md) · [Matriz de consistencia](../../../docs/academic/README.md)
+[Guía del estudio](../../../docs/README.md) · [Matriz de consistencia](../../../docs/README.md#matriz-de-consistencia)
 
 - [STOP](https://arxiv.org/abs/2310.02304): mejoradores; este caso no reproduce el paper.
 - [Automatic Prompt Optimization](https://arxiv.org/abs/2305.03495): búsqueda con feedback.

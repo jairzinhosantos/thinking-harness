@@ -2,7 +2,7 @@
 id: doc-0002
 title: "Plan de investigación"
 status: in-review
-revision: 23
+revision: 24
 created: 2026-09-29
 updated: 2026-12-04
 ---
@@ -13,7 +13,7 @@ updated: 2026-12-04
 
 ¿Cómo reducir el consumo total de tokens por turno de un agente de cobranzas simuladas manteniendo la calidad? Se comparan dos formas de ajustar instrucciones y rutas. La réplica en otro harness comprueba si se repite el ahorro al responder, con el mismo modelo. Un contraste posterior sobre el mismo harness mide cuánto cambia el resultado con un modelo de mayor capacidad.
 
-La [entrega académica](academic/README.md) reúne la matriz, el protocolo propuesto, el cronograma y el avance. El [caso de cobranzas](../research/cases/case-0003-debt-negotiation/README.md) conserva el índice de pruebas y sus resultados. La [síntesis bibliográfica](../research/synthesis/research-options.md) mantiene las alternativas de investigación.
+La [entrega académica](README.md#matriz-de-consistencia) reúne la matriz, el protocolo propuesto, el cronograma y el avance. El [caso de cobranzas](../research/cases/case-0003-debt-negotiation/README.md) conserva el índice de pruebas y sus resultados. La [síntesis bibliográfica](../research/synthesis/research-options.md) mantiene las alternativas de investigación.
 
 ## Método y gestión
 

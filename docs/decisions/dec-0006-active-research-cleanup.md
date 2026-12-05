@@ -2,7 +2,7 @@
 id: dec-0006
 title: "Limpieza y conservación de evidencia"
 status: in-review
-revision: 4
+revision: 5
 created: 2026-10-16
 updated: 2026-12-04
 ---
@@ -33,10 +33,12 @@ Una reorganización no acepta conclusiones científicas.
 
 | Versión anterior | Reemplazo |
 |---|---|
-| Propuesta doc-0009 en `1c2777c` | [Plan de tesis y matriz](../academic/README.md). ID retirado. |
+| Propuesta doc-0009 en `1c2777c` | [Plan de tesis y matriz](../README.md#matriz-de-consistencia). ID retirado. |
 | Guía de semana 8 en Docs | [Caso de cobranzas](../../research/cases/case-0003-debt-negotiation/README.md) y [notebook](../../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb). |
-| Avance y calendario duplicados en doc-0002 | [Cronograma académico](../academic/README.md#cronograma) y [resultados del caso](../../research/cases/case-0003-debt-negotiation/README.md#pruebas-ejecutadas). |
+| Avance y calendario duplicados en doc-0002 | [Cronograma académico](../README.md#cronograma) y [resultados del caso](../../research/cases/case-0003-debt-negotiation/README.md#pruebas-ejecutadas). |
 
 El PR #74 incorporó el índice, la transferencia y el protocolo de los PR #71, #72 y #73 en `4121915`. El contenido de `abe7e9a` coincide con el de ese commit. Los resultados históricos conservan sus rutas y registros.
 
 Se verificó que los archivos modificados por #71 (`9660a7d`), #72 (`69a4358`) y #73 (`f39004e`) coinciden con el contenido integrado en `4121915`. La versión de semana 12 del PR #75 ya está en develop (`cc2d824`).
+
+La matriz, el modelado y el cronograma se concentran en el [README de Docs](../README.md). La ruta académica anterior conserva enlaces a las secciones. El PDF de la matriz queda en el historial de Git.
