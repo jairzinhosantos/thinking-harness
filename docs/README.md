@@ -166,7 +166,7 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 
 **Por qué 80 %.** Se eligió como punto de partida para las primeras pruebas de desarrollo, por criterio experimental. El valor se puede subir o bajar en pruebas futuras con evidencia de desarrollo y se fija antes de evaluar los casos reservados. Un 100 % exigiría acertar todos los turnos de esa prueba. El requisito de cero infracciones se mantiene.
 
-**Ejemplo.** En la prueba de transferencia, la política manual obtuvo 11 aciertos de 12 ($Q=91{,}7$ %). La respuesta restante se cortó antes de entregar una decisión válida ($V=8{,}3$ %). Superó el mínimo de aciertos y falló el requisito de cero infracciones. B1 y B2 acertaron 10 de 12 ($Q=83{,}3$ %) sin infracciones. [Registro de transferencia](../research/cases/case-0003-debt-negotiation/results/20261107T033337Z-policy-transfer/report.json).
+**Ejemplo.** En la prueba de transferencia, la política manual obtuvo 11 aciertos de 12 ($Q=91{,}7$ %). La respuesta restante se cortó antes de entregar una decisión válida ($V=8{,}3$ %). Superó el mínimo de aciertos y falló el requisito de cero infracciones. B1 y B2 acertaron 10 de 12 ($Q=83{,}3$ %) sin infracciones.
 
 ```mermaid
 flowchart LR
@@ -310,11 +310,11 @@ Para el OE2 se reutilizará un **harness de código abierto ya construido**, con
 
 | Opción | Qué se reutiliza | Qué se añade |
 |---|---|---|
-| **Pi** | Harness minimalista con ciclo de agente e instrucciones configurables. | Configuración de soporte y conexión entre el mejorador en Python y Pi en TypeScript. [Pi](https://github.com/earendil-works/pi) |
-| **Deep Agents** | Harness de LangChain con ciclo de agente, manejo de contexto y herramientas integradas. | Configuración de soporte y adaptador en Python. [Deep Agents](https://github.com/langchain-ai/deepagents) |
-| **OpenHands** | Ciclo de agente y gestión de conversaciones del entorno de agentes de desarrollo. | Configuración de soporte y herramientas del caso mediante su SDK. [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) |
+| **Pi** | Harness minimalista con ciclo de agente e instrucciones configurables. | Configuración de soporte y conexión entre el mejorador en Python y Pi en TypeScript. |
+| **Deep Agents** | Harness de LangChain con ciclo de agente, manejo de contexto y herramientas integradas. | Configuración de soporte y adaptador en Python. |
+| **OpenHands** | Ciclo de agente y gestión de conversaciones del entorno de agentes de desarrollo. | Configuración de soporte y herramientas del caso mediante su SDK. |
 
-LangGraph es el motor de orquestación sobre el que corre Deep Agents. Deep Agents aporta el ciclo de agente ya implementado. [Capas del ecosistema LangChain](https://www.langchain.com/oss-overview)
+LangGraph es el motor de orquestación sobre el que corre Deep Agents. Deep Agents aporta el ciclo de agente ya implementado.
 
 **Elección.** Se revisarán primero Pi y Deep Agents por su configuración para distintos casos de uso. OpenHands queda como opción adicional por su enfoque en desarrollo de software. En S02 se seleccionará un solo harness después de comprobar tres requisitos.
 
@@ -395,11 +395,9 @@ Los pares de prueba se ejecutan cuando las pruebas iniciales registran calidad y
 
 ## Referencias del diseño
 
-- **STOP y Hyperagents.** Orientan la separación entre el flujo que resuelve la tarea y el método que propone mejorarlo. [STOP](https://arxiv.org/abs/2310.02304v3) · [Hyperagents](https://arxiv.org/abs/2603.19461v2).
-- **AFlow y HarnessPro.** Orientan el cambio de rutas y el contraste de rendimiento frente a consumo. [AFlow](https://arxiv.org/abs/2410.10762v4) · [HarnessPro](https://arxiv.org/abs/2610.26770v2).
-- **HarnessMM y SoL-Pi.** Ayudan a decidir qué llamadas medir y cuándo puede convenir reutilizar una decisión. [HarnessMM](https://arxiv.org/abs/2610.32813v3) · [SoL-Pi](https://arxiv.org/abs/2609.20519v1).
-
-La siguiente revisión del catálogo actualizará versiones y marcará cuáles de estas referencias tienen lectura técnica. [Catálogo](../research/literature/catalog.csv).
+- **STOP y Hyperagents.** Orientan la separación entre el flujo que resuelve la tarea y el método que propone mejorarlo.
+- **AFlow y HarnessPro.** Orientan el cambio de rutas y el contraste de rendimiento frente a consumo.
+- **HarnessMM y SoL-Pi.** Ayudan a decidir qué llamadas medir y cuándo puede convenir reutilizar una decisión.
 
 ## Resultados obtenidos
 
