@@ -2,9 +2,9 @@
 id: dec-0006
 title: "Limpieza y conservación de evidencia"
 status: in-review
-revision: 2
+revision: 3
 created: 2026-10-16
-updated: 2026-10-17
+updated: 2026-12-04
 ---
 
 # Limpieza y conservación de evidencia
@@ -28,3 +28,13 @@ El caso de código y su extensión de participación permanecieron separados. Es
 no alteró código, entradas, notebooks ni evidencia del caso de negociación. El traslado a
 `utils/` fue una decisión posterior. No reinterpretar el piloto v2 como resultados del objetivo v3.
 Una reorganización no acepta conclusiones científicas.
+
+## Entrega de semana 12
+
+| Versión anterior | Reemplazo |
+|---|---|
+| Propuesta doc-0009 en `1c2777c` | [Plan de tesis y matriz](../academic/README.md). ID retirado. |
+| Guía de semana 8 en Docs | [Caso de cobranzas](../../research/cases/case-0003-debt-negotiation/README.md) y [notebook](../../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb). |
+| Avance y calendario duplicados en doc-0002 | [Cronograma académico](../academic/README.md#cronograma) y [resultados del caso](../../research/cases/case-0003-debt-negotiation/README.md#pruebas-ejecutadas). |
+
+El PR #74 incorporó el índice, la transferencia y el protocolo de los PR #71, #72 y #73 en `4121915`. El contenido de `abe7e9a` coincide con el de ese commit. Los resultados históricos conservan sus rutas y registros.
