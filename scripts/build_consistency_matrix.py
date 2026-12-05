@@ -79,16 +79,14 @@ def build(font_dir=None):
     usable = width - 56
     story = [Paragraph('THINKING HARNESS  /  PROYECTO DE TESIS II', label), Spacer(1, 5),
              Paragraph('Matriz de consistencia', heading),
-             Paragraph('Mejora recursiva de harnesses agénticos con modelos de pesos abiertos', title), Spacer(1, 8),
-             Paragraph('<b>Problema.</b> Construir agentes exige ajustar instrucciones, roles y coordinación por ensayo y error. '
-                       'Se estudia su mejora automática y la adaptación de sus instrucciones de mejora.', style), Spacer(1, 6)]
-    definitions = [next(line for line in document.splitlines() if line.startswith(prefix))
-                   for prefix in ('**Decisión correcta:**', '**Restricciones críticas:**')]
-    story += [Paragraph(rich(text), small) for text in definitions]
-    story += [Spacer(1, 6)]
-    cells = [[Paragraph(x, th) for x in ['Nivel', 'Objetivo', 'Hipótesis', 'Variables', 'Indicadores y criterios']]]
-    cells += [[Paragraph(rich(value.strip().replace('**General**', '**OG**')), style) for value in row] for row in rows]
-    table = Table(cells, colWidths=[42, 214, 155, 110, usable - 521], repeatRows=1)
+             Paragraph('Automejora de harnesses agénticos con modelos de pesos abiertos', title), Spacer(1, 8)]
+    summary = ('**Problema.**', '**Decisión correcta.**', '**Restricciones críticas.**', '**Calidad requerida.**')
+    paragraphs = [next(line for line in document.splitlines() if line.startswith(prefix))
+                  for prefix in summary]
+    story += [Paragraph(rich(paragraphs[0]), style), Spacer(1, 8)]
+    cells = [[Paragraph(x, th) for x in ['Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Cómo se comprueba']]]
+    cells += [[Paragraph(rich(value.strip()), style) for value in row] for row in rows]
+    table = Table(cells, colWidths=[109, 160, 155, 107, usable - 531], repeatRows=1)
     table.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), navy), ('VALIGN', (0, 0), (-1, -1), 'TOP'),
         ('LEFTPADDING', (0, 0), (-1, -1), 7), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
@@ -97,19 +95,11 @@ def build(font_dir=None):
         ('LINEBELOW', (0, 0), (-1, 0), 1, burgundy), ('INNERGRID', (0, 1), (-1, -1), .3, line),
         ('BOX', (0, 1), (-1, -1), .4, line),
     ]))
-    story += [table, Spacer(1, 7),
-              Paragraph('<b>OG:</b> objetivo general. <b>Comparación:</b> B1 cambia el harness con instrucciones de mejora fijas (Z=0). '
-                        'B2 también puede actualizar esas instrucciones (Z=1). Modelo, evaluación y presupuesto se mantienen iguales.', small), Spacer(1, 4),
-              Paragraph('<b>Lectura:</b> q = respuestas correctas sin infracciones / respuestas evaluadas; '
-                        'v = respuestas con infracciones / respuestas evaluadas. N<sub>h</sub>: intervenciones humanas; '
-                        'T<sub>meta</sub>: tiempo hasta la meta; r<sub>uso</sub>: tokens, llamadas y costo; M<sub>h</sub>: minutos humanos. '
-                        'N<sub>uso</sub>: actualizaciones reutilizadas; V<sub>prot</sub>: cambios en partes protegidas; '
-                        'ρ<sub>traza</sub>: propuestas reconstruibles / registradas.', small), Spacer(1, 4),
-              Paragraph('Δ<sub>q</sub> y Δ<sub>v</sub>: diferencias medias B2 menos B1; L<sub>95</sub> y U<sub>95</sub>: '
-                        'límites inferior y superior del intervalo de confianza del 95%. Los valores medidos son estimaciones. '
-                        '<b>Umbrales propuestos, por fijar antes del contraste.</b> '
-                        'La búsqueda usa desarrollo/validación; test se reserva al final. '
-                        'El Test 1 revisa decisiones estructuradas, no conversaciones completas ni cumplimiento bancario real.', small)]
+    story += [table, Spacer(1, 9)]
+    for paragraph in paragraphs[1:]:
+        story += [Paragraph(rich(paragraph), small), Spacer(1, 4)]
+    story += [Paragraph('La estrategia de mejora puede ser fija o adaptable. Cada comparación usa los mismos casos, '
+                        'modelo y presupuesto. El evaluador comprueba las reglas del caso.', small)]
     content_height = sum(flowable.wrap(usable, height)[1] for flowable in story)
     if content_height > height - 58:
         raise ValueError(f'Content needs {content_height:.1f} pt; available {height - 58:.1f}; edit content rather than overflow')
@@ -119,7 +109,7 @@ def build(font_dir=None):
         canvas.setStrokeColor(line); canvas.line(28, 25, width - 28, 25)
         canvas.setFont('Matrix', 7); canvas.setFillColor(grey)
         canvas.drawString(28, 14, 'Jairzinho Santos')
-        canvas.drawRightString(width - 28, 14, 'Definiciones y Test 1 en develop  ·  1 / 1')
+        canvas.drawRightString(width - 28, 14, 'Plan, variables y evidencias en develop  ·  1 / 1')
         canvas.linkURL(LINK, (width - 250, 8, width - 28, 23), relative=0)
         canvas.restoreState()
     doc = SimpleDocTemplate(str(OUTPUT), pagesize=(width, height), leftMargin=28, rightMargin=28,

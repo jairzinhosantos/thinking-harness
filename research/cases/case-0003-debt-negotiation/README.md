@@ -164,7 +164,7 @@ V=\frac{\text{respuestas con al menos una infracción}}{N}.$$
 | Tope: 2.048 → 4.096 | Desaparecen los cortes; B1/B2 mantienen 7/8 | Más tokens no mejoran el puntaje final observado |
 | JSON restringido | Desaparecen los errores de esquema registrados | Persiste el fallo de elegir A cuando B cabe en dos cuotas |
 
-Valores y fundamento de temperatura, `top_p`, `top_k` y límite de salida: [guía de la entrega](../../../docs/README.md#definición-de-hiperparámetros).
+Valores y fundamento de temperatura, `top_p`, `top_k` y límite de salida: [ajuste de inferencia](notebooks/inference-tuning.ipynb).
 Prompts completos, candidatos rechazados y consumo: [lectura conjunta](notebooks/study-overview.ipynb).
 
 ## Escenarios y repeticiones
