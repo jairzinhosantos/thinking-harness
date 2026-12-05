@@ -1,0 +1,14 @@
+---
+config:
+  sequence:
+    mirrorActors: false
+---
+sequenceDiagram
+    actor C as Cliente
+    participant A as Agente de cobranzas
+    participant D as Registro simulado de deudas
+    C->>A: Puedo pagar 225 al mes
+    A->>D: Consulta deudas del caso
+    D-->>A: A = 200 · B = 300 · C = 600
+    Note over A,D: C exige una cuota de 300.<br/>B cabe en dos cuotas de 150.
+    A-->>C: Te ofrezco pagar B en dos cuotas de 150

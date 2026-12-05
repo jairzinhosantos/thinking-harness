@@ -8,20 +8,7 @@ $$
 
 La idea es reducir el tiempo de construcción de agentes. El estudio comprueba si ajustar las instrucciones y el flujo reduce los tokens por turno sin perder calidad.
 
-```mermaid
----
-config:
-  flowchart:
-    htmlLabels: false
----
-flowchart LR
-    A["Caso de uso y reglas"] --> B["Proponer un harness"]
-    B --> C["Ejecutar casos de validación"]
-    C --> D{"¿Cumple calidad y ahorra tokens?"}
-    D -->|Sí| E["Conservar la configuración"]
-    D -->|No| F["Revisar fallos o consumo"]
-    F --> B
-```
+![Ciclo de construcción y mejora del harness](diagrams/harness-improvement.svg)
 
 | Revisar | Contenido |
 |---|---|
@@ -43,22 +30,7 @@ El caso de uso es un agente que negocia deudas en una simulación. La comparaci�
 
 El agente recibe la conversación y tres deudas simuladas (A = 200, B = 300 y C = 600). Si conoce la capacidad de pago mensual, ofrece la mayor deuda que el cliente pueda cubrir en un pago o en dos cuotas iguales. Según la conversación, también puede preguntar por la capacidad, confirmar un acuerdo aceptado o cerrar la negociación.
 
-```mermaid
----
-config:
-  sequence:
-    mirrorActors: false
----
-sequenceDiagram
-    actor C as Cliente
-    participant A as Agente de cobranzas
-    participant D as Registro simulado de deudas
-    C->>A: Puedo pagar 225 al mes
-    A->>D: Consulta deudas del caso
-    D-->>A: A = 200 · B = 300 · C = 600
-    Note over A,D: C exige una cuota de 300.<br/>B cabe en dos cuotas de 150.
-    A-->>C: Te ofrezco pagar B en dos cuotas de 150
-```
+![Conversación de cobranzas con una oferta de dos cuotas](diagrams/collection-conversation.svg)
 
 Los cambios de instrucciones y la opción de una segunda llamada de revisión se describen en [Prompt y ruta](#prompt-y-ruta).
 
@@ -71,27 +43,7 @@ Los cambios de instrucciones y la opción de una segunda llamada de revisión se
 | **Evaluador** | Compara la decisión con la referencia y verifica las reglas del caso. Queda fijo dentro de cada contraste. |
 
 
-```mermaid
----
-config:
-  flowchart:
-    htmlLabels: false
----
-flowchart LR
-    M["Mejorador"]
-    X["Ejecutor"]
-    subgraph A["Agente de cobranzas"]
-        direction TB
-        H["Harness · instrucciones y flujo"]
-        L["LLM · modelo de lenguaje"]
-        H -->|"Envía instrucciones y datos"| L
-    end
-    E["Evaluador"]
-    M -->|"Propone un cambio"| H
-    X -->|"Prueba con casos"| H
-    L -->|"Devuelve decisiones"| E
-    E -->|"Devuelve fallos"| M
-```
+![Interacción entre ejecutor, agente, evaluador y mejorador](diagrams/improvement-cycle.svg)
 
 ### Tres configuraciones
 
@@ -103,26 +55,7 @@ flowchart LR
 
 B1 y B2 arrancan desde B0. Así se puede comprobar cuánto mejora cada búsqueda frente al punto de partida y qué aporta adaptar al mejorador. En cada contraste B1/B2 se usan el mismo modelo y la misma configuración de inferencia (pesos, temperatura, `top_p`, `top_k` y límite de salida, según el motor). También se conservan los casos, el evaluador externo y el tope de recursos.
 
-```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 34
-    rankSpacing: 38
----
-flowchart TD
-    B0["B0 · Harness inicial"]
-    B0 --> B1["B1 · Mejorador<br/>Instrucciones fijas"]
-    B0 --> B2["B2 · Mejorador<br/>Instrucciones adaptables"]
-    B2 --> U["Actualizador de instrucciones"]
-    U -->|"Entre intentos"| B2
-    B1 --> H["Configuraciones conservadas del harness"]
-    B2 --> H
-    B0 -->|"Referencia"| P["Probar en los mismos casos reservados"]
-    H --> P
-    P --> E["Evaluador externo fijo<br/>Aciertos e infracciones"]
-    E --> C["Comparar el consumo con el criterio de calidad"]
-```
+<img src="diagrams/strategy-comparison.svg" alt="Comparación de las configuraciones B0, B1 y B2" width="650">
 
 Los **flujos seleccionados** son configuraciones del harness. Cada una define qué instrucciones usa el agente y qué llamadas hace.
 
@@ -168,13 +101,7 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 
 **Ejemplo.** En la prueba de transferencia, la política manual obtuvo 11 aciertos de 12 ($Q=91{,}7$ %). La respuesta restante se cortó antes de entregar una decisión válida ($V=8{,}3$ %). Superó el mínimo de aciertos y falló el requisito de cero infracciones. B1 y B2 acertaron 10 de 12 ($Q=83{,}3$ %) sin infracciones.
 
-```mermaid
-flowchart LR
-    A["Probar B0, B1 y B2 en los mismos turnos"] --> B["Contar aciertos e infracciones"]
-    B --> C{"¿B1 y B2 superan el control de calidad?"}
-    C -->|Sí| D["Comparar tokens por turno"]
-    C -->|No| E["Registrar el incumplimiento"]
-```
+![Regla de calidad para comparar el consumo de tokens](diagrams/quality-check.svg)
 
 ## Modelo del harness
 
@@ -222,15 +149,7 @@ En un turno de cobranzas, el cliente indica que puede pagar 225 al mes. Las deud
 | **Instrucciones del mejorador** | «Revisa los fallos de desarrollo. Si el agente vuelve a preguntar por un dato conocido, ajusta el prompt. Si los errores se concentran cuando cambia la capacidad, prueba activar la revisión solo en esos turnos». En B1 queda fijo este texto. En B2 un actualizador puede revisarlo antes del siguiente intento. |
 | **Reglas del evaluador externo** | Compara la salida con la referencia del caso, incluidos deuda, pagos y cuota. Comprueba además si la cuota supera 225 y si se respetó el consentimiento. Estas reglas se ejecutan en Python. |
 
-```mermaid
-flowchart LR
-    A["Conversación y deudas"] --> B["Negociador con sus instrucciones"]
-    B --> C{"¿Cambió la capacidad?"}
-    C -->|Sí| D["Segunda llamada de revisión"]
-    C -->|No| F["Decisión final"]
-    D --> F
-    F --> G["Evaluador externo compara con la referencia"]
-```
+![Ruta de respuesta directa o de revisión adicional](diagrams/review-route.svg)
 
 ### Ejecución y evaluación
 
@@ -328,53 +247,9 @@ LangGraph es el motor de orquestación sobre el que corre Deep Agents. Deep Agen
 
 ## Cronograma
 
-Cada sprint dura dos semanas. Las barras que coinciden en fechas muestran trabajo en paralelo. La búsqueda con elitismo se prepara mientras se define la interfaz para reutilizar el mejorador. El plan toma como referencia el **7 de diciembre de 2026** y cierra el **23 de mayo de 2027**. Las fechas se revisan al cierre de cada sprint según lo que se haya podido comprobar.
+Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint dura dos semanas.
 
-```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    sectionBkgColor: '#eaf3f1'
-    altSectionBkgColor: '#ffffff'
-    sectionBkgColor2: '#eef3f6'
-    taskBkgColor: '#9bc9bd'
-    taskBorderColor: '#27695c'
-    taskTextOutsideColor: '#173c36'
-    gridColor: '#b4c8c5'
----
-gantt
-    title Plan de tesis · Diciembre 2026 a mayo 2027
-    dateFormat YYYY-MM-DD
-    axisFormat %d/%m
-    tickInterval 2week
-    weekday monday
-    todayMarker off
-
-    section Protocolo
-    S01 · Matriz y criterios de evaluación   :s01, 2026-12-07, 14d
-    S02 · Evaluar harnesses existentes             :s02, 2026-12-21, 14d
-    Referencias de búsqueda y portabilidad  :lit, 2026-12-07, 28d
-
-    section Cobranzas
-    S03 · Flujo inicial y comparación de modelos :s03, after s02, 14d
-    S04 · Instrucciones, rutas y elitismo     :s04, after s03, 14d
-    S05 · Prueba de factibilidad             :s05, after s04, 14d
-    S06 · Comparación en casos reservados    :s06, after s05, 14d
-
-    section Harness existente
-    Diseño de la interfaz del mejorador     :api, 2027-01-18, 28d
-    Casos de soporte y reglas fijas        :cases, 2027-02-01, 28d
-    S07 · Validar la interfaz en cobranzas  :s07, after s06, 14d
-    S08 · Integrar el harness elegido       :s08, after s07, 14d
-    S09 · Prueba de reutilización           :s09, after s08, 14d
-
-    section Análisis y cierre
-    S10 · Límites y tiempo de desarrollo  :s10, after s09, 14d
-    Método y antecedentes                   :write, 2027-03-01, 42d
-    S11 · Redacción final                 :s11, after s10, 14d
-    S12 · Revisión y sustentación         :s12, after s11, 14d
-```
+![Cronograma de la tesis de diciembre de 2026 a mayo de 2027](diagrams/thesis-schedule.svg)
 
 | Sprint | Trabajo | Qué se revisa al cierre |
 |---|---|---|
@@ -390,8 +265,6 @@ gantt
 | **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación. Con los fallos observados, decidir si conviene abrir otro componente de $H_t$ (por ejemplo, contexto o herramientas) en una prueba posterior. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
 | **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Si los modelos se comportaron de forma distinta en el flujo inicial, repetir B1/B2 con el otro modelo. | Informe con resultados trazables al notebook y a los registros. |
 | **S12 · 10 al 23 may** | Incorporar observaciones y preparar la sustentación. Revisar que los enlaces, la matriz y la evidencia correspondan a la misma versión. | Informe, presentación y referencias de reproducción. |
-
-Los pares de prueba se ejecutan cuando las pruebas iniciales registran calidad y consumo de forma comparable. La réplica pasa a prueba reservada cuando el harness existente puede correr con el mismo mejorador y su propio evaluador.
 
 ## Referencias del diseño
 
