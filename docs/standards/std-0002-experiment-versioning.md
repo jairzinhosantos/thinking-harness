@@ -2,9 +2,9 @@
 id: std-0002
 title: "Versiones y recursos experimentales"
 status: in-review
-revision: 3
+revision: 4
 created: 2026-09-29
-updated: 2026-10-17
+updated: 2026-12-04
 ---
 
 # Versiones y recursos experimentales
@@ -22,7 +22,7 @@ Identificar código por commit; usar SemVer cuando exista una interfaz publicada
 
 Publicar registros en `results/<run-id>/` dentro del caso. Salida local sin depurar puede
 permanecer en `runs/`, ignorado por Git; documentar procedencia y tratamiento al publicarla.
-Los prompts quedan en `prompts/`, con padre, hash y evaluación. En el piloto actual, `p000`
+Los prompts quedan en `prompts/`, con padre, hash y evaluación. En la búsqueda inicial, `p000`
 es la semilla y `p001` el baseline generado; los siguientes IDs no implican mejora aceptada.
 Otros artefactos definen su identidad en el protocolo, sin adoptar un prefijo de prompts.
 

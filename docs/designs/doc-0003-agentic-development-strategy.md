@@ -2,14 +2,14 @@
 id: doc-0003
 title: "Estrategia de desarrollo con agentes"
 status: draft
-revision: 2
+revision: 3
 created: 2026-09-29
-updated: 2026-10-17
+updated: 2026-12-04
 ---
 
 # Estrategia de desarrollo con agentes
 
-**Propuesta para un piloto posterior.** No habilita agentes persistentes, programaciones
+**Propuesta para una prueba posterior.** No habilita agentes persistentes, programaciones
 ni un bucle autónomo. Asistir al desarrollo y evaluar científicamente la mejora de un harness
 son actividades distintas. Los agentes no alteran datos reservados ni criterios para aprobar una prueba.
 
@@ -35,7 +35,7 @@ flowchart LR
 La corrección tiene un límite de intentos y costo; un desacuerdo sin resolver pasa a Review.
 El [estándar de ramas](../standards/std-0003-branching-and-releases.md) define la integración posterior.
 
-## Primer piloto propuesto
+## Primera prueba propuesta
 
 1. Seleccionar una tarea determinista, sin llamadas adicionales a modelos externos.
 2. Fijar criterios y [contrato de transferencia](../templates/agent-handoff.md).

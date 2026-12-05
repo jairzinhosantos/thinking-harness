@@ -2,9 +2,9 @@
 id: case-0001
 title: "Harness de corrección de código"
 status: draft
-revision: 8
+revision: 9
 created: 2026-10-02
-updated: 2026-10-17
+updated: 2026-12-04
 language: es
 ---
 
@@ -23,7 +23,7 @@ compara harnesses sobre varias tareas.
 
 Caso candidato: ejemplos ficticios, sin implementación ni resultados. Empezar con un paquete
 Python pequeño y local. El desarrollo de repositorios completos, despliegue, entrenamiento y
-cambios recursivos del optimizador quedan fuera del primer piloto. Comparar con [case-0003](../case-0003-debt-negotiation/README.md).
+cambios recursivos del optimizador quedan fuera de la primera prueba. Comparar con [case-0003](../case-0003-debt-negotiation/README.md).
 
 ## 2. Un diseño posible
 
@@ -166,7 +166,7 @@ Son niveles de complejidad propuestos, no dificultades medidas.
 
 Un bucle LLM → editar → evaluar → conservar es el **comparador básico**, no una novedad por sí mismo.
 La mejora del mecanismo que propone cambios requeriría modificar también `optimizer.py` y demostrar
-una ventaja frente a ese comparador. Eso queda fuera del primer piloto; no se afirma RSI por repetir el bucle.
+una ventaja frente a ese comparador. Eso queda fuera de la primera prueba; no se afirma RSI por repetir el bucle.
 
 | Comparación | Pregunta |
 |---|---|

@@ -2,9 +2,9 @@
 id: doc-0005
 title: "Matriz de escenarios y plan de EDA para corrección de código"
 status: draft
-revision: 8
+revision: 9
 created: 2026-10-09
-updated: 2026-10-17
+updated: 2026-12-04
 language: es
 ---
 
@@ -19,7 +19,7 @@ y una intervención viable mediante análisis exploratorio de datos (EDA).
 no demuestra causalidad, mejora o beneficio económico.
 
 El [diseño ilustrativo](README.md#2-un-diseño-posible) separa corregir
-código de tarea de proponer cambios al harness. El piloto de 36 ejecuciones evalúa solo un
+código de tarea de proponer cambios al harness. La prueba de 36 ejecuciones evalúa solo un
 harness fijo; buscar cambios mediante un optimizador requiere otro protocolo y presupuesto.
 Siguen abiertos el método y su ventaja frente a un bucle simple de edición/evaluación con LLM.
 
@@ -64,7 +64,7 @@ No optimizar candidatos durante el EDA.
 **Muestra provisional:** 6 plantillas no L0 × 2 instancias × 3 repeticiones = **36 ejecuciones**.
 L0 y repeticiones justificadas son adicionales. Estima viabilidad, no potencia estadística.
 Agrupar generadores, familias y variantes relacionadas al separar desarrollo/validación/evaluación final.
-Todo dato del piloto inspeccionado pasa a desarrollo; las tareas finales no se tocan. Las repeticiones no son tareas independientes.
+Todo dato de la prueba inspeccionado pasa a desarrollo; las tareas finales no se tocan. Las repeticiones no son tareas independientes.
 
 Avanzar solo con medición válida y costo viable. Conservar niveles previos como regresión;
 fijar las cohortes comparadas e informar adiciones por separado. Si L1 está saturado, conservarlo
@@ -76,7 +76,7 @@ flowchart TD
     B --> C{¿Controles aceptados?}
     C -->|No| D[Corregir el diseño de medición]
     D --> B
-    C -->|Sí| E[Piloto L1 con baseline fijo]
+    C -->|Sí| E[Prueba L1 con baseline fijo]
     E --> F[Revisar fallos y costo]
     F --> G[L2 reglas relacionadas]
     G --> H[L3 contratos y contexto]
@@ -109,7 +109,7 @@ Los costos monetarios requieren tarifas fechadas y moneda. Los gráficos previst
 ```mermaid
 flowchart TD
     T[Definiciones de tareas de desarrollo] --> C[Cobertura, duplicados y revisión de referencias]
-    T --> B[Piloto aprobado con baseline fijo]
+    T --> B[Prueba aprobada con baseline fijo]
     B --> R[Registros por tarea: resultados, intentos y recursos]
     R --> A[Patrones de fallo, variabilidad y costo]
     C --> D[Informe de EDA con limitaciones]

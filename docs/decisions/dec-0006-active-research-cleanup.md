@@ -2,7 +2,7 @@
 id: dec-0006
 title: "Limpieza y conservación de evidencia"
 status: in-review
-revision: 5
+revision: 6
 created: 2026-10-16
 updated: 2026-12-04
 ---
@@ -26,7 +26,7 @@ incluidos resultados negativos o incompletos.
 
 El caso de código y su extensión de participación permanecieron separados. Esta limpieza
 no alteró código, entradas, notebooks ni evidencia del caso de negociación. El traslado a
-`utils/` fue una decisión posterior. No reinterpretar el piloto v2 como resultados del objetivo v3.
+`utils/` fue una decisión posterior. No reinterpretar la prueba inicial v2 como resultados del objetivo v3.
 Una reorganización no acepta conclusiones científicas.
 
 ## Entrega de semana 12

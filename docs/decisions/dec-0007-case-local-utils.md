@@ -2,9 +2,9 @@
 id: dec-0007
 title: "Utilidades Python dentro del caso"
 status: in-review
-revision: 4
+revision: 5
 created: 2026-10-16
-updated: 2026-11-06
+updated: 2026-12-04
 ---
 
 # Utilidades Python dentro del caso
@@ -43,7 +43,7 @@ y `api_reference_test.py`. Sus versiones permanecen en Git y en las fuentes hist
 - `task.py`: contratos, evaluación y selección compartidos.
 - `models.py`: transporte local o API; no decide qué política conservar.
 - `inference_tuning.py`: control con política fija, sin bucle de automejora.
-- `study_view.py`: lectura principal. `notebook_view.py`: presentación de pilotos anteriores.
+- `study_view.py`: lectura principal. `notebook_view.py`: presentación de pruebas anteriores.
 - `structured_output.py`: extensión opcional del formato, usada solo cuando se solicita.
 
 Las nuevas ejecuciones fijan fuentes en un commit y registran hashes, configuración y entorno.
