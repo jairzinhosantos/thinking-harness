@@ -8,7 +8,7 @@ Se busca reducir el tiempo que toma construir un agente automatizando parte de s
 
 **Problema.** Cambiar las instrucciones o el orden de las llamadas puede ahorrar tokens, pero también afectar decisiones que ya funcionaban. El problema es encontrar un flujo que consuma menos, conserve la calidad y compense lo que costó encontrarlo.
 
-El **harness** es el software que organiza las instrucciones, las llamadas al modelo y el paso de un agente a otro. La prueba principal usa cobranzas simuladas con Qwen3 8B y pesos fijos. El flujo puede responder directamente o activar una llamada adicional de revisión.
+El **harness** es el software que organiza las instrucciones, las llamadas al modelo y el paso de un agente a otro. La prueba principal usa cobranzas simuladas con Qwen3 8B y pesos fijos. [Ejemplo de instrucciones y ruta](#prompt-y-ruta). El flujo puede responder directamente o activar una llamada adicional de revisión.
 
 | Componente | Qué hace en la prueba |
 |---|---|
@@ -54,6 +54,95 @@ flowchart LR
 **Restricciones críticas.** Se exige formato válido y un plan permitido. La cuota debe caber en la capacidad declarada. Un rechazo explícito detiene la oferta. Solo se confirma un plan que el cliente aceptó.
 
 **Calidad requerida.** Se propone un mínimo de 80 % de turnos correctos sin infracción y cero infracciones observadas. En cada caso, los flujos seleccionados deben respetar la pérdida máxima acordada frente al flujo inicial. Para hablar de ahorro frente a la variante fija, la adaptable también debe respetar ese margen en la comparación directa. El horizonte de uso y el margen se fijarán antes de abrir la prueba.
+
+## Modelado propuesto
+
+### Prompt y ruta
+
+En un turno de cobranzas, el cliente indica que puede pagar 225 al mes. Las deudas son A = 200, B = 300 y C = 600. Se permiten hasta dos pagos. La decisión esperada es ofrecer **B en dos cuotas de 150**. C queda fuera porque su cuota sería de 300.
+
+| Pieza | Ejemplo |
+|---|---|
+| **Instrucciones del negociador** | «Si ya se conoce la capacidad, ofrece la mayor deuda cuya cuota pueda pagar el cliente». El modelo recibe ese texto al decidir la oferta. |
+| **Ruta del harness** | «Si el cliente cambió su capacidad de pago durante la conversación, activa una segunda llamada que revise la propuesta. En los demás turnos, entrega la primera respuesta». Esta regla indica qué llamadas ejecuta el software y cuándo. |
+| **Instrucciones del mejorador** | «Revisa los fallos de desarrollo. Si el agente vuelve a preguntar por un dato conocido, ajusta el prompt. Si los errores se concentran cuando cambia la capacidad, prueba activar la revisión solo en esos turnos». En B1 queda fijo este texto. En B2 un actualizador puede revisarlo antes del siguiente intento. |
+| **Reglas del evaluador externo** | Compara la salida con la referencia del caso, incluidos deuda, pagos y cuota. Comprueba además si la cuota supera 225 y si se respetó el consentimiento. En el piloto estas reglas se ejecutan en Python. |
+
+```mermaid
+flowchart LR
+    A["Conversación y deudas"] --> B["Negociador con sus instrucciones"]
+    B --> C{"¿Cambió la capacidad?"}
+    C -->|Sí| D["Segunda llamada de revisión"]
+    C -->|No| F["Decisión final"]
+    D --> F
+    F --> G["Evaluador externo compara con la referencia"]
+```
+
+Los textos y la ruta son ejemplos de diseño. El piloto probado cambia el texto que recibe el negociador y mantiene fija la secuencia de llamadas. [Código del evaluador y los prompts del piloto](../../research/cases/case-0003-debt-negotiation/utils/task.py).
+
+### Modelo del harness
+
+El borrador propone ampliar $H_t$ para describir las piezas del harness en el intento $t$. Se toma como **modelo de referencia** para organizar el trabajo.
+
+$$
+H_t = (P_t, W_t, T_t, C_t, K_t, V_t).
+$$
+
+| Componente | Qué representa | Alcance inicial |
+|---|---|---|
+| $P_t$ | Prompts y políticas de los agentes. | Editable. Instrucciones del negociador. |
+| $W_t$ | Workflow: orden de llamadas y condiciones que abren cada ruta. | Editable. Respuesta directa o segunda llamada cuando cambia la capacidad. |
+| $T_t$ | Herramientas disponibles. | Fijas por caso. |
+| $C_t$ | Datos y contexto que recibe cada llamada. | Fija la forma de preparar el historial y las deudas. |
+| $K_t$ | Memoria y habilidades reutilizables. | Fijas o ausentes según el harness. |
+| $V_t$ | Verificación interna del flujo, como la revisión antes de responder. | Verificador fijo. Su activación se decide en $W_t$. |
+
+Aquí $V_t$ es el verificador interno. En la tabla de métricas, $V_b$ es el **porcentaje de turnos con infracción**. El ejecutor $X$ aplica $H_t$ con el modelo fijo $M$ al turno $x_i$. El evaluador externo $E_{\mathrm{ext}}$ compara la decisión $y_{t,i}$ con la referencia $r_i$.
+
+$$
+y_{t,i} = X(H_t,M,x_i),
+\qquad
+(a_{t,i},v_{t,i}) = E_{\mathrm{ext}}(y_{t,i},r_i).
+$$
+
+Aquí $a_{t,i}$ vale 1 si la decisión es correcta y cumple las reglas. $v_{t,i}$ vale 1 si hay alguna infracción.
+
+La tabla propone un espacio de búsqueda sobre $P_t$ y $W_t$. Herramientas, contexto, memoria y verificación interna se podrán estudiar por separado si el contraste inicial justifica ampliar el alcance.
+
+### Proponer y seleccionar
+
+En el intento $t$, $H_t$ es la mejor configuración conservada, $M$ es el modelo con pesos fijos y $D_t$ reúne las trazas de desarrollo. Las instrucciones $\phi_t$ le dicen al mejorador $I$ cómo proponer el siguiente cambio. $F_t$ reúne el diagnóstico de la candidata en desarrollo y $U$ es el actualizador de instrucciones.
+
+$$
+\widetilde H_{t+1}=I_{\phi_t}(H_t,D_t,M),
+\qquad
+\phi_{t+1}=
+\begin{cases}
+\phi_0 & \text{en B1},\\
+U(\phi_t,F_t,M) & \text{en B2 cuando la actualización es válida},\\
+\phi_t & \text{en B2 en los demás intentos}.
+\end{cases}
+$$
+
+En B0 se usa $H_0$ sin proponer cambios. En B2 una candidata descartada también puede aportar fallos para revisar $\phi_t$. Las trazas reservadas para la prueba final quedan fuera de ambas búsquedas.
+
+**Selección elitista.** Conservar la mejor configuración encontrada hasta ese intento. Una candidata válida la reemplaza cuando consume menos tokens por turno en validación, cumple las reglas de calidad del estudio y alcanza al menos la calidad de la vigente en esos casos.
+
+$$
+H_{t+1}=
+\begin{cases}
+\widetilde H_{t+1} & \text{si la candidata cumple las tres condiciones},\\
+H_t & \text{en los demás casos}.
+\end{cases}
+$$
+
+1. $R_{\mathrm{val}}(\widetilde H_{t+1}) < R_{\mathrm{val}}(H_t)$, donde $R_{\mathrm{val}}$ mide los tokens por turno en validación.
+2. $Q_{\mathrm{val}}(\widetilde H_{t+1}) \geq Q_{\mathrm{val}}(H_t)$, donde $Q_{\mathrm{val}}$ mide el porcentaje de aciertos sin infracción en validación.
+3. La candidata alcanza el piso de calidad fijado y registra cero infracciones.
+
+Un empate en consumo conserva la versión vigente. Si se prueban varias candidatas en un intento, se aplica el mismo tope de recursos en B1 y B2 y se elige la admisible de menor consumo, con un desempate predefinido. El costo de las candidatas descartadas también se cuenta.
+
+El piloto usa una regla distinta: acepta una política cuando aumenta la calidad en validación y mantiene cero infracciones. La regla de ahorro se evaluará en el siguiente contraste. La selección usa validación. El objetivo general se comprueba con los flujos congelados en casos reservados, incluyendo el costo real de búsqueda. [Regla del piloto](../../research/cases/case-0003-debt-negotiation/utils/task.py#L165).
 
 ## Cómo se mide
 
@@ -119,7 +208,7 @@ Cada estrategia ganó **50 puntos porcentuales** frente a la política inicial. 
 
 ## Cronograma
 
-Cada sprint dura dos semanas. El plan toma como referencia el **7 de diciembre de 2026** y cierra el **23 de mayo de 2027**. Las fechas se revisan al cierre de cada sprint según lo que se haya podido comprobar.
+Cada sprint dura dos semanas. Las barras que coinciden en fechas muestran trabajo en paralelo. La búsqueda con elitismo se prepara mientras se define la interfaz para reutilizar el mejorador. El plan toma como referencia el **7 de diciembre de 2026** y cierra el **23 de mayo de 2027**. Las fechas se revisan al cierre de cada sprint según lo que se haya podido comprobar.
 
 ```mermaid
 ---
@@ -144,21 +233,25 @@ gantt
 
     section Protocolo
     S01 · Matriz y criterios de evaluación   :s01, 2026-12-07, 14d
-    S02 · Literatura y elección del harness  :s02, after s01, 14d
+    S02 · Literatura y elección del harness  :s02, 2026-12-21, 14d
+    Referencias de búsqueda y portabilidad  :lit, 2026-12-07, 28d
 
     section Cobranzas
     S03 · Flujo inicial y registro de tokens :s03, after s02, 14d
-    S04 · Ajuste de instrucciones y rutas    :s04, after s03, 14d
+    S04 · Instrucciones, rutas y elitismo     :s04, after s03, 14d
     S05 · Prueba de factibilidad             :s05, after s04, 14d
     S06 · Comparación en casos reservados    :s06, after s05, 14d
 
     section Harness existente
-    S07 · Interfaz común del mejorador      :s07, after s06, 14d
-    S08 · Adaptador y casos de soporte      :s08, after s07, 14d
+    Diseño de la interfaz del mejorador     :api, 2027-01-18, 28d
+    Casos de soporte y reglas fijas        :cases, 2027-02-01, 28d
+    S07 · Validar la interfaz en cobranzas  :s07, after s06, 14d
+    S08 · Adaptar el harness existente      :s08, after s07, 14d
     S09 · Prueba de reutilización           :s09, after s08, 14d
 
     section Análisis y cierre
     S10 · Límites y tiempo de desarrollo  :s10, after s09, 14d
+    Método y antecedentes                   :write, 2027-03-01, 42d
     S11 · Redacción final                 :s11, after s10, 14d
     S12 · Revisión y sustentación         :s12, after s11, 14d
 ```
@@ -168,13 +261,13 @@ gantt
 | **S01 · 7 al 20 dic** | Cerrar la matriz. Definir qué cuenta como acierto, cuánto puede caer la calidad, cuántos usos se tomarán como referencia y cuánto puede gastar cada búsqueda. | Matriz aprobada y protocolo con reglas, métricas y presupuesto. |
 | **S02 · 21 dic al 3 ene** | Revisar los papers que aportan al diseño de la búsqueda y al cálculo de consumo. Elegir un harness ya disponible que permita editar instrucciones o rutas y registrar sus llamadas. | Catálogo actualizado, referencias del diseño y versión del harness elegido. |
 | **S03 · 4 al 17 ene** | Preparar el flujo inicial de cobranzas y los casos con su decisión esperada. Registrar por separado los tokens usados al buscar y al responder. | Flujo inicial validado, casos versionados y un registro de consumo que se pueda comprobar. |
-| **S04 · 18 al 31 ene** | Añadir respuesta directa y revisión opcional. Permitir que las dos estrategias ajusten instrucciones y rutas. La adaptable también puede revisar cómo propone cambios. | Configuraciones ejecutables y trazas que muestran qué cambió por intento. |
+| **S04 · 18 al 31 ene** | Añadir respuesta directa y revisión opcional. Permitir que las dos estrategias ajusten instrucciones y rutas. La adaptable también puede revisar cómo propone cambios. Probar la selección elitista con candidatas que mejoran, empatan y fallan. | Trazas de propuestas, versión conservada y motivo de selección. |
 | **S05 · 1 al 14 feb** | Correr un par con el mismo flujo inicial, modelo y presupuesto. Revisar cortes, reglas, calidad y costo por fase en desarrollo y validación. | Primer par reproducible y protocolo listo para la prueba reservada. |
 | **S06 · 15 al 28 feb** | Correr los pares acordados. Congelar los flujos elegidos antes de abrir los casos reservados. Comparar aciertos, infracciones, tokens por turno y costo total según el número de usos acordado. | Notebook ejecutado, resultados por par y costo de búsqueda separado del costo de ejecución. |
-| **S07 · 1 al 14 mar** | Definir qué recibe el mejorador de cualquier harness: objetivo del caso, partes editables, fallos y consumo. Pasar los detalles de cobranzas al adaptador del caso. | El mismo mejorador vuelve a correr con el adaptador de cobranzas. |
-| **S08 · 15 al 28 mar** | Conectar el harness existente. Preparar el caso candidato de soporte con datos sintéticos, decisiones esperadas y un flujo inicial funcional. | Adaptador, versión del harness, casos reservados y comprobación del registro de tokens. |
+| **S07 · 1 al 14 mar** | Validar en cobranzas la interfaz diseñada desde S04. Pasar al adaptador los detalles del caso y documentar qué opciones de $H_t$ pueden cambiar. | El mismo mejorador vuelve a correr con el adaptador de cobranzas. |
+| **S08 · 15 al 28 mar** | Conectar el harness existente. Usar los casos de soporte preparados en paralelo desde S05 y establecer un flujo inicial funcional. | Adaptador, versión del harness, casos reservados y comprobación del registro de tokens. |
 | **S09 · 29 mar al 11 abr** | Buscar un flujo nuevo en el segundo harness con el mismo mejorador y el mismo modelo. Ejecutar toda la prueba reservada. | Configuración nueva y resultado de calidad. Si se compara consumo, se informa si el ahorro también se observó. |
-| **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación en el mismo caso. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
+| **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación. Con los fallos observados, decidir si conviene abrir otro componente de $H_t$ (por ejemplo, contexto o herramientas) en una prueba posterior. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
 | **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Si hay presupuesto, repetir un contraste con otro modelo sobre el mismo harness. | Borrador con resultados trazables al notebook y a los registros. |
 | **S12 · 10 al 23 may** | Incorporar observaciones y preparar la sustentación. Revisar que los enlaces, la matriz y la evidencia correspondan a la misma versión. | Informe, presentación y referencias de reproducción. |
 
