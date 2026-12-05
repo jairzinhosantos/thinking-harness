@@ -314,7 +314,7 @@ Para el OE2 se reutilizará un **harness de código abierto ya construido**, con
 | **Deep Agents** | Harness de LangChain con ciclo de agente, manejo de contexto y herramientas integradas. | Configuración de soporte y adaptador en Python. [Deep Agents](https://github.com/langchain-ai/deepagents) |
 | **OpenHands** | Ciclo de agente y gestión de conversaciones del entorno de agentes de desarrollo. | Configuración de soporte y herramientas del caso mediante su SDK. [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) |
 
-LangGraph es el motor de orquestación sobre el que corre Deep Agents. El candidato para la réplica es Deep Agents, con su ciclo de agente ya implementado. [Capas del ecosistema LangChain](https://www.langchain.com/oss-overview)
+LangGraph es el motor de orquestación sobre el que corre Deep Agents. Deep Agents aporta el ciclo de agente ya implementado. [Capas del ecosistema LangChain](https://www.langchain.com/oss-overview)
 
 **Elección.** Se revisarán primero Pi y Deep Agents por su configuración para distintos casos de uso. OpenHands queda como opción adicional por su enfoque en desarrollo de software. En S02 se seleccionará un solo harness después de comprobar tres requisitos.
 
@@ -403,14 +403,14 @@ La siguiente revisión del catálogo actualizará versiones y marcará cuáles d
 
 ## Resultados obtenidos
 
-| Prueba | H0 | B1 · Fija | B2 · Adaptable |
-|---|---:|---:|---:|
-| Qwen3 8B · Casos de prueba | 3/8 | 7/8 | 7/8 |
-| Qwen3 8B · Casos nuevos | 3/12 | 10/12 | 10/12 |
-| GPT-4o mini · Casos de prueba | 2/8 | 2/8 | 2/8 |
+- **Qwen3 8B.** B1 y B2 mejoraron de 3/8 a 7/8 aciertos. En 12 casos nuevos pasaron de 3/12 a 10/12, con cero infracciones.
+- **Consumo.** B1 y B2 conservaron la misma política y usaron los mismos tokens al responder los 12 casos nuevos. La búsqueda de B2 consumió 63.835 tokens y la de B1, 37.722.
+- **GPT-4o mini.** La política inicial y las dos estrategias quedaron en 2/8 aciertos.
 
-Las cifras son aciertos sobre el total de cada prueba. Las configuraciones del cuadro registraron cero infracciones. Con Qwen3 8B, B1 y B2 conservaron la misma política. En los 12 casos nuevos, cada una usó 16.548 tokens. La búsqueda de B2 usó 63.835 tokens y la de B1, 37.722.
+### Siguiente etapa
 
-**Siguiente prueba.** Los ajustes de política mejoraron los aciertos con Qwen3 8B. En la siguiente etapa se probará también cuándo conviene activar una revisión adicional. Se usarán casos reservados para comprobar si el cambio reduce los tokens por turno y mantiene la calidad. La réplica probará el mismo método en otro harness.
+1. Probar un modelo de mayor capacidad sobre los mismos casos para medir si cambia la calidad y cuánto cuesta responder.
+2. Permitir que el mejorador ajuste las instrucciones y la ruta del agente, por ejemplo cuándo resolver directo y cuándo hacer una revisión antes de responder. Medir el efecto sobre la calidad y los tokens por turno.
+3. Repetir la comparación en un [harness de código abierto ya construido](#segundo-harness), con un caso de soporte. Se reutilizará su ciclo de ejecución y se adaptarán las instrucciones, la ruta y la evaluación al nuevo caso.
 
 [Pruebas ejecutadas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#2-pruebas-ejecutadas) · [Gráficos de resultados](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#15-gráficos-de-resultados).
