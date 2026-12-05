@@ -1,0 +1,18 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 34
+    rankSpacing: 38
+---
+flowchart TD
+    B0["B0 · Harness inicial"]
+    B0 --> B1["B1 · Mejorador<br/>Instrucciones fijas"]
+    B0 --> B2["B2 · Mejorador<br/>Instrucciones adaptables"]
+    B2 --> U["Actualizador de instrucciones"]
+    U -->|"Entre intentos"| B2
+    B1 --> H["Configuraciones conservadas del harness"]
+    B2 --> H
+    B0 -->|"Referencia"| P["Probar en los mismos casos reservados"]
+    H --> P
+    P --> E["Evaluador externo fijo<br/>Aciertos e infracciones"]
+    E --> C["Comparar el consumo con el criterio de calidad"]

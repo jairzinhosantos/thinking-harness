@@ -1,0 +1,7 @@
+flowchart LR
+    A["Conversación y deudas"] --> B["Negociador con sus instrucciones"]
+    B --> C{"¿Cambió la capacidad?"}
+    C -->|Sí| D["Segunda llamada de revisión"]
+    C -->|No| F["Decisión final"]
+    D --> F
+    F --> G["Evaluador externo compara con la referencia"]

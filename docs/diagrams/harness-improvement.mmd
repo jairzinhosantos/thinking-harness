@@ -1,0 +1,12 @@
+---
+config:
+  flowchart:
+    htmlLabels: false
+---
+flowchart LR
+    A["Caso de uso y reglas"] --> B["Proponer un harness"]
+    B --> C["Ejecutar casos de validación"]
+    C --> D{"¿Cumple calidad y ahorra tokens?"}
+    D -->|Sí| E["Conservar la configuración"]
+    D -->|No| F["Revisar fallos o consumo"]
+    F --> B

@@ -1,0 +1,5 @@
+flowchart LR
+    A["Probar B0, B1 y B2 en los mismos turnos"] --> B["Contar aciertos e infracciones"]
+    B --> C{"¿B1 y B2 superan el control de calidad?"}
+    C -->|Sí| D["Comparar tokens por turno"]
+    C -->|No| E["Registrar el incumplimiento"]

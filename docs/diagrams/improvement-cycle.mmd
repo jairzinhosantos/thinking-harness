@@ -1,0 +1,19 @@
+---
+config:
+  flowchart:
+    htmlLabels: false
+---
+flowchart LR
+    M["Mejorador"]
+    X["Ejecutor"]
+    subgraph A["Agente de cobranzas"]
+        direction TB
+        H["Harness · instrucciones y flujo"]
+        L["LLM · modelo de lenguaje"]
+        H -->|"Envía instrucciones y datos"| L
+    end
+    E["Evaluador"]
+    M -->|"Propone un cambio"| H
+    X -->|"Prueba con casos"| H
+    L -->|"Devuelve decisiones"| E
+    E -->|"Devuelve fallos"| M

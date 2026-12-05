@@ -1,0 +1,47 @@
+---
+config:
+  theme: base
+  gantt:
+    fontSize: 13
+    sectionFontSize: 13
+    leftPadding: 125
+  themeVariables:
+    sectionBkgColor: '#eaf3f1'
+    altSectionBkgColor: '#ffffff'
+    sectionBkgColor2: '#eef3f6'
+    taskBkgColor: '#9bc9bd'
+    taskBorderColor: '#27695c'
+    taskTextOutsideColor: '#173c36'
+    gridColor: '#b4c8c5'
+---
+gantt
+    title Plan de tesis · Diciembre 2026 a mayo 2027
+    dateFormat YYYY-MM-DD
+    axisFormat %d/%m
+    tickInterval 2week
+    weekday monday
+    todayMarker off
+
+    section Protocolo
+    S01 · Matriz y criterios de evaluación   :s01, 2026-12-07, 14d
+    S02 · Evaluar harnesses existentes             :s02, 2026-12-21, 14d
+    Referencias de búsqueda y portabilidad  :lit, 2026-12-07, 28d
+
+    section Cobranzas
+    S03 · Flujo inicial y comparación de modelos :s03, after s02, 14d
+    S04 · Instrucciones, rutas y elitismo     :s04, after s03, 14d
+    S05 · Prueba de factibilidad             :s05, after s04, 14d
+    S06 · Comparación en casos reservados    :s06, after s05, 14d
+
+    section Harness existente
+    Diseño de la interfaz del mejorador     :api, 2027-01-18, 28d
+    Casos de soporte y reglas fijas        :cases, 2027-02-01, 28d
+    S07 · Validar la interfaz en cobranzas  :s07, after s06, 14d
+    S08 · Integrar el harness elegido       :s08, after s07, 14d
+    S09 · Prueba de reutilización           :s09, after s08, 14d
+
+    section Análisis y cierre
+    S10 · Límites y tiempo de desarrollo  :s10, after s09, 14d
+    Método y antecedentes                   :write, 2027-03-01, 42d
+    S11 · Redacción final                 :s11, after s10, 14d
+    S12 · Revisión y sustentación         :s12, after s11, 14d

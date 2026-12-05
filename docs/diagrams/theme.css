@@ -1,0 +1,33 @@
+/* Keep text and connections legible when the SVG inherits a dark canvas. */
+@media (prefers-color-scheme: dark) {
+  #my-svg.flowchart .flowchart-link {
+    stroke: #9eabb8;
+  }
+  #my-svg.flowchart .marker {
+    fill: #9eabb8;
+    stroke: #9eabb8;
+  }
+  #my-svg text.actor-man > tspan,
+  #my-svg .messageText,
+  #my-svg .titleText,
+  #my-svg .sectionTitle,
+  #my-svg .grid .tick text,
+  #my-svg .taskTextOutsideLeft,
+  #my-svg .taskTextOutsideRight {
+    fill: #e6edf3;
+  }
+  #my-svg .messageLine0,
+  #my-svg .messageLine1 {
+    stroke: #9eabb8;
+  }
+  #my-svg [id$="-arrowhead"] path {
+    fill: #9eabb8;
+    stroke: #9eabb8;
+  }
+  #my-svg .grid .tick line {
+    stroke: #657482;
+  }
+  #my-svg .section {
+    opacity: 0.07;
+  }
+}
