@@ -103,21 +103,30 @@ flowchart LR
 B1 y B2 arrancan desde B0. Así se puede comprobar cuánto mejora cada búsqueda frente al punto de partida y qué aporta adaptar al mejorador. En cada contraste B1/B2 se usan el mismo modelo y la misma configuración de inferencia (pesos, temperatura, `top_p`, `top_k` y límite de salida, según el motor). También se conservan los casos, el evaluador externo y el tope de recursos.
 
 ```mermaid
-flowchart LR
-    A["B0 · Caso e instrucción inicial"] --> Z["Decisión del agente"]
-    A --> B["B1 · Mejorador con instrucciones fijas"]
-    A --> C["B2 · Mejorador con instrucciones revisables"]
-    C --> U["Actualizador revisa cómo proponer"]
-    U --> C
-    B --> D["Flujos seleccionados"]
-    C --> D
-    D --> E["Ejecutar en los mismos casos reservados"]
-    E --> F["Evaluador externo fijo · calidad y reglas"]
-    Z --> F
-    F --> G["Comparar tokens si se cumple calidad"]
+---
+config:
+  flowchart:
+    nodeSpacing: 34
+    rankSpacing: 38
+---
+flowchart TD
+    B0["B0 · Harness inicial"]
+    B0 --> B1["B1 · Mejorador<br/>Instrucciones fijas"]
+    B0 --> B2["B2 · Mejorador<br/>Instrucciones adaptables"]
+    B2 --> U["Actualizador de instrucciones"]
+    U -->|"Entre intentos"| B2
+    B1 --> H["Configuraciones conservadas del harness"]
+    B2 --> H
+    B0 -->|"Referencia"| P["Probar en los mismos casos reservados"]
+    H --> P
+    P --> E["Evaluador externo fijo<br/>Aciertos e infracciones"]
+    E --> C["Comparar el consumo con el criterio de calidad"]
 ```
 
-**Evaluación.** En el piloto, B2 revisa el texto del mejorador. El evaluador externo aplica las mismas reglas en B0, B1 y B2. Ajustar una revisión interna del agente sería otra variante del harness. La evaluación externa seguiría siendo la referencia común.
+Los **flujos seleccionados** son configuraciones del harness. Cada una define qué instrucciones usa el agente y qué llamadas hace.
+
+- **Evaluador externo.** Durante la prueba, compara la decisión final con la respuesta esperada y aplica las mismas reglas a B0, B1 y B2.
+- **Revisión interna.** Es una llamada opcional del propio agente para revisar su propuesta antes de responder. Se plantea como extensión del flujo. En el piloto, B2 adapta las instrucciones del mejorador.
 
 **Orden de las pruebas.** Primero se compara el flujo inicial con un modelo de pesos abiertos y otro de mayor capacidad sobre los mismos casos. Se revisa si cambiar el modelo mejora las decisiones y cuánto cuesta responder. Con esa evidencia se elige el modelo del primer contraste B1/B2 y se decide qué parte del harness conviene ampliar. Para probar un segundo harness se conserva el modelo elegido.
 
@@ -125,9 +134,9 @@ flowchart LR
 
 | Problema | Objetivo | Hipótesis | Variables | Cómo se comprueba | Fórmula |
 |---|---|---|---|---|---|
-| **PG** ¿Cómo puede un agente de cobranzas usar menos tokens por turno manteniendo la calidad, incluido el costo de buscar el flujo? | **OG.** Reducir el consumo total de tokens por turno en cobranzas simuladas mediante el ajuste automático de instrucciones y rutas, con al menos 80 % de aciertos sin infracciones y cero infracciones. | **HG.** La mejora adaptable usa menos tokens totales por turno que la fija para el mismo número de usos, con la calidad requerida. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens totales por turno. | Sumar los tokens por turno al responder y el costo en tokens de la búsqueda repartido entre los usos previstos. Comparar B1 y B2 si cada flujo cumple [la regla de calidad](#símbolos-y-calidad). | **Total por turno**<br>$Y_b(N) = S_b / N + R_b$<br>$Y_{B2}(N) < Y_{B1}(N)$ |
-| **PE1** ¿Puede el agente de cobranzas responder cada turno con menos tokens y mantener la calidad? | **OE1.** Obtener un flujo de cobranzas que use menos tokens por turno de respuesta que la mejora fija, con al menos 80 % de aciertos sin infracciones y cero infracciones. | **HE1.** En cobranzas, B2 (mejora adaptable) usa menos tokens por turno de respuesta que B1 (mejora fija). Cada flujo alcanza al menos 80 % de aciertos sin infracciones, registra cero infracciones y respeta el margen de calidad indicado. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens de ejecución por turno. | Sumar los tokens de todas las llamadas que usa cada flujo para responder. Dividir entre los turnos probados. Medir aciertos e infracciones de B1 y B2 sobre los mismos casos reservados. | **Ejecución por turno**<br>$R_b = E_b / m$<br>$R_{B2} < R_{B1}$ |
-| **PE2** ¿Se repite ese ahorro por turno en un segundo harness con el mismo mejorador? | **OE2.** Obtener, con el mismo mejorador y modelo, un flujo en un segundo harness que use menos tokens por turno de respuesta que la mejora fija, con al menos 80 % de aciertos sin infracciones y cero infracciones. | **HE2.** En el segundo harness, B2 (mejora adaptable) usa menos tokens por turno de respuesta que B1 (mejora fija). Cada flujo alcanza al menos 80 % de aciertos sin infracciones, registra cero infracciones y respeta el margen de calidad indicado. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens de ejecución por turno en el segundo harness. | Repetir la medición de OE1 con los casos reservados del segundo harness. Verificar que B1 y B2 se ejecuten y cumplan [la regla de calidad](#símbolos-y-calidad). | **Ejecución por turno**<br>$R_b = E_b / m$<br>$R_{B2} < R_{B1}$ |
+| **PG** ¿Cómo puede un agente de cobranzas usar menos tokens por turno manteniendo la calidad, incluido el costo de buscar el flujo? | **OG.** Reducir el consumo total de tokens por turno en cobranzas simuladas mediante el ajuste automático de instrucciones y rutas, con al menos 80 % de aciertos sin infracciones y cero infracciones. | **HG.** La mejora adaptable usa menos tokens totales por turno que la fija para el mismo número de usos, con la calidad requerida. | **VI.** Instrucciones de mejora fijas o adaptables.<br>**VD.** Tokens totales por turno. | Sumar los tokens por turno al responder y el costo en tokens de la búsqueda repartido entre los usos previstos. Comparar B1 y B2 si cada flujo cumple [la regla de calidad](#símbolos-y-calidad). | **Total por turno**<br>$Y_b(N) = S_b / N + R_b$<br>$Y_{B2}(N) < Y_{B1}(N)$ |
+| **PE1** ¿Puede el agente de cobranzas responder cada turno con menos tokens y mantener la calidad? | **OE1.** Obtener un flujo de cobranzas que use menos tokens por turno de respuesta que la mejora fija, con al menos 80 % de aciertos sin infracciones y cero infracciones. | **HE1.** En cobranzas, B2 (mejora adaptable) usa menos tokens por turno de respuesta que B1 (mejora fija). Cada flujo alcanza al menos 80 % de aciertos sin infracciones, registra cero infracciones y respeta el margen de calidad indicado. | **VI.** Instrucciones de mejora fijas o adaptables.<br>**VD.** Tokens de ejecución por turno. | Sumar los tokens de todas las llamadas que usa cada flujo para responder. Dividir entre los turnos probados. Medir aciertos e infracciones de B1 y B2 sobre los mismos casos reservados. | **Ejecución por turno**<br>$R_b = E_b / m$<br>$R_{B2} < R_{B1}$ |
+| **PE2** ¿Se repite ese ahorro por turno en un segundo harness con el mismo mejorador? | **OE2.** Obtener, con el mismo mejorador y modelo, un flujo en un segundo harness que use menos tokens por turno de respuesta que la mejora fija, con al menos 80 % de aciertos sin infracciones y cero infracciones. | **HE2.** En el segundo harness, B2 (mejora adaptable) usa menos tokens por turno de respuesta que B1 (mejora fija). Cada flujo alcanza al menos 80 % de aciertos sin infracciones, registra cero infracciones y respeta el margen de calidad indicado. | **VI.** Instrucciones de mejora fijas o adaptables.<br>**VD.** Tokens de ejecución por turno en el segundo harness. | Repetir la medición de OE1 con los casos reservados del segundo harness. Verificar que B1 y B2 se ejecuten y cumplan [la regla de calidad](#símbolos-y-calidad). | **Ejecución por turno**<br>$R_b = E_b / m$<br>$R_{B2} < R_{B1}$ |
 
 ### Símbolos y calidad
 
