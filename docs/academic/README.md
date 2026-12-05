@@ -39,11 +39,13 @@ flowchart LR
 
 ## Matriz de consistencia
 
-| Problema | Objetivo | Hipótesis | Variables | Cómo se comprueba |
-|---|---|---|---|---|
-| **PG** ¿Cómo reducir el consumo total de tokens de un harness agéntico sin perder calidad en la tarea? | **OG.** Reducir el consumo total por turno de cobranza manteniendo la calidad mediante el ajuste automático de instrucciones y rutas. | **HG.** La mejora adaptable consume menos tokens totales por turno que la fija, al mismo horizonte de uso y con la calidad requerida. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens totales por turno. | Sumar los **tokens promedio al responder** y los **tokens de búsqueda repartidos entre los usos previstos**. La variante adaptable debe obtener un total menor. Ambos flujos deben cumplir calidad. |
-| **PE1** ¿Se puede responder un turno de cobranza con menos tokens conservando la calidad? | **OE1.** Obtener un flujo de cobranza que use menos tokens al responder cada turno y mantenga la calidad. | **HE1.** El flujo obtenido con mejora adaptable usa menos tokens al responder que el obtenido con mejora fija. Ambos cumplen calidad. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens de ejecución por turno. | Dividir los **tokens de todas las llamadas del flujo** entre los **turnos de prueba**. Comparar ambos flujos sobre los mismos casos. El de mejora adaptable debe usar menos y pasar calidad. |
-| **PE2** ¿Se puede aplicar la búsqueda a otro harness sin reescribir el mejorador? | **OE2.** Obtener un flujo nuevo y válido en un segundo harness con el mismo mejorador y modelo. | **HE2.** Con el mismo mejorador y un adaptador del segundo harness se obtiene al menos un flujo nuevo, ejecutable y con la calidad requerida para su tarea. | **Control.** Mismo código del mejorador y mismo modelo.<br>**Indicador.** Número de flujos nuevos que pasan la prueba. | Comprobar que la búsqueda generó un flujo distinto al inicial con el mismo mejorador. **Cumple si al menos uno** ejecuta todos los casos reservados y pasa calidad. |
+| Problema | Objetivo | Hipótesis | Variables | Cómo se comprueba | Fórmula |
+|---|---|---|---|---|---|
+| **PG** ¿Cómo reducir el consumo total de tokens de un harness agéntico sin perder calidad en la tarea? | **OG.** Reducir el consumo total por turno de cobranza manteniendo la calidad mediante el ajuste automático de instrucciones y rutas. | **HG.** La mejora adaptable consume menos tokens totales por turno que la fija, al mismo horizonte de uso y con la calidad requerida. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens totales por turno. | Comparar búsqueda y ejecución al mismo número de usos. La mejora adaptable debe consumir menos. Ambos flujos deben cumplir calidad. | $Y_b(N)=S_b/N+R_b$<br>$Y_{B2}(N)<Y_{B1}(N)$ |
+| **PE1** ¿Se puede responder un turno de cobranza con menos tokens conservando la calidad? | **OE1.** Obtener un flujo de cobranza que use menos tokens al responder cada turno y mantenga la calidad. | **HE1.** El flujo obtenido con mejora adaptable usa menos tokens al responder que el obtenido con mejora fija. Ambos cumplen calidad. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens de ejecución por turno. | Comparar el consumo al responder los mismos turnos. El flujo de mejora adaptable debe usar menos tokens por turno. Ambos deben cumplir calidad. | $R_b=E_b/m$<br>$R_{B2}<R_{B1}$ |
+| **PE2** ¿Se puede aplicar la búsqueda a otro harness sin reescribir el mejorador? | **OE2.** Obtener un flujo nuevo y válido en un segundo harness con el mismo mejorador y modelo. | **HE2.** Con el mismo mejorador y un adaptador del segundo harness se obtiene al menos un flujo nuevo, ejecutable y con la calidad requerida para su tarea. | **Control.** Mismo código del mejorador y mismo modelo.<br>**Indicador.** Número de flujos nuevos que pasan la prueba. | Contar los flujos distintos del inicial que el mismo mejorador genera, ejecutan toda la prueba reservada y cumplen calidad. Se requiere al menos uno. | $F\geq 1$ |
+
+**Símbolos.** $b$ identifica el flujo, $S_b$ son los tokens de búsqueda, $N$ los usos previstos, $E_b$ los tokens de ejecución, $m$ los turnos probados, $R_b$ los tokens de ejecución por turno y $F$ el número de flujos nuevos que pasan la prueba del segundo harness. B1 y B2 corresponden a mejora fija y adaptable.
 
 **Lectura del cuadro.** PG es el problema general. PE1 y PE2 son los problemas específicos. A cada pregunta le corresponden su objetivo (OG, OE1 u OE2) y su hipótesis (HG, HE1 o HE2).
 
@@ -157,6 +159,7 @@ Se prueban ambos flujos sobre los mismos turnos. Si ambos cumplen calidad, se co
 | $E_b$ | Tokens de entrada y salida de todas las llamadas del flujo, incluida la revisión cuando se activa. El razonamiento se cuenta si el motor lo registra, una sola vez. | Traza por llamada. |
 | $S_b$ | Tokens desde el inicio de la búsqueda hasta congelar el flujo. Incluye propuestas, actualizaciones, evaluación de búsqueda y candidatas descartadas. | Traza de búsqueda. |
 | $N$ | Número de usos entre los que se reparte la búsqueda. Puede diferir de los $m$ turnos usados para medir. | Protocolo fijado antes de la prueba. |
+| $F$ | Flujos nuevos del segundo harness que completan los casos reservados y pasan calidad. | Configuraciones generadas y resultados del evaluador. |
 | $\delta_Q$ | Caída máxima admisible de aciertos, en puntos porcentuales. | Calibración y protocolo. |
 
 | Indicador | Fórmula y unidad | Regla |
@@ -164,7 +167,7 @@ Se prueban ambos flujos sobre los mismos turnos. Si ambos cumplen calidad, se co
 | Calidad | $Q_b=100a_b/m$ (%) | Al menos 80 %. B1 y B2 quedan a lo sumo $\delta_Q$ puntos por debajo de B0. B2 queda a lo sumo ese margen por debajo de B1. Con margen cero, B2 debe igualar o superar a B1. |
 | Infracciones | $V_b=100i_b/m$ (%) | Cero en la prueba observada. |
 | Ejecución | $R_b=E_b/m$ (tokens por turno) | Menor en B2 para cumplir OE1. |
-| Flujos nuevos válidos | Número de configuraciones nuevas del segundo harness que completan la prueba y pasan calidad. | Al menos una para OE2. Se verifica que cambie una instrucción o una ruta respecto al flujo inicial. |
+| Flujos nuevos válidos | $F$ cuenta las configuraciones nuevas del segundo harness que completan la prueba y pasan calidad. | $F\geq 1$ para OE2. Se verifica que cambie una instrucción o una ruta respecto al flujo inicial. |
 | Consumo total | $Y_b(N)=S_b/N+R_b$ (tokens por turno) | Menor en B2 para cumplir OG en cobranzas. También se informa en el segundo harness como resultado de la réplica. |
 | Diferencia de búsqueda | $S_{B2}-S_{B1}$ (tokens por búsqueda) | Explica si el ahorro por turno cubre el gasto de adaptar el mejorador. El tope de cada búsqueda se fija en el protocolo. |
 
