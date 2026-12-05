@@ -4,6 +4,8 @@
 
 ## Problema y alcance
 
+Se busca reducir el tiempo que toma construir un agente automatizando parte de su configuración y sus pruebas. El primer contraste mide tokens y calidad. Para comprobar un ahorro de tiempo de desarrollo haría falta contrastar el proceso con una referencia manual.
+
 **Problema.** Cambiar las instrucciones o el orden de las llamadas puede ahorrar tokens, pero también afectar decisiones que ya funcionaban. El problema es encontrar un flujo que consuma menos, conserve la calidad y compense lo que costó encontrarlo.
 
 El **harness** es el software que organiza las instrucciones, las llamadas al modelo y el paso de un agente a otro. La prueba principal usa cobranzas simuladas con Qwen3 8B y pesos fijos. El flujo puede responder directamente o activar una llamada adicional de revisión.
@@ -92,6 +94,8 @@ Cada par B1/B2 es una comparación. Los turnos estiman calidad y consumo del flu
 
 El mejorador recibe la configuración editable, los fallos y el consumo a través de un adaptador. Cada harness aporta sus propias decisiones esperadas. Para comprobar la reutilización se conserva la misma versión del mejorador y se guarda la diferencia entre el flujo inicial y el flujo obtenido.
 
+**Harness existente.** Se elegirá uno ya disponible que permita cambiar instrucciones y rutas y registrar los tokens por llamada. Se usará como segundo harness con un adaptador propio para correr las pruebas.
+
 **Caso candidato.** Derivación de solicitudes de soporte con datos sintéticos. El agente selecciona la cola, la prioridad y si debe pedir información. Se conserva una ruta directa y una revisión opcional para casos ambiguos. Una solicitud crítica enviada a una cola incorrecta se registraría como infracción. El protocolo debe fijar la referencia y esas reglas antes de la prueba.
 
 Para la réplica se conserva el modelo de cobranzas y se repite la comparación entre la mejora fija y la adaptable. Se informa cuántos flujos nuevos pasan la prueba con el mejorador reutilizado. El ahorro se reporta como resultado adicional de la réplica. Una prueba posterior con otro modelo sobre el mismo harness permitiría ver cuánto depende el resultado del modelo.
@@ -115,19 +119,66 @@ Cada estrategia ganó **50 puntos porcentuales** frente a la política inicial. 
 
 ## Cronograma
 
+Cada sprint dura dos semanas. El plan toma como referencia el **7 de diciembre de 2026** y cierra el **23 de mayo de 2027**. Las fechas se revisan al cierre de cada sprint según lo que se haya podido comprobar.
+
 ```mermaid
-flowchart LR
-    A["1 · Matriz y protocolo"] --> B["2 · Calibrar ambas rutas"]
-    B --> C["3 · Comparar en cobranzas"]
-    C --> D["4 · Replicar en soporte"]
+---
+config:
+  theme: base
+  themeVariables:
+    sectionBkgColor: '#eaf3f1'
+    altSectionBkgColor: '#ffffff'
+    sectionBkgColor2: '#eef3f6'
+    taskBkgColor: '#9bc9bd'
+    taskBorderColor: '#27695c'
+    taskTextOutsideColor: '#173c36'
+    gridColor: '#b4c8c5'
+---
+gantt
+    title Plan de tesis · Diciembre 2026 a mayo 2027
+    dateFormat YYYY-MM-DD
+    axisFormat %d/%m
+    tickInterval 2week
+    weekday monday
+    todayMarker off
+
+    section Protocolo
+    S01 · Matriz y criterios de evaluación   :s01, 2026-12-07, 14d
+    S02 · Literatura y elección del harness  :s02, after s01, 14d
+
+    section Cobranzas
+    S03 · Flujo inicial y registro de tokens :s03, after s02, 14d
+    S04 · Ajuste de instrucciones y rutas    :s04, after s03, 14d
+    S05 · Prueba de factibilidad             :s05, after s04, 14d
+    S06 · Comparación en casos reservados    :s06, after s05, 14d
+
+    section Harness existente
+    S07 · Interfaz común del mejorador      :s07, after s06, 14d
+    S08 · Adaptador y casos de soporte      :s08, after s07, 14d
+    S09 · Prueba de reutilización           :s09, after s08, 14d
+
+    section Análisis y cierre
+    S10 · Límites y tiempo de desarrollo  :s10, after s09, 14d
+    S11 · Redacción final                 :s11, after s10, 14d
+    S12 · Revisión y sustentación         :s12, after s11, 14d
 ```
 
-| Semana relativa | Trabajo | Evidencia |
+| Sprint | Trabajo | Qué se revisa al cierre |
 |---|---|---|
-| **1** | Acordar el horizonte, el margen de calidad y el presupuesto. Revisar qué se toma de la literatura para medir ahorro y adaptación. | Matriz, reglas de selección y protocolo. |
-| **2** | Implementar la ruta directa y la revisión opcional. Calibrar el flujo inicial sin abrir los casos reservados. | Configuraciones, decisiones esperadas y tokens por llamada. |
-| **3** | Hacer un par de factibilidad. Si funcionan la ejecución y el registro, correr los pares con los flujos congelados y abrir los casos reservados. | Notebook actualizado con calidad, infracciones y consumo por fase. |
-| **4** | Preparar el adaptador y los turnos de soporte. Ejecutar el primer contraste con el mismo modelo. | Configuración nueva, resultado de calidad y consumo en el segundo harness. |
+| **S01 · 7 al 20 dic** | Cerrar la matriz. Definir qué cuenta como acierto, cuánto puede caer la calidad, cuántos usos se tomarán como referencia y cuánto puede gastar cada búsqueda. | Matriz aprobada y protocolo con reglas, métricas y presupuesto. |
+| **S02 · 21 dic al 3 ene** | Revisar los papers que aportan al diseño de la búsqueda y al cálculo de consumo. Elegir un harness ya disponible que permita editar instrucciones o rutas y registrar sus llamadas. | Catálogo actualizado, referencias del diseño y versión del harness elegido. |
+| **S03 · 4 al 17 ene** | Preparar el flujo inicial de cobranzas y los casos con su decisión esperada. Registrar por separado los tokens usados al buscar y al responder. | Flujo inicial validado, casos versionados y un registro de consumo que se pueda comprobar. |
+| **S04 · 18 al 31 ene** | Añadir respuesta directa y revisión opcional. Permitir que las dos estrategias ajusten instrucciones y rutas. La adaptable también puede revisar cómo propone cambios. | Configuraciones ejecutables y trazas que muestran qué cambió por intento. |
+| **S05 · 1 al 14 feb** | Correr un par con el mismo flujo inicial, modelo y presupuesto. Revisar cortes, reglas, calidad y costo por fase en desarrollo y validación. | Primer par reproducible y protocolo listo para la prueba reservada. |
+| **S06 · 15 al 28 feb** | Correr los pares acordados. Congelar los flujos elegidos antes de abrir los casos reservados. Comparar aciertos, infracciones, tokens por turno y costo total según el número de usos acordado. | Notebook ejecutado, resultados por par y costo de búsqueda separado del costo de ejecución. |
+| **S07 · 1 al 14 mar** | Definir qué recibe el mejorador de cualquier harness: objetivo del caso, partes editables, fallos y consumo. Pasar los detalles de cobranzas al adaptador del caso. | El mismo mejorador vuelve a correr con el adaptador de cobranzas. |
+| **S08 · 15 al 28 mar** | Conectar el harness existente. Preparar el caso candidato de soporte con datos sintéticos, decisiones esperadas y un flujo inicial funcional. | Adaptador, versión del harness, casos reservados y comprobación del registro de tokens. |
+| **S09 · 29 mar al 11 abr** | Buscar un flujo nuevo en el segundo harness con el mismo mejorador y el mismo modelo. Ejecutar toda la prueba reservada. | Configuración nueva y resultado de calidad. Si se compara consumo, se informa si el ahorro también se observó. |
+| **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación en el mismo caso. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
+| **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Si hay presupuesto, repetir un contraste con otro modelo sobre el mismo harness. | Borrador con resultados trazables al notebook y a los registros. |
+| **S12 · 10 al 23 may** | Incorporar observaciones y preparar la sustentación. Revisar que los enlaces, la matriz y la evidencia correspondan a la misma versión. | Informe, presentación y referencias de reproducción. |
+
+Los pares de prueba se ejecutan cuando el piloto registra calidad y consumo de forma comparable. La réplica pasa a prueba reservada cuando el harness existente puede correr con el mismo mejorador y su propio evaluador.
 
 ## Referencias del diseño
 

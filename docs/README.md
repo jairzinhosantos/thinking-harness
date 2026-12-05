@@ -1,14 +1,7 @@
 # Thinking Harness
 
-**Proyecto de Tesis II · Semana 12**
+Buscamos que un sistema pueda construir y mejorar el harness de un agente a partir de un caso y sus reglas. La idea es reducir el tiempo de construcción. Para empezar, probamos si el sistema puede ajustar las instrucciones y el flujo, usar menos tokens y conservar la calidad de las respuestas.
 
-Se busca un flujo de cobranzas que consuma menos tokens y mantenga la calidad. La segunda prueba comprueba si el mismo mejorador puede obtener un flujo válido en otro harness.
-
-| Revisar | Contenido |
-|---|---|
-| [Matriz de consistencia](academic/README.md#matriz-de-consistencia) | Objetivos, hipótesis y cómo se comprueba cada resultado. |
-| [Matriz en PDF](academic/consistency-matrix.pdf) | Una página para revisar el cuadro. |
-| [Notebook en GitHub](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) | Celdas ejecutadas con decisiones, calidad y consumo del piloto. |
-| [Cronograma](academic/README.md#cronograma) | Cuatro hitos desde el protocolo hasta la réplica. |
-
-**Avance.** En el piloto, Qwen3 8B pasó de 3 a 7 aciertos en 8 turnos con ambas estrategias. La mejora adaptable eligió la misma política y gastó 26.113 tokens más durante la búsqueda. La siguiente prueba varía el prompt y una ruta de revisión para ver si el ahorro por turno recupera ese gasto. [Casos y pruebas](../research/cases/case-0003-debt-negotiation/README.md).
+- **Matriz de consistencia.** Preguntas, objetivos, hipótesis y cómo se mide cada resultado. [Ver cuadro](academic/README.md#matriz-de-consistencia) · [Ver PDF](academic/consistency-matrix.pdf).
+- **Cronograma.** Sprints de dos semanas, desde cobranzas hasta la prueba con un harness existente. [Ver cronograma](academic/README.md#cronograma).
+- **Notebook en GitHub.** Pruebas ejecutadas sobre el piloto. [Ver notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb).
