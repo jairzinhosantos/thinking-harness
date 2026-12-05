@@ -161,7 +161,7 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 - **Cero infracciones.** Se revisan todas las respuestas. Si alguna infringe una regla, el flujo incumple este criterio aunque supere el 80 %. $V_b = 100 i_b / m$ y se exige $V_b=0$.
 - **Margen.** B1 y B2 pueden quedar como máximo $\delta_Q$ puntos por debajo de B0 en aciertos. El mismo límite se aplica a B2 frente a B1. Con margen cero, B2 debe igualar o superar a B1. El margen se fija antes de la prueba.
 
-**Por qué 80 %.** Se mantiene el umbral de las primeras pruebas para comparar flujos a partir de un mínimo común. Un 100 % exigiría acertar todos los turnos y descartaría flujos por un solo error que no infringe las reglas del caso. Las infracciones críticas siguen teniendo tolerancia cero. El 80 % es un criterio experimental que se fija antes de abrir los casos reservados.
+**Por qué 80 %.** Se eligió como punto de partida para las primeras pruebas de desarrollo, por criterio experimental. El valor se puede subir o bajar en pruebas futuras con evidencia de desarrollo y se fija antes de evaluar los casos reservados. Un 100 % exigiría acertar todos los turnos de esa prueba. El requisito de cero infracciones se mantiene.
 
 **Ejemplo.** En la prueba de transferencia, la política manual obtuvo 11 aciertos de 12 ($Q=91{,}7$ %). La respuesta restante se cortó antes de entregar una decisión válida ($V=8{,}3$ %). Superó el mínimo de aciertos y falló el requisito de cero infracciones. B1 y B2 acertaron 10 de 12 ($Q=83{,}3$ %) sin infracciones. [Registro de transferencia](../research/cases/case-0003-debt-negotiation/results/20261107T033337Z-policy-transfer/report.json).
 
