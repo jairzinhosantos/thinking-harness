@@ -27,6 +27,7 @@ flowchart LR
 |---|---|
 | Matriz de consistencia | Preguntas, objetivos, hipótesis e indicadores. [Ver cuadro](#matriz-de-consistencia) |
 | Modelado | Harness evaluado y extensión propuesta. [Ver modelo](#modelo-del-harness) |
+| Segundo harness | Opciones de código abierto para repetir la prueba en otro caso. [Ver opciones](#segundo-harness) |
 | Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
 | Notebook | Pruebas de desarrollo y resultados. [Ver notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
 
@@ -305,13 +306,22 @@ Cada par B1/B2 es una comparación. Los turnos estiman calidad y consumo del flu
 
 ## Segundo harness
 
-El mejorador recibe la configuración editable, los fallos y el consumo a través de un adaptador. Cada harness aporta sus propias decisiones esperadas. Para comprobar la reutilización se conserva la misma versión del mejorador y se guarda la diferencia entre el flujo inicial y el flujo obtenido.
+Para el OE2 se reutilizará software de código abierto. La tesis aportará el flujo de soporte, su evaluador y un adaptador pequeño. Este adaptador recibe las instrucciones y la ruta que propone el mejorador, ejecuta el flujo con un caso de prueba y devuelve la decisión y los tokens de cada llamada.
 
-**Harness existente.** Se elegirá uno ya disponible que permita cambiar instrucciones y rutas y registrar los tokens por llamada. Se usará como segundo harness con un adaptador propio para correr las pruebas.
+| Opción | Qué se reutiliza | Qué se añade |
+|---|---|---|
+| **Pi** | El motor de agentes de Pi, con instrucciones configurables y licencia MIT. | La ruta de soporte y un puente entre el mejorador en Python y el motor en TypeScript. [Código de Pi](https://github.com/earendil-works/pi/tree/main/packages/agent) · [Licencia](https://github.com/earendil-works/pi) |
+| **LangGraph** | El motor de orquestación en Python, con nodos y rutas condicionales. Licencia MIT. | Los nodos de respuesta y revisión, y el adaptador que conecta el grafo con el mejorador. [Código de LangGraph](https://github.com/langchain-ai/langgraph) · [Rutas condicionales](https://reference.langchain.com/python/langgraph/graph/state/StateGraph/add_conditional_edges) |
 
-**Caso candidato.** Derivación de solicitudes de soporte con datos sintéticos. El agente selecciona la cola, la prioridad y si debe pedir información. Se conserva una ruta directa y una revisión opcional para casos ambiguos. Una solicitud crítica enviada a una cola incorrecta se registraría como infracción. El protocolo debe fijar la referencia y esas reglas antes de la prueba.
+**Elección.** Se propone revisar Pi primero porque ya ofrece un motor de agentes extensible. LangGraph es la alternativa si facilita la integración con el código Python. Se elegirá una opción en S02 después de comprobar tres cosas.
 
-Para la réplica se conserva el modelo de cobranzas y se repite la comparación entre la mejora fija y la adaptable. Primero se verifica que el mejorador genere configuraciones ejecutables en el segundo harness. Luego se compara si la mejora adaptable usa menos tokens por turno que la fija, con los mismos casos reservados y la calidad requerida.
+- Ejecuta el mismo modelo que se usará en cobranzas y permite mantener sus ajustes en el contraste B1/B2.
+- Permite cambiar el prompt y seleccionar la ruta desde una configuración editable.
+- Registra los tokens de entrada y salida por llamada, con el mismo criterio de conteo que cobranzas.
+
+**Caso candidato.** Derivar solicitudes de soporte con datos sintéticos. El agente elige la cola y la prioridad, o pide información faltante. Se plantea una respuesta directa y una revisión opcional para casos ambiguos. Enviar una solicitud crítica a la cola equivocada cuenta como infracción.
+
+**Prueba de réplica.** Se conserva el mismo modelo y la misma versión del mejorador que en cobranzas. B1 y B2 se comparan sobre los mismos casos reservados de soporte, con referencias y reglas propias del caso. Se verifica si la mejora adaptable usa menos tokens por turno y cumple el criterio de calidad.
 
 ## Cronograma
 
@@ -340,7 +350,7 @@ gantt
 
     section Protocolo
     S01 · Matriz y criterios de evaluación   :s01, 2026-12-07, 14d
-    S02 · Literatura y elección del harness  :s02, 2026-12-21, 14d
+    S02 · Revisar Pi y LangGraph             :s02, 2026-12-21, 14d
     Referencias de búsqueda y portabilidad  :lit, 2026-12-07, 28d
 
     section Cobranzas
@@ -353,7 +363,7 @@ gantt
     Diseño de la interfaz del mejorador     :api, 2027-01-18, 28d
     Casos de soporte y reglas fijas        :cases, 2027-02-01, 28d
     S07 · Validar la interfaz en cobranzas  :s07, after s06, 14d
-    S08 · Adaptar el harness existente      :s08, after s07, 14d
+    S08 · Integrar el harness elegido       :s08, after s07, 14d
     S09 · Prueba de reutilización           :s09, after s08, 14d
 
     section Análisis y cierre
@@ -366,14 +376,14 @@ gantt
 | Sprint | Trabajo | Qué se revisa al cierre |
 |---|---|---|
 | **S01 · 7 al 20 dic** | Cerrar la matriz. Definir qué cuenta como acierto, cuánto puede caer la calidad, cuántos usos se tomarán como referencia y cuánto puede gastar cada búsqueda. | Matriz aprobada y protocolo con reglas, métricas y presupuesto. |
-| **S02 · 21 dic al 3 ene** | Revisar los papers que aportan al diseño de la búsqueda y al cálculo de consumo. Elegir un harness ya disponible que permita editar instrucciones o rutas y registrar sus llamadas. | Catálogo actualizado, referencias del diseño y versión del harness elegido. |
+| **S02 · 21 dic al 3 ene** | Revisar los papers que aportan al diseño de la búsqueda y al cálculo de consumo. Revisar Pi y LangGraph con los criterios del [segundo harness](#segundo-harness). | Catálogo actualizado, elección justificada y versión del motor elegido. |
 | **S03 · 4 al 17 ene** | Preparar el flujo inicial y correrlo con un modelo de pesos abiertos y otro de mayor capacidad sobre los mismos casos de desarrollo y validación. Registrar calidad y tokens. | Flujo inicial validado y evidencia para elegir el modelo del contraste. |
 | **S04 · 18 al 31 ene** | Añadir respuesta directa y revisión opcional. Permitir que las dos estrategias ajusten instrucciones y rutas. La adaptable también puede revisar cómo propone cambios. Probar la selección elitista con candidatas que mejoran, empatan y fallan. | Trazas de propuestas, versión conservada y motivo de selección. |
 | **S05 · 1 al 14 feb** | Correr un par con el mismo flujo inicial, modelo y presupuesto. Revisar cortes, reglas, calidad y costo por fase en desarrollo y validación. | Primer par reproducible y protocolo listo para la prueba reservada. |
 | **S06 · 15 al 28 feb** | Correr los pares acordados. Congelar los flujos elegidos antes de abrir los casos reservados. Comparar aciertos, infracciones, tokens por turno y costo total según el número de usos acordado. | Notebook ejecutado, resultados por par y costo de búsqueda separado del costo de ejecución. |
 | **S07 · 1 al 14 mar** | Validar en cobranzas la interfaz diseñada desde S04. Pasar al adaptador los detalles del caso y documentar qué opciones de $H_t$ pueden cambiar. | El mismo mejorador vuelve a correr con el adaptador de cobranzas. |
-| **S08 · 15 al 28 mar** | Conectar el harness existente. Usar los casos de soporte preparados en paralelo desde S05 y establecer un flujo inicial funcional. | Adaptador, versión del harness, casos reservados y comprobación del registro de tokens. |
-| **S09 · 29 mar al 11 abr** | Buscar un flujo nuevo en el segundo harness con el mismo mejorador y el mismo modelo. Ejecutar toda la prueba reservada. | Configuraciones ejecutables, calidad y tokens por turno. Se indica si el ahorro se repitió. |
+| **S08 · 15 al 28 mar** | Integrar el motor elegido mediante el adaptador. Usar los casos de soporte preparados en paralelo desde S05 y probar respuesta directa y revisión opcional. | Flujo de soporte ejecutable, casos reservados y registro de tokens por llamada. |
+| **S09 · 29 mar al 11 abr** | Repetir B1/B2 con el mismo mejorador y modelo de cobranzas. Evaluar en los casos reservados de soporte. | Calidad, infracciones y tokens por turno. Se indica si el ahorro se repitió. |
 | **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación. Con los fallos observados, decidir si conviene abrir otro componente de $H_t$ (por ejemplo, contexto o herramientas) en una prueba posterior. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
 | **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Si los modelos se comportaron de forma distinta en el flujo inicial, repetir B1/B2 con el otro modelo. | Informe con resultados trazables al notebook y a los registros. |
 | **S12 · 10 al 23 may** | Incorporar observaciones y preparar la sustentación. Revisar que los enlaces, la matriz y la evidencia correspondan a la misma versión. | Informe, presentación y referencias de reproducción. |
