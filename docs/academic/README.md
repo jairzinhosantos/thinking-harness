@@ -8,7 +8,7 @@ Se busca reducir el tiempo que toma construir un agente automatizando parte de s
 
 **Problema.** Cambiar las instrucciones o el orden de las llamadas puede ahorrar tokens, pero también afectar decisiones que ya funcionaban. El problema es encontrar un flujo que consuma menos, conserve la calidad y compense lo que costó encontrarlo.
 
-El **harness** es el software que organiza las instrucciones, las llamadas al modelo y el paso de un agente a otro. La prueba principal usa cobranzas simuladas con Qwen3 8B y pesos fijos. [Ejemplo de instrucciones y ruta](#prompt-y-ruta). El flujo puede responder directamente o activar una llamada adicional de revisión.
+El **harness** es el software que organiza las instrucciones, las llamadas al modelo y el paso de un agente a otro. La primera prueba usa cobranzas simuladas con Qwen3 8B. En cada turno, el agente recibe el historial y los datos del caso y devuelve una decisión. Los pesos se mantienen fijos durante cada comparación. [Ejemplo de instrucciones y ruta](#prompt-y-ruta). El flujo puede responder directamente o activar una llamada adicional de revisión.
 
 | Componente | Qué hace en la prueba |
 |---|---|
@@ -23,6 +23,8 @@ El **harness** es el software que organiza las instrucciones, las llamadas al mo
 | **B2 · Mejora adaptable** | Puede cambiar el prompt y la ruta. Entre intentos también puede revisar las instrucciones con las que propone esos cambios. |
 
 B1 y B2 parten del mismo B0. En cada contraste se mantienen iguales el modelo, los casos de prueba, el evaluador y el tope de recursos.
+
+Se probará primero con un modelo de pesos abiertos. Después se repetirá el contraste con un modelo de mayor capacidad sobre el mismo harness. Para medir el efecto de cambiar de harness se mantiene el mismo modelo. El ahorro se compara entre B1 y B2 dentro de cada modelo.
 
 ```mermaid
 flowchart LR
@@ -41,15 +43,15 @@ flowchart LR
 
 | Problema | Objetivo | Hipótesis | Variables | Cómo se comprueba | Fórmula |
 |---|---|---|---|---|---|
-| **PG** ¿Cómo reducir el consumo total de tokens de un harness agéntico sin perder calidad en la tarea? | **OG.** Reducir el consumo total por turno de cobranza manteniendo la calidad mediante el ajuste automático de instrucciones y rutas. | **HG.** La mejora adaptable consume menos tokens totales por turno que la fija, al mismo horizonte de uso y con la calidad requerida. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens totales por turno. | Comparar búsqueda y ejecución al mismo número de usos. La mejora adaptable debe consumir menos. Ambos flujos deben cumplir calidad. | $Y_b(N)=S_b/N+R_b$<br>$Y_{B2}(N)<Y_{B1}(N)$ |
-| **PE1** ¿Se puede responder un turno de cobranza con menos tokens conservando la calidad? | **OE1.** Obtener un flujo de cobranza que use menos tokens al responder cada turno y mantenga la calidad. | **HE1.** El flujo obtenido con mejora adaptable usa menos tokens al responder que el obtenido con mejora fija. Ambos cumplen calidad. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens de ejecución por turno. | Comparar el consumo al responder los mismos turnos. El flujo de mejora adaptable debe usar menos tokens por turno. Ambos deben cumplir calidad. | $R_b=E_b/m$<br>$R_{B2}<R_{B1}$ |
-| **PE2** ¿Se puede aplicar la búsqueda a otro harness sin reescribir el mejorador? | **OE2.** Obtener un flujo nuevo y válido en un segundo harness con el mismo mejorador y modelo. | **HE2.** Con el mismo mejorador y un adaptador del segundo harness se obtiene al menos un flujo nuevo, ejecutable y con la calidad requerida para su tarea. | **Control.** Mismo código del mejorador y mismo modelo.<br>**Indicador.** Número de flujos nuevos que pasan la prueba. | Contar los flujos distintos del inicial que el mismo mejorador genera, ejecutan toda la prueba reservada y cumplen calidad. Se requiere al menos uno. | $F\geq 1$ |
+| **PG** ¿Cómo puede un agente de cobranzas usar menos tokens por turno manteniendo la calidad, incluido el costo de buscar el flujo? | **OG.** Reducir el consumo total de tokens por turno del agente de cobranzas simuladas, manteniendo la calidad, mediante el ajuste automático de instrucciones y rutas. | **HG.** La mejora adaptable usa menos tokens totales por turno que la fija para el mismo número de usos, con la calidad requerida. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens totales por turno. | Sumar los tokens por turno al responder y el costo en tokens de la búsqueda repartido entre los usos previstos. Comparar ambos flujos si cumplen calidad. | $Y_b(N)=S_b/N+R_b$<br>$Y_{B2}(N)<Y_{B1}(N)$ |
+| **PE1** ¿Puede el agente de cobranzas responder cada turno con menos tokens y mantener la calidad? | **OE1.** Obtener una modificación del harness de cobranzas que use menos tokens al responder cada turno y mantenga la calidad. | **HE1.** El harness obtenido con mejora adaptable usa menos tokens por turno de respuesta que el obtenido con mejora fija. Ambos cumplen calidad. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens de ejecución por turno. | Sumar los tokens de todas las llamadas que usa cada flujo para responder. Dividir entre los turnos probados y comparar sobre los mismos casos con calidad preservada. | $R_b=E_b/m$<br>$R_{B2}<R_{B1}$ |
+| **PE2** ¿Se repite ese ahorro por turno en un segundo harness con el mismo mejorador? | **OE2.** Obtener una modificación en un segundo harness que use menos tokens al responder cada turno y mantenga la calidad, con el mismo mejorador y modelo. | **HE2.** En el segundo harness, la mejora adaptable obtiene un flujo que usa menos tokens por turno que la mejora fija. Ambos cumplen calidad. | **VI.** Instrucciones de mejora fijas o revisables.<br>**VD.** Tokens de ejecución por turno en el segundo harness. | Repetir la medición de OE1 con los casos reservados del segundo harness. Verificar primero que ambas configuraciones se ejecuten y cumplan calidad. | $R_b=E_b/m$<br>$R_{B2}<R_{B1}$ |
 
-**Símbolos.** $b$ identifica el flujo, $S_b$ son los tokens de búsqueda, $N$ los usos previstos, $E_b$ los tokens de ejecución, $m$ los turnos probados, $R_b$ los tokens de ejecución por turno y $F$ el número de flujos nuevos que pasan la prueba del segundo harness. B1 y B2 corresponden a mejora fija y adaptable.
+**Símbolos.** $b$ identifica el flujo, $S_b$ son los tokens de búsqueda, $N$ los usos previstos, $E_b$ los tokens de ejecución, $m$ los turnos probados, $R_b$ los tokens de ejecución por turno. B1 y B2 corresponden a mejora fija y adaptable.
 
 **Lectura del cuadro.** PG es el problema general. PE1 y PE2 son los problemas específicos. A cada pregunta le corresponden su objetivo (OG, OE1 u OE2) y su hipótesis (HG, HE1 o HE2).
 
-**Factor de comparación.** En cobranzas se cambia si las instrucciones que guían al mejorador se mantienen fijas o se pueden revisar entre intentos. Esa es la **variable independiente (VI)**. Lo que resulta de la comparación es la **variable dependiente (VD)**. En el objetivo general se mide el consumo total y en el OE1 se mide solo el consumo al responder. El OE2 comprueba factibilidad con el mismo mejorador y una prueba de aceptación. Esa fila se propone como validación del artefacto para revisar con el profesor.
+**Factor de comparación.** En cobranzas se cambia si las instrucciones que guían al mejorador se mantienen fijas o se pueden revisar entre intentos. Esa es la **variable independiente (VI)**. Lo que resulta de la comparación es la **variable dependiente (VD)**. El objetivo general incluye los tokens de búsqueda y ejecución. El OE1 mide los tokens al responder en cobranzas. El OE2 repite esa medición en otro harness para comprobar si el ahorro se sostiene.
 
 **Decisión correcta.** Coinciden los campos de la respuesta con la referencia del caso. En cobranzas se comprueban acción, deuda, número de pagos e importe de la cuota.
 
@@ -159,16 +161,14 @@ Se prueban ambos flujos sobre los mismos turnos. Si ambos cumplen calidad, se co
 | $E_b$ | Tokens de entrada y salida de todas las llamadas del flujo, incluida la revisión cuando se activa. El razonamiento se cuenta si el motor lo registra, una sola vez. | Traza por llamada. |
 | $S_b$ | Tokens desde el inicio de la búsqueda hasta congelar el flujo. Incluye propuestas, actualizaciones, evaluación de búsqueda y candidatas descartadas. | Traza de búsqueda. |
 | $N$ | Número de usos entre los que se reparte la búsqueda. Puede diferir de los $m$ turnos usados para medir. | Protocolo fijado antes de la prueba. |
-| $F$ | Flujos nuevos del segundo harness que completan los casos reservados y pasan calidad. | Configuraciones generadas y resultados del evaluador. |
 | $\delta_Q$ | Caída máxima admisible de aciertos, en puntos porcentuales. | Calibración y protocolo. |
 
 | Indicador | Fórmula y unidad | Regla |
 |---|---|---|
 | Calidad | $Q_b=100a_b/m$ (%) | Al menos 80 %. B1 y B2 quedan a lo sumo $\delta_Q$ puntos por debajo de B0. B2 queda a lo sumo ese margen por debajo de B1. Con margen cero, B2 debe igualar o superar a B1. |
 | Infracciones | $V_b=100i_b/m$ (%) | Cero en la prueba observada. |
-| Ejecución | $R_b=E_b/m$ (tokens por turno) | Menor en B2 para cumplir OE1. |
-| Flujos nuevos válidos | $F$ cuenta las configuraciones nuevas del segundo harness que completan la prueba y pasan calidad. | $F\geq 1$ para OE2. Se verifica que cambie una instrucción o una ruta respecto al flujo inicial. |
-| Consumo total | $Y_b(N)=S_b/N+R_b$ (tokens por turno) | Menor en B2 para cumplir OG en cobranzas. También se informa en el segundo harness como resultado de la réplica. |
+| Ejecución | $R_b=E_b/m$ (tokens por turno) | Menor en B2 en cobranzas (OE1) y en la réplica (OE2), con calidad preservada en cada caso. |
+| Consumo total | $Y_b(N)=S_b/N+R_b$ (tokens por turno) | Menor en B2 para cumplir OG en cobranzas. Se puede informar también en la réplica. |
 | Diferencia de búsqueda | $S_{B2}-S_{B1}$ (tokens por búsqueda) | Explica si el ahorro por turno cubre el gasto de adaptar el mejorador. El tope de cada búsqueda se fija en el protocolo. |
 
 **Ejemplo.** Los tres flujos aciertan 11 de 12 turnos y cumplen las reglas. La mejora fija usa 600 tokens por turno y la adaptable, 480. Si buscar los flujos costó 40.000 y 64.000 tokens, respectivamente, el total empata en 800 tokens por turno a 200 usos. A 300 usos, baja de 733,3 a 693,3. El objetivo general se juzga con el número de usos fijado antes de correr la prueba.
@@ -190,7 +190,7 @@ El mejorador recibe la configuración editable, los fallos y el consumo a travé
 
 **Caso candidato.** Derivación de solicitudes de soporte con datos sintéticos. El agente selecciona la cola, la prioridad y si debe pedir información. Se conserva una ruta directa y una revisión opcional para casos ambiguos. Una solicitud crítica enviada a una cola incorrecta se registraría como infracción. El protocolo debe fijar la referencia y esas reglas antes de la prueba.
 
-Para la réplica se conserva el modelo de cobranzas y se repite la comparación entre la mejora fija y la adaptable. Se informa cuántos flujos nuevos pasan la prueba con el mejorador reutilizado. El ahorro se reporta como resultado adicional de la réplica. Una prueba posterior con otro modelo sobre el mismo harness permitiría ver cuánto depende el resultado del modelo.
+Para la réplica se conserva el modelo de cobranzas y se repite la comparación entre la mejora fija y la adaptable. Primero se verifica que el mejorador genere configuraciones ejecutables en el segundo harness. Luego se compara si la mejora adaptable usa menos tokens por turno que la fija, con los mismos casos reservados y la calidad requerida.
 
 ## Evidencia del piloto
 
@@ -269,9 +269,9 @@ gantt
 | **S06 · 15 al 28 feb** | Correr los pares acordados. Congelar los flujos elegidos antes de abrir los casos reservados. Comparar aciertos, infracciones, tokens por turno y costo total según el número de usos acordado. | Notebook ejecutado, resultados por par y costo de búsqueda separado del costo de ejecución. |
 | **S07 · 1 al 14 mar** | Validar en cobranzas la interfaz diseñada desde S04. Pasar al adaptador los detalles del caso y documentar qué opciones de $H_t$ pueden cambiar. | El mismo mejorador vuelve a correr con el adaptador de cobranzas. |
 | **S08 · 15 al 28 mar** | Conectar el harness existente. Usar los casos de soporte preparados en paralelo desde S05 y establecer un flujo inicial funcional. | Adaptador, versión del harness, casos reservados y comprobación del registro de tokens. |
-| **S09 · 29 mar al 11 abr** | Buscar un flujo nuevo en el segundo harness con el mismo mejorador y el mismo modelo. Ejecutar toda la prueba reservada. | Configuración nueva y resultado de calidad. Si se compara consumo, se informa si el ahorro también se observó. |
+| **S09 · 29 mar al 11 abr** | Buscar un flujo nuevo en el segundo harness con el mismo mejorador y el mismo modelo. Ejecutar toda la prueba reservada. | Configuraciones ejecutables, calidad y tokens por turno. Se indica si el ahorro se repitió. |
 | **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación. Con los fallos observados, decidir si conviene abrir otro componente de $H_t$ (por ejemplo, contexto o herramientas) en una prueba posterior. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
-| **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Si hay presupuesto, repetir un contraste con otro modelo sobre el mismo harness. | Borrador con resultados trazables al notebook y a los registros. |
+| **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Repetir un contraste con un modelo de mayor capacidad sobre el mismo harness, con presupuesto acotado. | Borrador con resultados trazables al notebook y a los registros. |
 | **S12 · 10 al 23 may** | Incorporar observaciones y preparar la sustentación. Revisar que los enlaces, la matriz y la evidencia correspondan a la misma versión. | Informe, presentación y referencias de reproducción. |
 
 Los pares de prueba se ejecutan cuando el piloto registra calidad y consumo de forma comparable. La réplica pasa a prueba reservada cuando el harness existente puede correr con el mismo mejorador y su propio evaluador.

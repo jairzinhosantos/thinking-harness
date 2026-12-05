@@ -79,14 +79,12 @@ def build(font_dir=None):
     usable = width - 56
     story = [Paragraph('THINKING HARNESS  /  PROYECTO DE TESIS II', label), Spacer(1, 5),
              Paragraph('Matriz de consistencia', heading),
-             Paragraph('Automejora de harnesses agénticos con modelos de pesos abiertos', title), Spacer(1, 8)]
-    summary = ('**Problema.**', '**Decisión correcta.**', '**Restricciones críticas.**', '**Calidad requerida.**', '**Símbolos.**')
-    paragraphs = [next(line for line in document.splitlines() if line.startswith(prefix))
-                  for prefix in summary]
-    story += [Paragraph(rich(paragraphs[0]), style), Spacer(1, 8)]
+             Paragraph('Automejora de harnesses agénticos', title), Spacer(1, 8)]
+    problem = next(line for line in document.splitlines() if line.startswith('**Problema.**'))
+    story += [Paragraph(rich(problem), style), Spacer(1, 8)]
     cells = [[Paragraph(x, th) for x in ['Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Cómo se comprueba', 'Fórmula']]]
     cells += [[Paragraph(rich(value.strip()), style) for value in row] for row in rows]
-    table = Table(cells, colWidths=[101, 136, 137, 102, usable - 601, 125], repeatRows=1)
+    table = Table(cells, colWidths=[106, 154, 143, 101, usable - 617, 113], repeatRows=1)
     table.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), navy), ('VALIGN', (0, 0), (-1, -1), 'TOP'),
         ('LEFTPADDING', (0, 0), (-1, -1), 7), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
@@ -95,13 +93,13 @@ def build(font_dir=None):
         ('LINEBELOW', (0, 0), (-1, 0), 1, burgundy), ('INNERGRID', (0, 1), (-1, -1), .3, line),
         ('BOX', (0, 1), (-1, -1), .4, line),
     ]))
-    story += [table, Spacer(1, 9)]
-    for paragraph in paragraphs[1:]:
-        story += [Paragraph(rich(paragraph), small), Spacer(1, 4)]
-    story += [Paragraph('PG, PE1 y PE2 identifican los problemas. OG, OE1 y OE2 son los objetivos. '
-                        'HG, HE1 y HE2 son las hipótesis.', small), Spacer(1, 4),
-              Paragraph('VI = variable independiente (lo que se cambia). VD = variable dependiente (lo que se mide). '
-                        'Cada comparación usa el mismo modelo, los mismos casos y el mismo presupuesto.', small)]
+    story += [table, Spacer(1, 9),
+              Paragraph('<b>Calidad propuesta.</b> Al menos 80 % de aciertos sin infracciones, cero infracciones '
+                        'observadas y dentro del margen de pérdida definido para ambas comparaciones.', small),
+              Spacer(1, 4),
+              Paragraph('<b>Lectura.</b> S: tokens de búsqueda. N: usos previstos. E: tokens al responder. '
+                        'm: turnos probados. R: tokens de ejecución por turno. '
+                        'B1: mejora fija. B2: mejora adaptable. VI: variable independiente. VD: variable dependiente.', small)]
     content_height = sum(flowable.wrap(usable, height)[1] for flowable in story)
     if content_height > height - 58:
         raise ValueError(f'Content needs {content_height:.1f} pt; available {height - 58:.1f}; edit content rather than overflow')
