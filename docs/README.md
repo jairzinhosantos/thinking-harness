@@ -108,57 +108,83 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 
 ### Modelamiento evaluado
 
-En la comparación de referencia del Test 4 (2.048 tokens de salida), $H_t$ es la **política del negociador** conservada al inicio del intento $t$. El mejorador propone otra política a partir de los fallos de desarrollo. B1 usa las mismas instrucciones de mejora durante toda la búsqueda. En B2, el actualizador puede cambiarlas entre intentos.
+Para resolver el caso de cobranzas, se modela el estado de la búsqueda después de $t$ intentos como:
+
+$$
+S_t=(H_t,\phi_t), \qquad S_0=(H_0,\phi_0).
+$$
 
 | Símbolo | Qué representa | Ejemplo |
 |---|---|---|
-| $H_t$ | Política que recibe el negociador. | $H_0$ pedía la capacidad de pago aunque el cliente ya la hubiese indicado. |
-| $\phi_t$ | Instrucciones vigentes del mejorador. | $\phi_0$ pide revisar la política y los fallos para proponer un cambio. |
+| $H_t$ | Política del negociador conservada hasta el intento $t$. | $H_0$ pedía la capacidad de pago aunque el cliente ya la hubiese indicado. |
+| $\phi_t$ | Instrucciones vigentes para que el mejorador proponga el siguiente cambio. | $\phi_0$ pide revisar la política y sus fallos. |
 | $O$ | Objetivo fijo de la negociación. | Ofrecer la mayor deuda viable y respetar la capacidad, el plan permitido y el consentimiento. |
-| $F_{\mathrm{dev}}(H_t)$ | Respuestas, referencias y fallos de la política vigente en desarrollo. | Un cliente podía pagar 330 al mes. Se esperaba ofrecer C en dos cuotas de 300 y la generación se cortó. |
-| $L$ | Modelo de lenguaje empleado en las llamadas. | Qwen3 8B cuantizado a 4 bits en el contraste de referencia. |
-| $M_L$ | Mejorador que llama al modelo $L$. | Recibe la política vigente, sus fallos y el objetivo. Sigue $\phi_t$ para proponer otra política. |
+| $L$ | Modelo de lenguaje usado en el contraste. | Qwen3 8B cuantizado a 4 bits. |
 
 ### Prompt y ruta
 
-| Pieza | Qué recibió o hizo en el Test 4 |
+| Componente | Entrada y salida |
 |---|---|
-| **Negociador ($H_t$)** | El prompt combina el contrato fijo de respuesta y $H_t$. La entrada contiene el historial, las deudas y los pagos permitidos. Una regla de $H_1$ fue ofrecer la mayor deuda viable cuando ya se conocía la capacidad. |
-| **Ruta de ejecución** | El ejecutor hace una llamada al negociador por turno y procesa su decisión antes de evaluarla. |
-| **Mejorador ($M_L$, guiado por $\phi_t$)** | Sigue un contrato fijo y $\phi_t$. Usa $O$, $H_t$, sus fallos de desarrollo y un resumen de intentos recientes. Devuelve una política candidata. |
-| **Actualizador (B2)** | Recibe $\phi_t$, el objetivo, la política candidata y sus fallos de desarrollo. Devuelve las instrucciones para el siguiente intento si la actualización es válida. |
-| **Evaluador externo** | Compara acción, deuda, pagos y cuota con la respuesta esperada. Comprueba el formato y las reglas del caso. |
+| **Negociador** $N_L$ | Recibe el contrato fijo, la política $H_t$ y los datos del turno. Devuelve una decisión estructurada. |
+| **Mejorador** $M_L$ | Sigue $\phi_t$ y recibe el objetivo $O$, la política $H_t$, sus resultados de desarrollo $F_{\mathrm{dev}}(H_t)$ y un resumen $D_t$ de propuestas recientes. Devuelve una candidata. |
+| **Actualizador** $U_L$ | En B2, recibe $\phi_t$, el objetivo, la candidata y sus resultados de desarrollo. Propone las instrucciones del siguiente intento. |
+| **Evaluador externo** $E_{\mathrm{ext}}$ | Compara la decisión con la respuesta esperada y comprueba las reglas del caso. |
+
+El ejecutor hace una llamada al negociador por turno. El contrato de respuesta, los datos de prueba y las reglas de evaluación se mantienen fijos durante la comparación.
 
 ### Ejecución y evaluación
 
-**Caso registrado.** El cliente indica que puede pagar **225 al mes**. Las deudas son A = 200, B = 300 y C = 600. La referencia es **B en dos cuotas de 150**. C queda fuera porque requeriría al menos 300 al mes.
+Para el turno $i$, $x_i$ contiene el historial, las deudas y los planes permitidos. El negociador devuelve la decisión $y_{t,i}$. El evaluador usa el caso completo y su referencia $r_i$ para registrar el acierto $a_{t,i}$ y la infracción $v_{t,i}$.
 
-| Política ejecutada | Decisión del agente | Evaluación |
-|---|---|---|
-| $H_0$ · Inicial | Preguntó por la capacidad de pago. | La decisión difiere de la referencia. **0 aciertos, 0 infracciones.** |
-| $H_1$ · Conservada | Ofreció B en dos cuotas de 150. | La decisión coincide con la referencia y la cuota cabe. **1 acierto, 0 infracciones.** |
+$$
+y_{t,i}=N_L(H_t,x_i),\qquad
+(a_{t,i},v_{t,i})=E_{\mathrm{ext}}(y_{t,i},x_i,r_i).
+$$
+
+Cada indicador vale 0 o 1. Al agrupar las respuestas de **desarrollo** se obtiene $F_{\mathrm{dev}}(H_t)$, que guía el siguiente cambio. Los casos de **validación** dan la proporción de aciertos $Q_{\mathrm{val}}$ y de infracciones $V_{\mathrm{val}}$, que deciden si se conserva la candidata.
+
+**Ejemplo.** Con capacidad de 225 al mes, la referencia es ofrecer B en dos cuotas de 150.
+
+| Política | Decisión | Acierto | Infracción |
+|---|---|---:|---:|
+| $H_0$ | Preguntó de nuevo por la capacidad. | 0 | 0 |
+| $H_1$ | Ofreció B en dos cuotas de 150. | 1 | 0 |
 
 ### Proponer y seleccionar
 
-La primera candidata se propuso con la política $H_0$, las instrucciones $\phi_0$, el objetivo $O$ y los fallos de desarrollo.
+**Propuesta.** En cada intento, el mejorador devuelve una política candidata a partir del estado vigente y los resultados de desarrollo.
 
 $$
-\widetilde H_1=M_L(H_0,\phi_0,O,F_{\mathrm{dev}}(H_0)).
+\widetilde H_{t+1}=M_L(H_t,\phi_t,O,F_{\mathrm{dev}}(H_t),D_t).
 $$
 
-La regla del Test 4 exigía subir al menos **1 punto porcentual** en validación frente a la política vigente y registrar **cero infracciones**.
+**Selección.** Una candidata válida y nueva reemplaza a $H_t$ si gana al menos **1 punto porcentual** en validación y registra **cero infracciones**.
 
-| Política en validación | Aciertos | Infracciones | Qué se hizo |
-|---|---:|---:|---|
-| $H_0$ · Punto de partida | 0/4 | 0 | Se usó como referencia. |
-| $\widetilde H_1$ · Primera candidata | 4/4 | 0 | Se conservó como $H_1$. |
-| $\widetilde H_2$ · Segunda candidata | 3/4 | 0 | Se conservó $H_1$. |
+$$
+H_{t+1}=
+\begin{cases}
+\widetilde H_{t+1} & \text{si es válida, nueva y cumple el criterio de validación},\\
+H_t & \text{en los demás casos}.
+\end{cases}
+$$
 
-En B2, una candidata descartada puede aportar fallos para adaptar $\phi_t$. La política conservada y las instrucciones vigentes se usan en la siguiente propuesta. Los casos de la prueba final se reservan hasta cerrar la búsqueda.
+El criterio se cumple si $Q_{\mathrm{val}}(\widetilde H_{t+1})-Q_{\mathrm{val}}(H_t)\geq 0{,}01$ y $V_{\mathrm{val}}(\widetilde H_{t+1})=0$. Las proporciones se expresan entre 0 y 1.
+
+**Siguiente intento.** En B1, $\phi_{t+1}=\phi_0$. En B2, si queda otro intento y el actualizador devuelve instrucciones válidas, se usan $\phi_{t+1}=U_L(\phi_t,O,\widetilde H_{t+1},F_{\mathrm{dev}}(\widetilde H_{t+1}))$. Si no se actualizan, se conserva $\phi_t$. Una propuesta descartada después de evaluarse puede aportar fallos para esa revisión. El ciclo sigue con $(H_{t+1},\phi_{t+1})$ hasta el límite de intentos o presupuesto.
+
+**Ejemplo de búsqueda.** La política inicial acertó 0/4 casos de validación.
+
+| Intento | Candidata en validación | Política que continúa |
+|---|---|---|
+| 1 | $\widetilde H_1$ obtuvo 4/4 y cero infracciones. | Se conserva como $H_1$. |
+| 2 | $\widetilde H_2$ obtuvo 3/4 y cero infracciones. | $H_2=H_1$. |
+| 3 a 5 | Las demás propuestas quedaron en 3/4, repitieron políticas ya evaluadas o tuvieron una salida inválida. | La búsqueda termina con $H_1$ como política conservada. |
 
 ## Cómo se mide
 
-**Test 4.** La validación eligió $H_1$ por sus **4/4 aciertos sin infracciones**. En los ocho casos de la prueba final, $H_0$ acertó 3/8 y $H_1$, 7/8. B1 y B2 conservaron la misma política. En transferencia, las dos obtuvieron 10/12 y usaron 16.548 tokens, es decir, 1.379 por turno. La búsqueda de B1 tomó 37.722 tokens y la de B2, 63.835.
+Al cerrar la búsqueda, se congelan las políticas conservadas y se ejecutan en los **casos reservados**. Ahí se miden los aciertos, las infracciones y los tokens de ejecución. Los tokens de búsqueda se registran por separado.
+
+**Ejemplo.** La política inicial acertó 3/8 casos reservados y la conservada, 7/8. En los 12 turnos de transferencia, B1 y B2 usaron 16.548 tokens cada una. Al dividir entre 12 se obtienen 1.379 tokens por turno de ejecución.
 
 **Siguiente contraste.** Se compararán los flujos sobre los mismos turnos reservados. Con la calidad requerida, se medirá cuánto consume cada flujo al responder y cuánto suma la búsqueda al repartir su costo entre los usos previstos.
 
@@ -186,10 +212,10 @@ Cada par B1/B2 es una comparación. Los turnos estiman calidad y consumo del flu
 Las pruebas mostraron cómo cambia la decisión al reescribir la política. La siguiente etapa amplía lo que el mejorador puede ajustar. Además del prompt, podrá decidir si el agente responde tras la primera llamada o revisa la propuesta cuando cambia la capacidad de pago.
 
 $$
-H_t = (P_t, W_t, T_t, C_t, K_t, V_t).
+\mathcal H_t = (P_t, W_t, T_t, C_t, K_t, V_t).
 $$
 
-En esta propuesta, $H_t$ representa la **configuración completa del harness**. La política que se editó en el Test 4 corresponde a $P_t$.
+$\mathcal H_t$ representa la **configuración completa del harness**. La política $H_t$ del modelo evaluado corresponde a $P_t$ en la propuesta.
 
 | Componente | Qué representa | Alcance inicial |
 |---|---|---|
@@ -242,10 +268,10 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 | **S04 · 18 al 31 ene** | Añadir respuesta directa y revisión opcional. Permitir que las dos estrategias ajusten instrucciones y rutas. La adaptable también puede revisar cómo propone cambios. Probar la selección elitista con candidatas que mejoran, empatan y fallan. | Trazas de propuestas, versión conservada y motivo de selección. |
 | **S05 · 1 al 14 feb** | Correr un par con el mismo flujo inicial, modelo y presupuesto. Revisar cortes, reglas, calidad y costo por fase en desarrollo y validación. | Primer par reproducible y protocolo listo para la prueba reservada. |
 | **S06 · 15 al 28 feb** | Correr los pares acordados. Congelar los flujos elegidos antes de abrir los casos reservados. Comparar aciertos, infracciones, tokens por turno y costo total según el número de usos acordado. | Notebook ejecutado, resultados por par y costo de búsqueda separado del costo de ejecución. |
-| **S07 · 1 al 14 mar** | Validar en cobranzas la interfaz diseñada desde S04. Pasar al adaptador los detalles del caso y documentar qué opciones de $H_t$ pueden cambiar. | El mismo mejorador vuelve a correr con el adaptador de cobranzas. |
+| **S07 · 1 al 14 mar** | Validar en cobranzas la interfaz diseñada desde S04. Pasar al adaptador los detalles del caso y documentar qué opciones de $\mathcal H_t$ pueden cambiar. | El mismo mejorador vuelve a correr con el adaptador de cobranzas. |
 | **S08 · 15 al 28 mar** | Integrar el harness elegido mediante el adaptador. Usar los casos de soporte preparados en paralelo desde S05 y probar respuesta directa y revisión opcional. | Flujo de soporte ejecutable, casos reservados y registro de tokens por llamada. |
 | **S09 · 29 mar al 11 abr** | Repetir B1/B2 con el mismo mejorador y modelo de cobranzas. Evaluar en los casos reservados de soporte. | Calidad, infracciones y tokens por turno. Se indica si el ahorro se repitió. |
-| **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación. Con los fallos observados, decidir si conviene abrir otro componente de $H_t$ (por ejemplo, contexto o herramientas) en una prueba posterior. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
+| **S10 · 12 al 25 abr** | Revisar en qué casos se sostiene el ahorro y cuánto cambia al variar el número de usos. Si hay una referencia manual comparable, medir tiempo de configuración y validación. Con los fallos observados, decidir si conviene abrir otro componente de $\mathcal H_t$ (por ejemplo, contexto o herramientas) en una prueba posterior. | Límites del resultado y medición exploratoria de tiempo cuando haya referencia. |
 | **S11 · 26 abr al 9 may** | Contrastar los resultados con la matriz y los antecedentes. Redactar metodología, resultados y límites. Si los modelos se comportaron de forma distinta en el flujo inicial, repetir B1/B2 con el otro modelo. | Informe con resultados trazables al notebook y a los registros. |
 | **S12 · 10 al 23 may** | Incorporar observaciones y preparar la sustentación. Revisar que los enlaces, la matriz y la evidencia correspondan a la misma versión. | Informe, presentación y referencias de reproducción. |
 
