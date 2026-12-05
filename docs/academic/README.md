@@ -4,6 +4,8 @@
 
 ## Problema y alcance
 
+Se busca reducir el tiempo que toma construir un agente automatizando parte de su configuración y sus pruebas. El primer contraste mide tokens y calidad. Para comprobar un ahorro de tiempo de desarrollo haría falta contrastar el proceso con una referencia manual.
+
 **Problema.** Cambiar las instrucciones o el orden de las llamadas puede ahorrar tokens, pero también afectar decisiones que ya funcionaban. El problema es encontrar un flujo que consuma menos, conserve la calidad y compense lo que costó encontrarlo.
 
 El **harness** es el software que organiza las instrucciones, las llamadas al modelo y el paso de un agente a otro. La prueba principal usa cobranzas simuladas con Qwen3 8B y pesos fijos. El flujo puede responder directamente o activar una llamada adicional de revisión.
@@ -92,6 +94,8 @@ Cada par B1/B2 es una comparación. Los turnos estiman calidad y consumo del flu
 
 El mejorador recibe la configuración editable, los fallos y el consumo a través de un adaptador. Cada harness aporta sus propias decisiones esperadas. Para comprobar la reutilización se conserva la misma versión del mejorador y se guarda la diferencia entre el flujo inicial y el flujo obtenido.
 
+**Harness existente.** Se elegirá uno ya disponible que permita cambiar instrucciones y rutas y registrar los tokens por llamada. Se usará como segundo harness con un adaptador propio para correr las pruebas.
+
 **Caso candidato.** Derivación de solicitudes de soporte con datos sintéticos. El agente selecciona la cola, la prioridad y si debe pedir información. Se conserva una ruta directa y una revisión opcional para casos ambiguos. Una solicitud crítica enviada a una cola incorrecta se registraría como infracción. El protocolo debe fijar la referencia y esas reglas antes de la prueba.
 
 Para la réplica se conserva el modelo de cobranzas y se repite la comparación entre la mejora fija y la adaptable. Se informa cuántos flujos nuevos pasan la prueba con el mejorador reutilizado. El ahorro se reporta como resultado adicional de la réplica. Una prueba posterior con otro modelo sobre el mismo harness permitiría ver cuánto depende el resultado del modelo.
@@ -119,15 +123,15 @@ Cada estrategia ganó **50 puntos porcentuales** frente a la política inicial. 
 flowchart LR
     A["1 · Matriz y protocolo"] --> B["2 · Calibrar ambas rutas"]
     B --> C["3 · Comparar en cobranzas"]
-    C --> D["4 · Replicar en soporte"]
+    C --> D["4 · Probar un harness existente"]
 ```
 
 | Semana relativa | Trabajo | Evidencia |
 |---|---|---|
-| **1** | Acordar el horizonte, el margen de calidad y el presupuesto. Revisar qué se toma de la literatura para medir ahorro y adaptación. | Matriz, reglas de selección y protocolo. |
+| **1** | Fijar las métricas y elegir el harness existente para la réplica. | Protocolo y versión del harness. |
 | **2** | Implementar la ruta directa y la revisión opcional. Calibrar el flujo inicial sin abrir los casos reservados. | Configuraciones, decisiones esperadas y tokens por llamada. |
 | **3** | Hacer un par de factibilidad. Si funcionan la ejecución y el registro, correr los pares con los flujos congelados y abrir los casos reservados. | Notebook actualizado con calidad, infracciones y consumo por fase. |
-| **4** | Preparar el adaptador y los turnos de soporte. Ejecutar el primer contraste con el mismo modelo. | Configuración nueva, resultado de calidad y consumo en el segundo harness. |
+| **4** | Conectar el mejorador al harness existente y probarlo con el mismo modelo. | Configuración generada, calidad y consumo en los casos reservados del segundo harness. |
 
 ## Referencias del diseño
 
