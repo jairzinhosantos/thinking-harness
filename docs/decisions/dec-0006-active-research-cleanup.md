@@ -2,7 +2,7 @@
 id: dec-0006
 title: "Limpieza y conservación de evidencia"
 status: in-review
-revision: 3
+revision: 4
 created: 2026-10-16
 updated: 2026-12-04
 ---
@@ -38,3 +38,5 @@ Una reorganización no acepta conclusiones científicas.
 | Avance y calendario duplicados en doc-0002 | [Cronograma académico](../academic/README.md#cronograma) y [resultados del caso](../../research/cases/case-0003-debt-negotiation/README.md#pruebas-ejecutadas). |
 
 El PR #74 incorporó el índice, la transferencia y el protocolo de los PR #71, #72 y #73 en `4121915`. El contenido de `abe7e9a` coincide con el de ese commit. Los resultados históricos conservan sus rutas y registros.
+
+Se verificó que los archivos modificados por #71 (`9660a7d`), #72 (`69a4358`) y #73 (`f39004e`) coinciden con el contenido integrado en `4121915`. La versión de semana 12 del PR #75 ya está en develop (`cc2d824`).

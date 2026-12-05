@@ -2,7 +2,7 @@
 id: doc-0002
 title: "Plan de investigación"
 status: in-review
-revision: 21
+revision: 22
 created: 2026-09-29
 updated: 2026-12-04
 ---
@@ -11,7 +11,7 @@ updated: 2026-12-04
 
 ## Pregunta vigente
 
-¿En qué condiciones adaptar al mejorador reduce el consumo total por turno, manteniendo la calidad, y se repite ese resultado en otro harness?
+¿Cómo reducir el consumo total de tokens de un harness agéntico sin perder calidad en la tarea? En cobranzas se comparan dos formas de proponer cambios. En soporte se comprobará si el mismo mejorador puede obtener un flujo válido.
 
 La [entrega académica](academic/README.md) reúne la matriz, el protocolo propuesto, el cronograma y el avance. El [caso de cobranzas](../research/cases/case-0003-debt-negotiation/README.md) conserva el índice de pruebas y sus resultados. La [síntesis bibliográfica](../research/synthesis/research-options.md) mantiene las alternativas de investigación.
 

@@ -62,7 +62,7 @@ def build(font_dir=None):
     register_fonts(font_dir)
     document = SOURCE.read_text()
     rows = [line.split('|')[1:-1] for line in document.splitlines()
-            if line.startswith(('| **General**', '| **OE1**', '| **OE2**'))]
+            if line.startswith(('| **PG**', '| **PE1**', '| **PE2**'))]
     if len(rows) != 3 or any(len(row) != 5 for row in rows):
         raise ValueError('Expected general objective and two specific objectives in the README')
     navy = colors.HexColor('#203348')
@@ -98,8 +98,10 @@ def build(font_dir=None):
     story += [table, Spacer(1, 9)]
     for paragraph in paragraphs[1:]:
         story += [Paragraph(rich(paragraph), small), Spacer(1, 4)]
-    story += [Paragraph('La estrategia de mejora puede ser fija o adaptable. Cada comparación usa los mismos casos, '
-                        'modelo y presupuesto. El evaluador comprueba las reglas del caso.', small)]
+    story += [Paragraph('PG, PE1 y PE2 identifican los problemas. OG, OE1 y OE2 son los objetivos. '
+                        'HG, HE1 y HE2 son las hipótesis.', small), Spacer(1, 4),
+              Paragraph('VI = variable independiente (lo que se cambia). VD = variable dependiente (lo que se mide). '
+                        'Cada comparación usa el mismo modelo, los mismos casos y el mismo presupuesto.', small)]
     content_height = sum(flowable.wrap(usable, height)[1] for flowable in story)
     if content_height > height - 58:
         raise ValueError(f'Content needs {content_height:.1f} pt; available {height - 58:.1f}; edit content rather than overflow')

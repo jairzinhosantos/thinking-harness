@@ -2,7 +2,7 @@
 
 **Proyecto de Tesis II · Semana 12**
 
-Se estudia si un mejorador adaptable puede construir un flujo que use menos tokens manteniendo la calidad. La primera prueba es en cobranzas simuladas. La segunda busca repetir el resultado en otro harness con el mismo modelo.
+Se busca un flujo de cobranzas que consuma menos tokens y mantenga la calidad. La segunda prueba comprueba si el mismo mejorador puede obtener un flujo válido en otro harness.
 
 | Revisar | Contenido |
 |---|---|
