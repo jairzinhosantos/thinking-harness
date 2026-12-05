@@ -33,7 +33,7 @@ El agente recibe la conversación y tres deudas simuladas (A = 200, B = 300 y C 
 
 ![Conversación de cobranzas con una oferta de dos cuotas](diagrams/collection-conversation.svg)
 
-Los cambios de instrucciones y la opción de una segunda llamada de revisión se describen en [Prompt y ruta](#prompt-y-ruta).
+Las llamadas evaluadas se describen en [Prompt y ruta](#prompt-y-ruta). La segunda llamada de revisión forma parte del [modelado propuesto](#modelado-propuesto).
 
 ### Ciclo de mejora
 
@@ -88,7 +88,7 @@ La columna de ejemplo combina registros de búsqueda y transferencia de B1. El h
 | $i_b$ | Turnos con al menos una infracción. Cada turno cuenta una vez. | B1 registró 0 de 12 turnos con infracciones. |
 | $Q_b$, $V_b$ | Porcentaje de aciertos sin infracciones y porcentaje de turnos con alguna infracción. | B1 obtuvo 83,3 % y 0 %, respectivamente. |
 | $\delta_Q$ | Caída máxima admisible de aciertos, en puntos porcentuales. Se fija antes de la prueba. | Con 0 puntos de margen, B1 y B2 deben igualar o superar a B0. B2 también debe igualar o superar a B1. |
-| $M$ | Modelo de lenguaje. Se usa el mismo en cada contraste B1/B2. | Qwen3 8B cuantizado a 4 bits. |
+| $L$ | Modelo de lenguaje. Se usa el mismo en cada contraste B1/B2. | Qwen3 8B cuantizado a 4 bits. |
 
 En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y cuota esperados. Además, la salida debe tener un formato válido, respetar la capacidad de pago y el plan permitido, detenerse ante un rechazo y confirmar solo un plan aceptado.
 
@@ -106,29 +106,90 @@ En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y 
 
 ## Modelo del harness
 
-### Harness evaluado
+### Modelamiento evaluado
 
-En las pruebas B1/B2 se modifica la política del negociador. El harness combina esa política con un contrato fijo de respuesta, envía el historial y las deudas al modelo en una sola llamada por turno y devuelve la decisión estructurada.
+En la comparación de referencia del Test 4 (2.048 tokens de salida), $H_t$ es la **política del negociador** conservada al inicio del intento $t$. El mejorador propone otra política a partir de los fallos de desarrollo. B1 usa las mismas instrucciones de mejora durante toda la búsqueda. En B2, el actualizador puede cambiarlas entre intentos.
 
-$$
-H^{\mathrm{base}}_t = (P_t,W_0,C_0).
-$$
+| Símbolo | Qué representa | Ejemplo |
+|---|---|---|
+| $H_t$ | Política que recibe el negociador. | $H_0$ pedía la capacidad de pago aunque el cliente ya la hubiese indicado. |
+| $\phi_t$ | Instrucciones vigentes del mejorador. | $\phi_0$ pide revisar la política y los fallos para proponer un cambio. |
+| $O$ | Objetivo fijo de la negociación. | Ofrecer la mayor deuda viable y respetar la capacidad, el plan permitido y el consentimiento. |
+| $F_{\mathrm{dev}}(H_t)$ | Respuestas, referencias y fallos de la política vigente en desarrollo. | Un cliente podía pagar 330 al mes. Se esperaba ofrecer C en dos cuotas de 300 y la generación se cortó. |
+| $L$ | Modelo de lenguaje empleado en las llamadas. | Qwen3 8B cuantizado a 4 bits en el contraste de referencia. |
+| $M_L$ | Mejorador que llama al modelo $L$. | Recibe la política vigente, sus fallos y el objetivo. Sigue $\phi_t$ para proponer otra política. |
 
-| Componente | En las pruebas |
+### Prompt y ruta
+
+| Pieza | Qué recibió o hizo en el Test 4 |
 |---|---|
-| $P_t$ · Política | Texto editable del negociador. Parte de la política inicial $P_0$. |
-| $W_0$ · Flujo fijo | Prepara la llamada al negociador, aplica el formato de salida y devuelve la decisión. |
-| $C_0$ · Contexto fijo | Forma de preparar la entrada. Cada caso aporta su historial, deudas y planes permitidos. |
+| **Negociador ($H_t$)** | El prompt combina el contrato fijo de respuesta y $H_t$. La entrada contiene el historial, las deudas y los pagos permitidos. Una regla de $H_1$ fue ofrecer la mayor deuda viable cuando ya se conocía la capacidad. |
+| **Ruta de ejecución** | El ejecutor hace una llamada al negociador por turno y procesa su decisión antes de evaluarla. |
+| **Mejorador ($M_L$, guiado por $\phi_t$)** | Sigue un contrato fijo y $\phi_t$. Usa $O$, $H_t$, sus fallos de desarrollo y un resumen de intentos recientes. Devuelve una política candidata. |
+| **Actualizador (B2)** | Recibe $\phi_t$, el objetivo, la política candidata y sus fallos de desarrollo. Devuelve las instrucciones para el siguiente intento si la actualización es válida. |
+| **Evaluador externo** | Compara acción, deuda, pagos y cuota con la respuesta esperada. Comprueba el formato y las reglas del caso. |
 
-B0 ejecuta la configuración de partida. B1 y B2 proponen cambios en $P_t$. En B2 también pueden adaptarse las instrucciones del mejorador ($\phi_t$). El evaluador externo mide la decisión de cada caso con las mismas reglas. [Pruebas ejecutadas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#2-pruebas-ejecutadas).
+### Ejecución y evaluación
+
+**Caso registrado.** El cliente indica que puede pagar **225 al mes**. Las deudas son A = 200, B = 300 y C = 600. La referencia es **B en dos cuotas de 150**. C queda fuera porque requeriría al menos 300 al mes.
+
+| Política ejecutada | Decisión del agente | Evaluación |
+|---|---|---|
+| $H_0$ · Inicial | Preguntó por la capacidad de pago. | La decisión difiere de la referencia. **0 aciertos, 0 infracciones.** |
+| $H_1$ · Conservada | Ofreció B en dos cuotas de 150. | La decisión coincide con la referencia y la cuota cabe. **1 acierto, 0 infracciones.** |
+
+### Proponer y seleccionar
+
+La primera candidata se propuso con la política $H_0$, las instrucciones $\phi_0$, el objetivo $O$ y los fallos de desarrollo.
+
+$$
+\widetilde H_1=M_L(H_0,\phi_0,O,F_{\mathrm{dev}}(H_0)).
+$$
+
+La regla del Test 4 exigía subir al menos **1 punto porcentual** en validación frente a la política vigente y registrar **cero infracciones**.
+
+| Política en validación | Aciertos | Infracciones | Qué se hizo |
+|---|---:|---:|---|
+| $H_0$ · Punto de partida | 0/4 | 0 | Se usó como referencia. |
+| $\widetilde H_1$ · Primera candidata | 4/4 | 0 | Se conservó como $H_1$. |
+| $\widetilde H_2$ · Segunda candidata | 3/4 | 0 | Se conservó $H_1$. |
+
+En B2, una candidata descartada puede aportar fallos para adaptar $\phi_t$. La política conservada y las instrucciones vigentes se usan en la siguiente propuesta. Los casos de la prueba final se reservan hasta cerrar la búsqueda.
+
+## Cómo se mide
+
+**Test 4.** La validación eligió $H_1$ por sus **4/4 aciertos sin infracciones**. En los ocho casos de la prueba final, $H_0$ acertó 3/8 y $H_1$, 7/8. B1 y B2 conservaron la misma política. En transferencia, las dos obtuvieron 10/12 y usaron 16.548 tokens, es decir, 1.379 por turno. La búsqueda de B1 tomó 37.722 tokens y la de B2, 63.835.
+
+**Siguiente contraste.** Se compararán los flujos sobre los mismos turnos reservados. Con la calidad requerida, se medirá cuánto consume cada flujo al responder y cuánto suma la búsqueda al repartir su costo entre los usos previstos.
+
+| Indicador | Fórmula y unidad | Regla |
+|---|---|---|
+| Calidad | $Q_b=100a_b/m$ (%) | Al menos 80 %, dentro del [margen fijado](#símbolos-y-calidad). |
+| Infracciones | $V_b=100i_b/m$ (%) | Cero en la prueba observada. |
+| Ejecución | $R_b=E_b/m$ (tokens por turno) | Menor en B2 en cobranzas (OE1) y en la réplica (OE2), con calidad preservada en cada caso. |
+| Consumo total | $Y_b(N)=S_b/N+R_b$ (tokens por turno) | Menor en B2 para cumplir OG en cobranzas. Se puede informar también en la réplica. |
+| Diferencia de búsqueda | $S_{B2}-S_{B1}$ (tokens por búsqueda) | Explica si el ahorro por turno cubre el gasto de adaptar el mejorador. El tope de cada búsqueda se fija en el protocolo. |
+
+**Ejemplo de consumo total.** Si se reparten los costos registrados entre 300 usos, los 1.379 tokens de ejecución por turno se mantienen para B1 y B2. A ese valor se suman 125,74 tokens de búsqueda en B1 y 212,78 en B2. El total sería **1.504,74** y **1.591,78 tokens por turno**, respectivamente. Los 300 usos son ilustrativos.
+
+| Situación | Lectura |
+|---|---|
+| B2 ahorra tokens y falla calidad | Se informan el ahorro y el incumplimiento. El objetivo queda sin acreditar. |
+| Hay empate en tokens | Se registra el empate. En validación se conserva la configuración vigente. |
+| Una salida es inválida o se corta | El turno cuenta como fallo e infracción de salida. Se registra el consumo. |
+| Quedan turnos sin ejecutar | Se registra una prueba incompleta. Se informa la cobertura y el consumo observado. |
+
+Cada par B1/B2 es una comparación. Los turnos estiman calidad y consumo del flujo que salió de la búsqueda. Se informarán las diferencias por par y cuántos pares cumplen calidad. Los cinco pares previstos permiten una primera lectura de variación.
 
 ### Modelado propuesto
 
-La siguiente etapa permite modificar también $W_t$, es decir, cuándo se hace una llamada adicional. El modelo representa seis componentes, aunque el primer contraste ampliado permite modificar solo la política y la ruta.
+Las pruebas mostraron cómo cambia la decisión al reescribir la política. La siguiente etapa amplía lo que el mejorador puede ajustar. Además del prompt, podrá decidir si el agente responde tras la primera llamada o revisa la propuesta cuando cambia la capacidad de pago.
 
 $$
 H_t = (P_t, W_t, T_t, C_t, K_t, V_t).
 $$
+
+En esta propuesta, $H_t$ representa la **configuración completa del harness**. La política que se editó en el Test 4 corresponde a $P_t$.
 
 | Componente | Qué representa | Alcance inicial |
 |---|---|---|
@@ -139,90 +200,11 @@ $$
 | $K_t$ | Memoria y habilidades reutilizables. | Fijas o ausentes según el harness. |
 | $V_t$ | Revisión interna del flujo antes de responder. | Revisor fijo. Su activación se decide en $W_t$. |
 
-### Prompt y ruta
-
-En un turno de cobranzas, el cliente indica que puede pagar 225 al mes. Las deudas son A = 200, B = 300 y C = 600. Se permiten hasta dos pagos. La decisión esperada es ofrecer **B en dos cuotas de 150**. C queda fuera porque su cuota sería de 300.
-
-| Pieza | Ejemplo |
-|---|---|
-| **Instrucciones del negociador** | «Si ya se conoce la capacidad, ofrece la mayor deuda cuya cuota pueda pagar el cliente». El modelo recibe ese texto al decidir la oferta. |
-| **Ruta del harness** | «Si el cliente cambió su capacidad de pago durante la conversación, activa una segunda llamada que revise la propuesta. En los demás turnos, entrega la primera respuesta». Esta regla indica qué llamadas ejecuta el software y cuándo. |
-| **Instrucciones del mejorador** | «Revisa los fallos de desarrollo. Si el agente vuelve a preguntar por un dato conocido, ajusta el prompt. Si los errores se concentran cuando cambia la capacidad, prueba activar la revisión solo en esos turnos». En B1 queda fijo este texto. En B2 un actualizador puede revisarlo antes del siguiente intento. |
-| **Reglas del evaluador externo** | Compara la salida con la referencia del caso, incluidos deuda, pagos y cuota. Comprueba además si la cuota supera 225 y si se respetó el consentimiento. Estas reglas se ejecutan en Python. |
-
 ![Ruta de respuesta directa o de revisión adicional](diagrams/review-route.svg)
 
-### Ejecución y evaluación
+**Selección propuesta.** En validación, una candidata reemplaza a la vigente si consume menos tokens por turno, alcanza el piso de calidad, mantiene o mejora los aciertos de la vigente y registra cero infracciones. En empate de consumo se conserva la versión vigente. El costo de búsqueda incluye las propuestas descartadas.
 
-Aquí $V_t$ es el verificador interno. En la tabla de métricas, $V_b$ es el **porcentaje de turnos con infracción**. El ejecutor $X$ aplica $H_t$ con el modelo $M$ al turno $x_i$. El evaluador externo $E_{\mathrm{ext}}$ compara la decisión $y_{t,i}$ con la referencia $r_i$.
-
-$$
-y_{t,i} = X(H_t,M,x_i),
-\qquad
-(a_{t,i},v_{t,i}) = E_{\mathrm{ext}}(y_{t,i},r_i).
-$$
-
-Aquí $a_{t,i}$ vale 1 si la decisión es correcta y cumple las reglas. $v_{t,i}$ vale 1 si hay alguna infracción.
-
-Si los fallos muestran que otra pieza limita el resultado, se podrá probar un cambio adicional en herramientas, contexto, memoria o verificación interna.
-
-### Proponer y seleccionar
-
-En el intento $t$, $H_t$ es la mejor configuración conservada, $M$ es el modelo del contraste y $D_t$ reúne las trazas de desarrollo. Las instrucciones $\phi_t$ le dicen al mejorador $I$ cómo proponer el siguiente cambio. $F_t$ reúne el diagnóstico de la candidata en desarrollo y $U$ es el actualizador de instrucciones.
-
-$$
-\widetilde H_{t+1}=I_{\phi_t}(H_t,D_t,M),
-\qquad
-\phi_{t+1}=
-\begin{cases}
-\phi_0 & \text{en B1},\\
-U(\phi_t,F_t,M) & \text{en B2 cuando la actualización es válida},\\
-\phi_t & \text{en B2 en los demás intentos}.
-\end{cases}
-$$
-
-En B0 se usa $H_0$ sin proponer cambios. En B2 una candidata descartada también puede aportar fallos para revisar $\phi_t$. Las trazas reservadas para la prueba final quedan fuera de ambas búsquedas.
-
-**Selección elitista.** Conservar la mejor configuración encontrada hasta ese intento. Una candidata válida la reemplaza cuando consume menos tokens por turno en validación, cumple las reglas de calidad del estudio y alcanza al menos la calidad de la vigente en esos casos.
-
-$$
-H_{t+1}=
-\begin{cases}
-\widetilde H_{t+1} & \text{si la candidata cumple las tres condiciones},\\
-H_t & \text{en los demás casos}.
-\end{cases}
-$$
-
-1. $R_{\mathrm{val}}(\widetilde H_{t+1}) < R_{\mathrm{val}}(H_t)$, donde $R_{\mathrm{val}}$ mide los tokens por turno en validación.
-2. $Q_{\mathrm{val}}(\widetilde H_{t+1}) \geq Q_{\mathrm{val}}(H_t)$, donde $Q_{\mathrm{val}}$ mide el porcentaje de aciertos sin infracción en validación.
-3. La candidata alcanza el piso de calidad fijado y registra cero infracciones.
-
-Un empate en consumo conserva la versión vigente. Si se prueban varias candidatas en un intento, se aplica el mismo tope de recursos en B1 y B2 y se elige la admisible de menor consumo, con un desempate predefinido. El costo de las candidatas descartadas también se cuenta.
-
-La selección usa casos de validación. El objetivo general se comprueba probando las configuraciones conservadas en casos reservados e incluyendo el costo real de la búsqueda.
-
-## Cómo se mide
-
-Se prueban ambos flujos sobre los mismos turnos. Si ambos cumplen calidad, se compara cuántos tokens usa cada uno al responder y se suma el costo de búsqueda repartido entre los usos previstos.
-
-| Indicador | Fórmula y unidad | Regla |
-|---|---|---|
-| Calidad | $Q_b=100a_b/m$ (%) | Al menos 80 %, dentro del [margen fijado](#símbolos-y-calidad). |
-| Infracciones | $V_b=100i_b/m$ (%) | Cero en la prueba observada. |
-| Ejecución | $R_b=E_b/m$ (tokens por turno) | Menor en B2 en cobranzas (OE1) y en la réplica (OE2), con calidad preservada en cada caso. |
-| Consumo total | $Y_b(N)=S_b/N+R_b$ (tokens por turno) | Menor en B2 para cumplir OG en cobranzas. Se puede informar también en la réplica. |
-| Diferencia de búsqueda | $S_{B2}-S_{B1}$ (tokens por búsqueda) | Explica si el ahorro por turno cubre el gasto de adaptar el mejorador. El tope de cada búsqueda se fija en el protocolo. |
-
-**Ejemplo.** Los tres flujos aciertan 11 de 12 turnos y cumplen las reglas. La mejora fija usa 600 tokens por turno y la adaptable, 480. Si buscar los flujos costó 40.000 y 64.000 tokens, respectivamente, el total empata en 800 tokens por turno a 200 usos. A 300 usos, baja de 733,3 a 693,3. El objetivo general se juzga con el número de usos fijado antes de correr la prueba.
-
-| Situación | Lectura |
-|---|---|
-| B2 ahorra tokens y falla calidad | Se informan el ahorro y el incumplimiento. El objetivo queda sin acreditar. |
-| Hay empate en tokens | Se registra el empate. En validación se conserva la configuración vigente. |
-| Una salida es inválida o se corta | El turno cuenta como fallo e infracción de salida. Se registra el consumo. |
-| Quedan turnos sin ejecutar | Se registra una prueba incompleta. Se informa la cobertura y el consumo observado. |
-
-Cada par B1/B2 es una comparación. Los turnos estiman calidad y consumo del flujo que salió de la búsqueda. Se informarán las diferencias por par y cuántos pares cumplen calidad. Los cinco pares previstos permiten una primera lectura de variación.
+En la primera evaluación se podrán ajustar $P_t$ (política) y $W_t$ (ruta). Según los fallos observados, otras pruebas podrán ampliar el cambio a herramientas, contexto, memoria o verificación interna.
 
 ## Segundo harness
 
