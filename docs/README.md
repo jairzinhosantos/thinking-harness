@@ -255,7 +255,7 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 | Sprint | Trabajo | Qué se revisa al cierre |
 |---|---|---|
 | **S01 · 7 al 20 dic** | Cerrar la matriz. Definir qué cuenta como acierto, cuánto puede caer la calidad, cuántos usos se tomarán como referencia y cuánto puede gastar cada búsqueda. | Matriz aprobada y protocolo con reglas, métricas y presupuesto. |
-| **S02 · 21 dic al 3 ene** | Revisar los papers que aportan al diseño de la búsqueda y al cálculo de consumo. Evaluar los candidatos con los criterios del [segundo harness](#segundo-harness) y elegir uno. | Catálogo actualizado, elección justificada y versión del harness elegido. |
+| **S02 · 21 dic al 3 ene** | Revisar los papers que aportan al diseño de la búsqueda y al cálculo de consumo. Evaluar los candidatos con los criterios del segundo harness y elegir uno. | Catálogo actualizado, elección justificada y versión del harness elegido. |
 | **S03 · 4 al 17 ene** | Preparar el flujo inicial y correrlo con un modelo de pesos abiertos y otro de mayor capacidad sobre los mismos casos de desarrollo y validación. Registrar calidad y tokens. | Flujo inicial validado y evidencia para elegir el modelo del contraste. |
 | **S04 · 18 al 31 ene** | Añadir respuesta directa y revisión opcional. Permitir que las dos estrategias ajusten instrucciones y rutas. La adaptable también puede revisar cómo propone cambios. Probar la selección elitista con candidatas que mejoran, empatan y fallan. | Trazas de propuestas, versión conservada y motivo de selección. |
 | **S05 · 1 al 14 feb** | Correr un par con el mismo flujo inicial, modelo y presupuesto. Revisar cortes, reglas, calidad y costo por fase en desarrollo y validación. | Primer par reproducible y protocolo listo para la prueba reservada. |
@@ -287,6 +287,4 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 
 1. Probar un modelo de mayor capacidad sobre los mismos casos para medir si cambia la calidad y cuánto cuesta responder.
 2. Permitir que el mejorador ajuste las instrucciones y la ruta del agente, por ejemplo cuándo resolver directo y cuándo hacer una revisión antes de responder. Medir el efecto sobre la calidad y los tokens por turno.
-3. Repetir la comparación en un [harness de código abierto ya construido](#segundo-harness), con un caso de soporte. Se reutilizará su ciclo de ejecución y se adaptarán las instrucciones, la ruta y la evaluación al nuevo caso.
-
-[Pruebas ejecutadas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#2-pruebas-ejecutadas) · [Gráficos de resultados](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#15-gráficos-de-resultados).
+3. Repetir la comparación en un harness de código abierto ya construido, con un caso de soporte. Se reutilizará su ciclo de ejecución y se adaptarán las instrucciones, la ruta y la evaluación al nuevo caso.
