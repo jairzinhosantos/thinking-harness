@@ -36,13 +36,61 @@ Se busca reducir el tiempo que toma construir un agente automatizando parte de s
 
 **Problema.** Cambiar las instrucciones o el orden de las llamadas puede ahorrar tokens, pero también afectar decisiones que ya funcionaban. El problema es encontrar un flujo que consuma menos, conserve la calidad y compense lo que costó encontrarlo.
 
-La primera prueba usa cobranzas simuladas con Qwen3 8B. En cada turno, el agente recibe la conversación y las deudas, y devuelve una decisión. Los pesos del modelo se mantienen fijos en cada comparación. El flujo puede responder directamente o activar una revisión. [Ejemplo de instrucciones y ruta](#prompt-y-ruta).
+### Caso de cobranzas
+
+El caso de uso es un agente que negocia deudas en una simulación. La primera prueba de automejora usa **Qwen3 8B**, un modelo de lenguaje de pesos abiertos.
+
+El agente recibe la conversación y tres deudas simuladas (A = 200, B = 300 y C = 600). Si conoce la capacidad de pago mensual, ofrece la mayor deuda que el cliente pueda cubrir en un pago o en dos cuotas iguales. Según la conversación, también puede preguntar por la capacidad, confirmar un acuerdo aceptado o cerrar la negociación.
+
+```mermaid
+---
+config:
+  sequence:
+    mirrorActors: false
+---
+sequenceDiagram
+    actor C as Cliente
+    participant A as Agente de cobranzas
+    participant D as Registro simulado de deudas
+    C->>A: Puedo pagar 225 al mes
+    A->>D: Consulta deudas del caso
+    D-->>A: A = 200 · B = 300 · C = 600
+    Note over A,D: C exige una cuota de 300.<br/>B cabe en dos cuotas de 150.
+    A-->>C: Te ofrezco pagar B en dos cuotas de 150
+```
+
+Los cambios de instrucciones y la opción de una segunda llamada de revisión se describen en [Prompt y ruta](#prompt-y-ruta).
+
+### Ciclo de mejora
 
 | Componente | Qué hace en la prueba |
 |---|---|
 | **Mejorador** | Propone cambios en las instrucciones o en la ruta a partir de los fallos observados. |
 | **Ejecutor** | Corre cada flujo con el modelo. Registra la decisión, la ruta y los tokens usados. |
 | **Evaluador** | Compara la decisión con la referencia y verifica las reglas del caso. Queda fijo dentro de cada contraste. |
+
+
+```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+---
+flowchart LR
+    M["Mejorador"]
+    X["Ejecutor"]
+    subgraph A["Agente de cobranzas"]
+        direction TB
+        H["Harness · instrucciones y flujo"]
+        L["LLM · modelo de lenguaje"]
+        H -->|"Envía instrucciones y datos"| L
+    end
+    E["Evaluador"]
+    M -->|"Propone un cambio"| H
+    X -->|"Prueba con casos"| H
+    L -->|"Devuelve decisiones"| E
+    E -->|"Devuelve fallos"| M
+```
 
 ### Tres configuraciones
 
@@ -52,7 +100,7 @@ La primera prueba usa cobranzas simuladas con Qwen3 8B. En cada turno, el agente
 | **B1 · Mejora fija** | El mejorador usa los fallos para proponer otra configuración. Se ejecuta y se evalúa antes de conservarla. | Cambia el harness. Las instrucciones del mejorador quedan fijas. |
 | **B2 · Mejora adaptable** | Se aplica el mismo ciclo. Entre intentos, un actualizador puede revisar las instrucciones del mejorador a partir de lo que falló. | Puede cambiar el harness y también cómo se propone el siguiente cambio. |
 
-B1 y B2 arrancan desde B0. Así se puede comprobar cuánto mejora cada búsqueda frente al punto de partida y qué aporta adaptar al mejorador. El modelo, los casos, el evaluador externo y el tope de recursos se mantienen fijos en el contraste B1/B2.
+B1 y B2 arrancan desde B0. Así se puede comprobar cuánto mejora cada búsqueda frente al punto de partida y qué aporta adaptar al mejorador. En cada contraste B1/B2 se usan el mismo modelo y la misma configuración de inferencia (pesos, temperatura, `top_p`, `top_k` y límite de salida, según el motor). También se conservan los casos, el evaluador externo y el tope de recursos.
 
 ```mermaid
 flowchart LR
@@ -96,19 +144,19 @@ flowchart LR
 | $i_b$ | Turnos con al menos una infracción. Cada turno cuenta una vez. |
 | $Q_b$, $V_b$ | Porcentaje de aciertos sin infracciones y porcentaje de turnos con alguna infracción. |
 | $\delta_Q$ | Caída máxima admisible de aciertos, en puntos porcentuales. Se fija antes de la prueba. |
-| $M$ | Modelo de lenguaje. Se usa el mismo y se mantienen sus pesos fijos en cada comparación. |
+| $M$ | Modelo de lenguaje. Se usa el mismo en cada contraste B1/B2. |
 
 En cobranzas, **un acierto** exige elegir la acción, deuda, número de pagos y cuota esperados. Además, la salida debe tener un formato válido, respetar la capacidad de pago y el plan permitido, detenerse ante un rechazo y confirmar solo un plan aceptado.
 
 **Calidad requerida.**
 
-- **Aciertos.** B1 y B2 deben acertar, cada uno, al menos el 80 % de los turnos sin infracciones.
-- **Infracciones.** Ningún turno evaluado puede infringir las reglas.
+- **Al menos 80 % de aciertos sin infracciones.** Una respuesta cuenta como acierto si coincide con la referencia y respeta las reglas. $Q_b = 100 a_b / m$.
+- **Cero infracciones.** Se revisan todas las respuestas. Si alguna infringe una regla, el flujo incumple este criterio aunque supere el 80 %. $V_b = 100 i_b / m$ y se exige $V_b=0$.
 - **Margen.** B1 y B2 pueden quedar como máximo $\delta_Q$ puntos por debajo de B0 en aciertos. El mismo límite se aplica a B2 frente a B1. Con margen cero, B2 debe igualar o superar a B1. El margen se fija antes de la prueba.
 
 **Por qué 80 %.** Se mantiene el umbral del piloto para comparar flujos a partir de un mínimo común. Un 100 % exigiría acertar todos los turnos y descartaría flujos por un solo error que no infringe las reglas del caso. Las infracciones críticas siguen teniendo tolerancia cero. El 80 % es un criterio experimental que se fija antes de abrir los casos reservados.
 
-**Cómo se calcula.** La calidad se calcula como $Q_b = 100 \times a_b / m$. Las infracciones se calculan como $V_b = 100 \times i_b / m$. Por ejemplo, en 12 turnos hacen falta al menos 10 aciertos (83,3 %). Con 9 (75 %) o con una infracción, el flujo queda fuera del contraste de ahorro.
+**Ejemplo.** En la prueba de transferencia, la política manual obtuvo 11 aciertos de 12 ($Q=91{,}7$ %). La respuesta restante se cortó antes de entregar una decisión válida ($V=8{,}3$ %). Superó el mínimo de aciertos y falló el requisito de cero infracciones. B1 y B2 acertaron 10 de 12 ($Q=83{,}3$ %) sin infracciones. [Registro de transferencia](../research/cases/case-0003-debt-negotiation/results/20261107T033337Z-policy-transfer/report.json).
 
 ```mermaid
 flowchart LR
@@ -160,7 +208,7 @@ $$
 | $K_t$ | Memoria y habilidades reutilizables. | Fijas o ausentes según el harness. |
 | $V_t$ | Verificación interna del flujo, como la revisión antes de responder. | Verificador fijo. Su activación se decide en $W_t$. |
 
-Aquí $V_t$ es el verificador interno. En la tabla de métricas, $V_b$ es el **porcentaje de turnos con infracción**. El ejecutor $X$ aplica $H_t$ con el modelo fijo $M$ al turno $x_i$. El evaluador externo $E_{\mathrm{ext}}$ compara la decisión $y_{t,i}$ con la referencia $r_i$.
+Aquí $V_t$ es el verificador interno. En la tabla de métricas, $V_b$ es el **porcentaje de turnos con infracción**. El ejecutor $X$ aplica $H_t$ con el modelo $M$ al turno $x_i$. El evaluador externo $E_{\mathrm{ext}}$ compara la decisión $y_{t,i}$ con la referencia $r_i$.
 
 $$
 y_{t,i} = X(H_t,M,x_i),
@@ -174,7 +222,7 @@ El primer contraste permite modificar $P_t$ y $W_t$. Si los fallos muestran que 
 
 ### Proponer y seleccionar
 
-En el intento $t$, $H_t$ es la mejor configuración conservada, $M$ es el modelo con pesos fijos y $D_t$ reúne las trazas de desarrollo. Las instrucciones $\phi_t$ le dicen al mejorador $I$ cómo proponer el siguiente cambio. $F_t$ reúne el diagnóstico de la candidata en desarrollo y $U$ es el actualizador de instrucciones.
+En el intento $t$, $H_t$ es la mejor configuración conservada, $M$ es el modelo del contraste y $D_t$ reúne las trazas de desarrollo. Las instrucciones $\phi_t$ le dicen al mejorador $I$ cómo proponer el siguiente cambio. $F_t$ reúne el diagnóstico de la candidata en desarrollo y $U$ es el actualizador de instrucciones.
 
 $$
 \widetilde H_{t+1}=I_{\phi_t}(H_t,D_t,M),

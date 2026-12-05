@@ -242,3 +242,50 @@ def show_transfer_results(report):
                      'Alcanzada' if result['q'] >= .8 and violations == 0 else 'Pendiente'])
     table(['Política', 'Aciertos', 'Con infracción', 'Frente a H0 (pp)', 'B2 menos B1 (pp)',
            'Llamadas', 'Tokens', 'Meta'], rows)
+
+
+def show_accuracy_bars(rows, *, threshold=False):
+    """Plot mutually exclusive outcomes from the recorded evaluation rows."""
+    from io import BytesIO
+
+    from IPython.display import Image
+    from matplotlib.figure import Figure
+    from matplotlib.ticker import PercentFormatter
+
+    labels = [label for label, _ in rows]
+    totals = [len(outcomes) for _, outcomes in rows]
+    hits = [sum(row['success'] for row in outcomes) for _, outcomes in rows]
+    violations = [sum(bool(row['violations']) for row in outcomes) for _, outcomes in rows]
+    misses = [total - hit - violation for total, hit, violation in zip(totals, hits, violations)]
+
+    with BytesIO() as image:
+        figure = Figure(figsize=(9, 1.55 + .41 * len(rows)), facecolor='white', layout='constrained')
+        ax = figure.subplots()
+        positions = range(len(rows))
+        left = [0] * len(rows)
+        for counts, color, label in [
+            (hits, '#186b62', 'Aciertos'),
+            (misses, '#dce4eb', 'Fallos sin infracción'),
+            (violations, '#ac454f', 'Con infracción'),
+        ]:
+            widths = [count / total for count, total in zip(counts, totals)]
+            ax.barh(positions, widths, left=left, height=.63, color=color, label=label)
+            left = [start + width for start, width in zip(left, widths)]
+
+        annotations = []
+        for y, (label, hit, total, violation) in enumerate(zip(labels, hits, totals, violations)):
+            suffix = f' · {violation} con infracción' if violation else ''
+            text = f'{hit}/{total}{suffix}'
+            ax.text(1.025, y, text, va='center', color='#203348', fontsize=9, clip_on=False)
+            annotations.append(f'{label}, {text}')
+        if threshold:
+            ax.axvline(.8, linestyle='--', linewidth=1.3, color='#455e75', label='Umbral de aciertos (80 %)')
+
+        ax.set(yticks=positions, yticklabels=labels, xlim=(0, 1.0), xticks=[0, .2, .4, .6, .8, 1])
+        ax.invert_yaxis()
+        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        ax.tick_params(axis='both', length=0, labelcolor='#203348', labelsize=9)
+        ax.spines[:].set_visible(False)
+        ax.legend(loc='lower left', bbox_to_anchor=(-.01, 1.02), frameon=False, ncols=2, fontsize=9)
+        figure.savefig(image, format='png', dpi=150)
+        display(Image(data=image.getvalue(), width=900, alt='; '.join(annotations)))
