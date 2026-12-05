@@ -1,7 +1,25 @@
 # Thinking Harness
 
-Buscamos que un sistema pueda construir y mejorar el harness de un agente a partir de un caso y sus reglas. La idea es reducir el tiempo de construcción. Para empezar, probamos si el sistema puede ajustar las instrucciones y el flujo, usar menos tokens y conservar la calidad de las respuestas.
+Buscamos que un sistema pueda construir y mejorar el harness de un agente a partir de un caso y sus reglas. El harness organiza las instrucciones, las herramientas y las llamadas al modelo. La idea es reducir el tiempo de construir agentes. En la primera prueba medimos si ajustar las instrucciones y el flujo reduce los tokens sin perder calidad.
 
-- **Matriz de consistencia.** Preguntas, objetivos, hipótesis y cómo se mide cada resultado. [Ver cuadro](academic/README.md#matriz-de-consistencia) · [Ver PDF](academic/consistency-matrix.pdf).
-- **Cronograma.** Sprints de dos semanas, desde cobranzas hasta la prueba con un harness existente. [Ver cronograma](academic/README.md#cronograma).
-- **Notebook en GitHub.** Pruebas ejecutadas sobre el piloto. [Ver notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb).
+```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+---
+flowchart LR
+    A["Caso y reglas"] --> B["Proponer un harness"]
+    B --> C["Ejecutar casos de validación"]
+    C --> D{"¿Cumple calidad y ahorra tokens?"}
+    D -->|Sí| E["Conservar la configuración"]
+    D -->|No| F["Revisar fallos o consumo"]
+    F --> B
+```
+
+| Revisar | Contenido |
+|---|---|
+| Matriz de consistencia | Preguntas, objetivos, hipótesis e indicadores. [Ver cuadro](academic/README.md#matriz-de-consistencia) · [Ver PDF](academic/consistency-matrix.pdf) |
+| Modelado | Ejemplo de instrucciones, rutas y reglas de evaluación. [Ver modelo](academic/README.md#modelado-propuesto) |
+| Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](academic/README.md#cronograma) |
+| Notebook | Pruebas ejecutadas del piloto. [Ver notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
