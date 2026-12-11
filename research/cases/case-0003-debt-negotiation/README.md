@@ -3,9 +3,9 @@ id: case-0003
 language: es
 title: "Negociación de deudas sintéticas"
 status: in-review
-revision: 34
+revision: 35
 created: 2026-10-16
-updated: 2026-12-04
+updated: 2026-12-11
 ---
 
 # Negociación de deudas
@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 | Bloque | Pregunta | Dónde empezar |
 |:---|:---|:---|
-| Capacidad del negociador | Con una política conocida, ¿qué escenarios resuelve cada modelo? | [Modelos locales y política de referencia](notebooks/local-model-test.ipynb) |
+| Capacidad del negociador | Con una política conocida, ¿qué escenarios resuelve cada modelo? | [Modelos locales y política de referencia](notebooks/local-model-test.ipynb) · [Evaluación de H1](h1-model-comparison.md) |
 | Ajuste de inferencia | Con la política fija, ¿qué cambia al ajustar el muestreo y el límite de salida? | [Perfiles de inferencia](notebooks/inference-tuning.ipynb) |
 | Mejora de políticas | ¿Mejora la política de negociación? ¿Qué aporta adaptar también las instrucciones del mejorador? | [Búsqueda fija y adaptativa](notebooks/paired-search.ipynb) · [Prueba con salida estructurada](notebooks/structured-output.ipynb) |
 

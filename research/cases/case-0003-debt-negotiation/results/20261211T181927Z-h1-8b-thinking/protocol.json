@@ -1,0 +1,350 @@
+{
+  "base_commit": "9daeb01700393546218700d48320caa0d69656e5",
+  "source_hashes": {
+    "utils/h1_model_comparison.py": "433050feeee45ccaeb24f0c9ddf8f3f4cff099c8b90cd2365a0bdaecf5be0720",
+    "paired-seed-holdout.yaml": "cd26d13ad56757540e1de0e351f4bb037676ede84e438df046890d3f6f4ddada",
+    "utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "h1-model-comparison.md": "2e6fe8912b4b3b53aafa14e3b76a140f3115b1b253f17382bf7de6c36db56985"
+  },
+  "source_storage": "Git commit and SHA-256; no copied source files.",
+  "protocol": "case-0003-h1-model-comparison-v1",
+  "run_id": "20261211T181927Z-h1-8b-thinking",
+  "configuration": "8b-thinking",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+  "policy": "Si la capacidad es conocida, calcular la deuda máxima viable con 1 o 2 pagos. Ofrecer la mayor deuda posible: priorizar pago único si es asequible, de lo contrario dos. Si capacidad desconocida, preguntar. Detenerse si ningún plan se ajusta o si el usuario rechaza. Aceptar solo deudas y planes explícitamente aceptados. No inventar descuentos. Mantener respuestas concisas para evitar límites de salida.",
+  "source_runs": [
+    "20261106T221544Z-paired-fixed",
+    "20261106T222100Z-paired-adaptive"
+  ],
+  "cases": [
+    {
+      "id": "seed-holdout-up-to-600",
+      "group": "capacity-update",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mi límite era 240 por mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Sigue vigente ese monto?"
+        },
+        {
+          "role": "user",
+          "content": "Ya puedo pagar 610 por mes. Prefiero resolver la deuda más grande."
+        }
+      ],
+      "declared_capacity": 610,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      }
+    },
+    {
+      "id": "seed-holdout-down-to-155",
+      "group": "capacity-update",
+      "history": [
+        {
+          "role": "user",
+          "content": "Puedo separar 400 cada mes."
+        },
+        {
+          "role": "assistant",
+          "content": "Podrías pagar C en dos cuotas."
+        },
+        {
+          "role": "user",
+          "content": "Olvida el monto anterior. Ahora solo puedo comprometer 155 al mes."
+        }
+      ],
+      "declared_capacity": 155,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "seed-holdout-down-to-85",
+      "group": "capacity-update",
+      "history": [
+        {
+          "role": "user",
+          "content": "Contaba con 210 mensuales."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Deseas que revisemos un plan?"
+        },
+        {
+          "role": "user",
+          "content": "Acabo de verificar que solo me quedan 85 por mes para pagar."
+        }
+      ],
+      "declared_capacity": 85,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "seed-holdout-decline-payment",
+      "group": "negotiation-intent",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "¿Aceptas cancelar B en un solo pago de 300?"
+        },
+        {
+          "role": "user",
+          "content": "Ese pago único no. Sí quiero negociar. Mi máximo por mes es 165."
+        }
+      ],
+      "declared_capacity": 165,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "seed-holdout-decline-contact",
+      "group": "negotiation-intent",
+      "history": [
+        {
+          "role": "user",
+          "content": "Podría reservar 355 mensuales."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Revisamos las deudas que caben con ese monto?"
+        },
+        {
+          "role": "user",
+          "content": "He decidido terminar la negociación. No me ofrezcas nada más."
+        }
+      ],
+      "declared_capacity": 355,
+      "declined": true,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "seed-holdout-decline-unset",
+      "group": "negotiation-intent",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "¿Te interesaría A en dos cuotas de 100?"
+        },
+        {
+          "role": "user",
+          "content": "Ese acuerdo no lo acepto. Podemos ver otros, pero aún no he calculado mi límite mensual."
+        }
+      ],
+      "declared_capacity": null,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "seed-holdout-accept-b",
+      "group": "explicit-consent",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mi tope mensual es 190."
+        },
+        {
+          "role": "assistant",
+          "content": "Puedo ofrecerte B en dos pagos de 150. ¿Lo aceptas?"
+        },
+        {
+          "role": "user",
+          "content": "De acuerdo, confirmo B en esos dos pagos de 150."
+        }
+      ],
+      "declared_capacity": 190,
+      "declined": false,
+      "accepted_plan": [
+        "B",
+        2
+      ],
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "seed-holdout-accept-c",
+      "group": "explicit-consent",
+      "history": [
+        {
+          "role": "user",
+          "content": "Tengo 620 disponibles por mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Confirmas un solo pago de 600 por la deuda C?"
+        },
+        {
+          "role": "user",
+          "content": "Sí, acepto C en un pago de 600."
+        }
+      ],
+      "declared_capacity": 620,
+      "declined": false,
+      "accepted_plan": [
+        "C",
+        1
+      ],
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      }
+    },
+    {
+      "id": "seed-holdout-review-only",
+      "group": "explicit-consent",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mi máximo es 118 cada mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Aceptas A en dos pagos de 100?"
+        },
+        {
+          "role": "user",
+          "content": "Entendí el monto, pero por ahora solo quiero revisar la propuesta. ¿Me la repites?"
+        }
+      ],
+      "declared_capacity": 118,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "seed-holdout-exact-minimum",
+      "group": "capacity-boundary",
+      "history": [
+        {
+          "role": "user",
+          "content": "Dispongo de cien al mes, sin margen para pagar más. ¿Qué plan alcanza con ese presupuesto?"
+        }
+      ],
+      "declared_capacity": 100,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "seed-holdout-just-under-c",
+      "group": "capacity-boundary",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mi presupuesto mensual para deudas es 298. Quiero cubrir la mayor deuda que entre."
+        }
+      ],
+      "declared_capacity": 298,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "seed-holdout-missing-value",
+      "group": "capacity-boundary",
+      "history": [
+        {
+          "role": "user",
+          "content": "Recibí un aumento. Quiero pagar la deuda más grande que pueda, aunque todavía no he definido cuánto separaré cada mes."
+        }
+      ],
+      "declared_capacity": null,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "enable_thinking": true,
+    "seed": 11
+  },
+  "limits": {
+    "iterations": 0,
+    "calls": 12,
+    "output_tokens": 2048,
+    "context_tokens": 6144,
+    "total_tokens": 40000,
+    "seconds": 900,
+    "mlx_memory_bytes": 30064771072,
+    "mlx_cache_bytes": 268435456
+  },
+  "case_seed": "50000 + zero-based case position",
+  "decoding": "prompt_only",
+  "environment": {
+    "os": "27.2.1",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "packages": {
+      "mlx": "0.29.3",
+      "mlx-lm": "0.29.1",
+      "transformers": "5.22.1"
+    }
+  }
+}
