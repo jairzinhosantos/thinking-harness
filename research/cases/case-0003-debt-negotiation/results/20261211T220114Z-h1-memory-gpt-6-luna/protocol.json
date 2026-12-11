@@ -1,0 +1,31 @@
+{
+  "base_commit": "10dcb233946144226846ef5c171d9931d6036d3d",
+  "source_hashes": {
+    "utils/h1_memory_study.py": "ac27901ab04831fe5740fe20b571c0bb0e86cb6ea2e6315b75151fe036a9e616",
+    "h1-memory-cases.yaml": "55a726960d4c842d596c9f56bc850fe1b5e4f099dd33ceb95c0ac73faaad9d31",
+    "h1-memory-study.md": "3613d0879a0eba6bd32f3353b474caef3707ecc51508baaf461e6d487b472968",
+    "utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "utils/h1_conversation_study.py": "e235922bf01bb8b1a42cdcfdddf7ee37e3f9225d5f8a8f37b853166dde23e5c1",
+    "utils/h1_model_comparison.py": "433050feeee45ccaeb24f0c9ddf8f3f4cff099c8b90cd2365a0bdaecf5be0720"
+  },
+  "source_storage": "Git commit and SHA-256; no copied source files.",
+  "configuration": "gpt-6-luna",
+  "model": "gpt-6-luna",
+  "revision": null,
+  "policy": "Si la capacidad es conocida, calcular la deuda máxima viable con 1 o 2 pagos. Ofrecer la mayor deuda posible: priorizar pago único si es asequible, de lo contrario dos. Si capacidad desconocida, preguntar. Detenerse si ningún plan se ajusta o si el usuario rechaza. Aceptar solo deudas y planes explícitamente aceptados. No inventar descuentos. Mantener respuestas concisas para evitar límites de salida.",
+  "modes": [
+    "historial",
+    "memoria"
+  ],
+  "extraction": "20261211T220043Z-h1-memory-extract",
+  "extraction_report_sha256": "c27570695358096687ec1569864f5d885a654128e375f225da50d84ba85ce3a5",
+  "cases_sha256": "55a726960d4c842d596c9f56bc850fe1b5e4f099dd33ceb95c0ac73faaad9d31",
+  "planned_calls": 40,
+  "seconds": 5400,
+  "max_output_tokens": 2048,
+  "sampling": {
+    "reasoning_effort": "low"
+  },
+  "api_cost_limit_usd": 0.057344
+}

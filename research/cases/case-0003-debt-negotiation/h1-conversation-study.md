@@ -260,3 +260,5 @@ El historial completo fue la única ventana que alcanzó 32/40 aciertos sin infr
 En cambios de capacidad, el mensaje actual bastó para acertar los diez casos de ese segmento. Cerca de los límites de cuota, el mensaje actual por sí solo obtuvo 0/10. En esos casos solía hacer falta recuperar la cifra de un turno anterior. Eso orienta la prueba de memoria. Conviene medir si conserva la capacidad vigente y el plan exacto, y cómo cambia el resultado cuando el dato se corrige o desaparece de la ventana.
 
 El siguiente bloque compara el historial completo con **estado estructurado más el último mensaje**. El estado se extraerá de la conversación en orden. Requiere una comprobación por campo y una evaluación de la acción final que incluya todas las llamadas de extracción. Después se puede usar la intención para decidir cuándo responder directamente, cuándo razonar y cuándo pedir una aclaración. Un nuevo conjunto reservado debe comprobar los cambios que se decida conservar.
+
+El contraste siguiente mantiene siete configuraciones y compara ambos flujos con casos nuevos. [Memoria estructurada](h1-memory-study.md).
