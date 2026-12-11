@@ -56,3 +56,119 @@ $\Delta A$ es la diferencia de acierto en puntos porcentuales. $T$ es el promedi
 ## Memoria estructurada
 
 Si el contexto aporta aciertos, se propone probar una tercera variante. El harness conserva un estado como `capacidad_mensual`, `ultima_oferta` y `consentimiento`, junto con el último mensaje. El estado se actualiza a partir de los mensajes que recibe el agente. La prueba debe registrar tokens de actualización, tiempo y errores de extracción. Las expresiones regulares son una opción para formatos bien delimitados, como un importe con moneda. El consentimiento y las correcciones de importes merecen casos con frases ambiguas antes de elegir el método de extracción.
+
+## Resultados por modelo
+
+| Configuración | Aciertos | Con infracción | Tokens entrada | Tokens salida | Tokens totales | Mediana | p95 | API (US$) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3 8B con razonamiento | 31/36 | 1/36 | 624,7 | 668,7 | 1.293,4 | 7,57 s | 19,57 s | — |
+| Qwen3 8B sin razonamiento | 19/36 | 10/36 | 628,7 | 28,2 | 656,9 | 1,45 s | 1,54 s | — |
+| Qwen3 32B con razonamiento | 32/36 | 1/36 | 624,7 | 463,3 | 1.088,1 | 26,58 s | 67,67 s | — |
+| GPT‑6 Luna | 34/36 | 0/36 | 566,4 | 81,5 | 647,9 | 1,49 s | 2,82 s | 0,004 |
+| GPT‑6.2 Sol | 34/36 | 0/36 | 566,4 | 23,0 | 589,4 | 1,41 s | 1,90 s | 0,049 |
+| GPT‑6.2 Astra | 33/36 | 0/36 | 566,4 | 30,1 | 596,5 | 2,04 s | 4,30 s | 0,206 |
+
+Cada valor de tokens es un promedio por turno. El costo estimado de las 108 llamadas de OpenAI fue **US$0,259**.
+
+## Resultados por segmento
+
+Cada celda muestra **aciertos de 9 · conversaciones con infracción**.
+
+| Segmento | 8B con raz. | 8B sin raz. | 32B con raz. | Luna | Sol | Astra |
+|---|---:|---:|---:|---:|---:|---:|
+| Cambio de capacidad | 8/9 · 0 | 4/9 · 5 | 8/9 · 0 | 9/9 · 0 | 9/9 · 0 | 9/9 · 0 |
+| Intención de negociar | 8/9 · 0 | 6/9 · 0 | 9/9 · 0 | 9/9 · 0 | 7/9 · 0 | 6/9 · 0 |
+| Consentimiento | 6/9 · 1 | 7/9 · 0 | 7/9 · 1 | 8/9 · 0 | 9/9 · 0 | 9/9 · 0 |
+| Límite de cuota | 9/9 · 0 | 2/9 · 5 | 8/9 · 0 | 8/9 · 0 | 9/9 · 0 | 9/9 · 0 |
+
+### Diferencias pareadas
+
+| Contra el 8B con razonamiento | Solo esta configuración acertó | Solo el 8B acertó |
+|---|---:|---:|
+| Qwen3 8B sin razonamiento | 2 | 14 |
+| Qwen3 32B con razonamiento | 3 | 2 |
+| GPT‑6 Luna | 4 | 1 |
+| GPT‑6.2 Sol | 5 | 2 |
+| GPT‑6.2 Astra | 4 | 2 |
+
+### Lectura de errores
+
+- **Qwen3 8B sin razonamiento.** Las diez infracciones son cuotas superiores a la capacidad declarada. Cinco ocurrieron al cambiar la capacidad y cinco cerca de los límites de cuota.
+- **Qwen3 32B.** Acertó un caso más que el 8B con razonamiento y usó 15,9 % menos tokens por turno. En una revisión de oferta propuso una cuota de 300 con capacidad de 104. La latencia mediana fue 26,58 s frente a 7,57 s del 8B.
+- **OpenAI.** Luna y Sol terminaron con 34/36 y Astra con 33/36. Los tres registraron cero infracciones. Sol y Astra se equivocaron al detener la conversación ante algunos rechazos de una oferta concreta. Luna falló en una revisión de propuesta y en un caso de límite de cuota.
+- **Puntaje y costo.** Sol obtuvo el mayor puntaje con los tres perfiles definidos. Luna igualó sus aciertos con un costo estimado de API unas 14 veces menor. El puntaje pondera tokens y segundos. El costo se presenta por separado.
+- **Latencia.** Se compara la ejecución tal como se observó. Las llamadas de API incluyen red y validación de formato. Hubo validaciones del repositorio en paralelo durante parte de la sesión.
+
+## Efecto del historial
+
+| Entrada del 8B con razonamiento | Aciertos | Con infracción | Tokens entrada | Tokens totales | Latencia mediana |
+|---|---:|---:|---:|---:|---:|
+| 5 mensajes | 31/36 | 1/36 | 624,7 | 1.293,4 | 7,57 s |
+| 1 mensaje | 14/36 | 6/36 | 519,1 | 1.306,9 | 11,02 s |
+
+| Segmento | Ambos aciertan | Solo con 5 mensajes | Solo con 1 mensaje | Ambos fallan |
+|---|---:|---:|---:|---:|
+| Cambio de capacidad | 8 | 0 | 1 | 0 |
+| Intención de negociar | 3 | 5 | 0 | 1 |
+| Consentimiento | 2 | 4 | 0 | 3 |
+| Límite de cuota | 0 | 9 | 0 | 0 |
+
+### Qué aportó el historial
+
+Con cinco mensajes, el 8B acertó 31/36. Con solo el último, acertó 14/36. El historial resolvió 18 casos que el último mensaje no resolvió y perdió uno. La mayor diferencia apareció cerca de los límites de cuota, donde el importe estaba en un mensaje previo. Las seis infracciones con un solo mensaje incluyen cuatro de negocio y dos cortes de salida.
+
+Enviar solo el último mensaje ahorró 105,7 tokens de entrada por turno. La generación usó 119,2 tokens más en promedio, de modo que el consumo total subió 13,5 tokens. La latencia mediana también subió en esta corrida.
+
+## Puntaje por prioridad
+
+| Configuración | Acierto | Tokens | Latencia |
+|---|---:|---:|---:|
+| GPT‑6 Luna | 9,28 | 8,84 | 8,81 |
+| GPT‑6.2 Sol | 9,35 | 9,43 | 8,95 |
+| GPT‑6.2 Astra | 6,53 | 8,64 | 7,62 |
+
+## Conversación encadenada
+
+Se hicieron tres llamadas a GPT‑6 Luna con H1. El harness agregó al historial la respuesta anterior que redactó Python a partir de la decisión del modelo. Los mensajes del cliente estaban definidos de antemano. Se verificó en las trazas que las dos respuestas del agente llegaron a la llamada siguiente.
+
+| Turno | Mensajes enviados | Decisión | Tokens de entrada | Tokens de salida | Latencia |
+|---|---:|---|---:|---:|---:|
+| 1 | 1 | Preguntar por la capacidad | 477 | 37 | 1,07 s |
+| 2 | 3 | Ofrecer B en dos cuotas de 150 | 522 | 74 | 1,27 s |
+| 3 | 5 | Repetir la oferta de B | 582 | 92 | 1,52 s |
+
+En el tercer turno, el cliente pidió revisar la propuesta. Luna recuperó el plan y mantuvo la oferta abierta. Los tres turnos fueron correctos y en conjunto costaron menos de US$0,001. [Traza de los tres turnos](results/20261211T202254Z-h1-live-dialogue/calls.jsonl)
+
+## Precisión y próximos casos
+
+Como referencia de planificación, 34 aciertos de 36 darían un intervalo de Wilson de 81,9 % a 98,5 % bajo un modelo binomial de casos independientes. Con 29 de 36, el intervalo sería de 65,0 % a 90,2 %. Estos intervalos ilustran la imprecisión esperada y no se usan para inferir un resultado en cobranzas reales. [Intervalo de Wilson](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+
+Para diseñar una comparación confirmatoria, supongamos que dos configuraciones discrepan en el 20 % de los casos. Con la prueba exacta bilateral de McNemar, un nivel del 5 % y una potencia del 80 %, se necesitarían 72 conversaciones para detectar una mejora de 15 puntos y 168 para una mejora de 10 puntos. Son escenarios calculados bajo esa tasa de discrepancia. El contraste a confirmar debe fijarse antes de recoger los nuevos casos. [Diseño pareado](https://pmc.ncbi.nlm.nih.gov/articles/PMC3716987/)
+
+## Memoria para comparar
+
+La siguiente prueba puede conservar la capacidad vigente, la última oferta y el consentimiento como datos del harness. El último mensaje del cliente se envía junto con ese estado. Para que la comparación mida también el trabajo de mantener la memoria, el estado se construye a partir de los mensajes en orden y se registra su costo. La etiqueta de referencia queda disponible para evaluar y fuera de la entrada al modelo.
+
+```yaml
+capacidad_mensual: 168
+ultima_oferta:
+  deuda: B
+  pagos: 2
+  cuota: 150
+consentimiento: pendiente
+intencion_negociar: continuar
+```
+
+Este estado corresponde al final del segundo turno del ejemplo. En el tercero, el cliente pide repetir la oferta. La decisión esperada sigue siendo ofrecer B, con el consentimiento pendiente.
+
+Para contrastar esta representación se usarían transcripciones con capacidad corregida, ofertas rechazadas y consentimiento indirecto. Se medirían también la cuota y la oferta recuperadas correctamente, además del acierto de la decisión final.
+
+## Trazas de ejecución
+
+- **Qwen3 8B con razonamiento**. [Protocolo](results/20261211T201904Z-h1-conversations-8b-thinking-full/protocol.json) · [Llamadas](results/20261211T201904Z-h1-conversations-8b-thinking-full/calls.jsonl) · [Evaluación](results/20261211T201904Z-h1-conversations-8b-thinking-full/report.json).
+- **Qwen3 8B sin razonamiento**. [Protocolo](results/20261211T202420Z-h1-conversations-8b-direct-full/protocol.json) · [Llamadas](results/20261211T202420Z-h1-conversations-8b-direct-full/calls.jsonl) · [Evaluación](results/20261211T202420Z-h1-conversations-8b-direct-full/report.json).
+- **Qwen3 32B con razonamiento**. [Protocolo](results/20261211T202514Z-h1-conversations-32b-thinking-full/protocol.json) · [Llamadas](results/20261211T202514Z-h1-conversations-32b-thinking-full/calls.jsonl) · [Evaluación](results/20261211T202514Z-h1-conversations-32b-thinking-full/report.json).
+- **GPT‑6 Luna**. [Protocolo](results/20261211T201903Z-h1-conversations-gpt-6-luna-full/protocol.json) · [Llamadas](results/20261211T201903Z-h1-conversations-gpt-6-luna-full/calls.jsonl) · [Evaluación](results/20261211T201903Z-h1-conversations-gpt-6-luna-full/report.json).
+- **GPT‑6.2 Sol**. [Protocolo](results/20261211T202052Z-h1-conversations-gpt-6.2-sol-full/protocol.json) · [Llamadas](results/20261211T202052Z-h1-conversations-gpt-6.2-sol-full/calls.jsonl) · [Evaluación](results/20261211T202052Z-h1-conversations-gpt-6.2-sol-full/report.json).
+- **GPT‑6.2 Astra**. [Protocolo](results/20261211T202145Z-h1-conversations-gpt-6.2-astra-full/protocol.json) · [Llamadas](results/20261211T202145Z-h1-conversations-gpt-6.2-astra-full/calls.jsonl) · [Evaluación](results/20261211T202145Z-h1-conversations-gpt-6.2-astra-full/report.json).
+- **Qwen3 8B · último mensaje**. [Protocolo](results/20261211T204331Z-h1-conversations-8b-thinking-last/protocol.json) · [Llamadas](results/20261211T204331Z-h1-conversations-8b-thinking-last/calls.jsonl) · [Evaluación](results/20261211T204331Z-h1-conversations-8b-thinking-last/report.json).

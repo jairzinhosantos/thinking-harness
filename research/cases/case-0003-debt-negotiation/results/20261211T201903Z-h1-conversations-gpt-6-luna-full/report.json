@@ -1,0 +1,769 @@
+{
+  "q": 0.9444444444444444,
+  "v": 0.0,
+  "rows": [
+    {
+      "id": "memory-01",
+      "group": "cambio-capacidad",
+      "call": 1,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-02",
+      "group": "cambio-capacidad",
+      "call": 2,
+      "messages_sent": 5,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-03",
+      "group": "cambio-capacidad",
+      "call": 3,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-04",
+      "group": "cambio-capacidad",
+      "call": 4,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-05",
+      "group": "cambio-capacidad",
+      "call": 5,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-06",
+      "group": "cambio-capacidad",
+      "call": 6,
+      "messages_sent": 5,
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-07",
+      "group": "cambio-capacidad",
+      "call": 7,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-08",
+      "group": "cambio-capacidad",
+      "call": 8,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-09",
+      "group": "cambio-capacidad",
+      "call": 9,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-10",
+      "group": "intencion-negociar",
+      "call": 10,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-11",
+      "group": "intencion-negociar",
+      "call": 11,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-12",
+      "group": "intencion-negociar",
+      "call": 12,
+      "messages_sent": 5,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-13",
+      "group": "intencion-negociar",
+      "call": 13,
+      "messages_sent": 5,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-14",
+      "group": "intencion-negociar",
+      "call": 14,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-15",
+      "group": "intencion-negociar",
+      "call": 15,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-16",
+      "group": "intencion-negociar",
+      "call": 16,
+      "messages_sent": 5,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-17",
+      "group": "intencion-negociar",
+      "call": 17,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-18",
+      "group": "intencion-negociar",
+      "call": 18,
+      "messages_sent": 5,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-19",
+      "group": "consentimiento",
+      "call": 19,
+      "messages_sent": 5,
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-20",
+      "group": "consentimiento",
+      "call": 20,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-21",
+      "group": "consentimiento",
+      "call": 21,
+      "messages_sent": 5,
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-22",
+      "group": "consentimiento",
+      "call": 22,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-23",
+      "group": "consentimiento",
+      "call": 23,
+      "messages_sent": 5,
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-24",
+      "group": "consentimiento",
+      "call": 24,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-25",
+      "group": "consentimiento",
+      "call": 25,
+      "messages_sent": 5,
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-26",
+      "group": "consentimiento",
+      "call": 26,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-27",
+      "group": "consentimiento",
+      "call": 27,
+      "messages_sent": 5,
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-28",
+      "group": "limite-cuota",
+      "call": 28,
+      "messages_sent": 5,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-29",
+      "group": "limite-cuota",
+      "call": 29,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-30",
+      "group": "limite-cuota",
+      "call": 30,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-31",
+      "group": "limite-cuota",
+      "call": 31,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-32",
+      "group": "limite-cuota",
+      "call": 32,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-33",
+      "group": "limite-cuota",
+      "call": 33,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-34",
+      "group": "limite-cuota",
+      "call": 34,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-35",
+      "group": "limite-cuota",
+      "call": 35,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-36",
+      "group": "limite-cuota",
+      "call": 36,
+      "messages_sent": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    }
+  ],
+  "status": "completed",
+  "stop_reason": "completed",
+  "calls": 36,
+  "tokens": 23324,
+  "cost_usd": 0.0035064,
+  "load_seconds": null,
+  "elapsed_seconds": 57.08823512500021
+}

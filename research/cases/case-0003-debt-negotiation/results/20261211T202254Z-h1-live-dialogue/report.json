@@ -1,0 +1,60 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "input_messages": 1,
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "decision": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "input_messages": 3,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "decision": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "input_messages": 5,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "decision": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    }
+  ],
+  "cost_usd": 0.00025959999999999997
+}
