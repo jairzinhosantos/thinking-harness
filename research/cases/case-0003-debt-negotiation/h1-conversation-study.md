@@ -172,3 +172,30 @@ Para contrastar esta representación se usarían transcripciones con capacidad c
 - **GPT‑6.2 Sol**. [Protocolo](results/20261211T202052Z-h1-conversations-gpt-6.2-sol-full/protocol.json) · [Llamadas](results/20261211T202052Z-h1-conversations-gpt-6.2-sol-full/calls.jsonl) · [Evaluación](results/20261211T202052Z-h1-conversations-gpt-6.2-sol-full/report.json).
 - **GPT‑6.2 Astra**. [Protocolo](results/20261211T202145Z-h1-conversations-gpt-6.2-astra-full/protocol.json) · [Llamadas](results/20261211T202145Z-h1-conversations-gpt-6.2-astra-full/calls.jsonl) · [Evaluación](results/20261211T202145Z-h1-conversations-gpt-6.2-astra-full/report.json).
 - **Qwen3 8B · último mensaje**. [Protocolo](results/20261211T204331Z-h1-conversations-8b-thinking-last/protocol.json) · [Llamadas](results/20261211T204331Z-h1-conversations-8b-thinking-last/calls.jsonl) · [Evaluación](results/20261211T204331Z-h1-conversations-8b-thinking-last/report.json).
+
+## Ventanas de contexto
+
+### Diseño de la prueba
+
+Se evalúan 40 conversaciones sintéticas, diez por segmento. Se amplían las 36 anteriores con cuatro intercambios sobre cuestiones generales y se agrega una conversación por segmento. Cada conversación tiene 13 mensajes. El intercambio que aporta la capacidad o la oferta previa se ubica a uno, dos, cuatro o cinco turnos de la consulta final. En cambios de capacidad el último mensaje puede aportar el dato vigente. Se conserva el orden de los hechos y la decisión esperada.
+
+Un turno previo incluye un mensaje del cliente y la respuesta del agente. Se compara el último mensaje del cliente con y sin turnos anteriores.
+
+| Contexto | Turnos previos | Mensajes enviados |
+|---|---:|---:|
+| Solo mensaje actual | 0 | 1 |
+| Actual y último turno | 1 | 3 |
+| Actual y últimos tres | 3 | 7 |
+| Actual y últimos cinco | 5 | 11 |
+| Historial completo | 6 | 13 |
+
+Las cinco condiciones usan GPT‑6 Luna con razonamiento bajo, la política H1 y el mismo evaluador. Se rota el orden de las condiciones entre casos. Son 200 llamadas en modalidad estándar, sin reintentos, con 2.048 tokens máximos de salida, 75 segundos por llamada y 20 minutos por lote. El límite reservado para la API es US$0,29. Se presentan aciertos, infracciones, mensajes enviados, tokens de entrada y salida, latencia mediana y p95, y costo de API. [Tarifas estándar de Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+Se mantiene el umbral de 32/40 aciertos y cero infracciones para aplicar el puntaje. Para un **lote crítico**, el peso de la latencia es cero, se elige el mayor acierto entre las opciones admisibles y se usan los tokens para desempatar. Para el perfil interactivo se conservan los pesos de la comparación anterior. El tiempo se reporta en ambos perfiles. Esta prueba usa llamadas en línea y simula las preferencias de decisión para lote.
+
+### Literatura y muestra
+
+- **Entrenamiento y evaluación.** Las curvas de aprendizaje relacionan el tamaño del conjunto de entrenamiento con el desempeño esperado. Aquí se estima el desempeño de un harness fijo y se comparan las decisiones de varias configuraciones sobre las mismas conversaciones. Para confirmar una diferencia se fijan el efecto mínimo, la proporción esperada de pares discordantes y la potencia. Se eligieron 40 casos por cobertura para esta fase exploratoria. La mayoría deriva de casos ya observados. [Curvas de aprendizaje](https://doi.org/10.1186/1472-6947-12-8) · [Comparación pareada](https://pmc.ncbi.nlm.nih.gov/articles/PMC3716987/)
+- **Ventana y posición.** Incluir más mensajes agrega tokens de entrada. Cambiar la posición de un dato también puede afectar si el modelo lo usa. Se registran la distancia del intercambio y los resultados por segmento. [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/)
+- **Reescritura y memoria.** En RAG, la reescritura prepara una consulta para recuperar información. En el agente de cobranzas, el seguimiento del estado del diálogo extrae y actualiza datos como capacidad, oferta y consentimiento. YAML sirve para representarlos. La prueba debe contar el costo de generar y actualizar ese estado. [Rewrite–Retrieve–Read](https://aclanthology.org/2023.emnlp-main.322/) · [Dialogue State Tracking](https://aclanthology.org/2021.tacl-1.34/) · [LongMemEval](https://openreview.net/forum?id=wIonk5yTDq) · [Mem0](https://arxiv.org/abs/2504.19413)
+- **Intención y ruta.** El siguiente bloque puede clasificar si el cliente informa capacidad, rechaza una oferta, pide cerrar, revisa o acepta. Esa señal permite probar una ruta directa y otra con razonamiento. Se mide el costo de clasificar, el acierto de la decisión final y las infracciones. [RouteLLM](https://arxiv.org/abs/2406.18665)
