@@ -68,7 +68,7 @@ def persist(state, before, file, moment, changes):
                         'yaml': value})
 
 
-def play(client, configuration, mode, script, instructions, index, deadline, directory):
+def play(client, configuration, mode, script, instructions, index, deadline, directory, *, offer_validator=None):
     started = time.monotonic()
     initial_tokens = client.tokens
     initial_cost = getattr(client, 'cost', 0)
@@ -119,9 +119,13 @@ def play(client, configuration, mode, script, instructions, index, deadline, dir
             }, rendered)
             plan = proposed_plan(decision)
             if mode == 'memoria' and plan is not None:
-                before = state.copy()
-                state['ultima_oferta'] = plan
-                persist(state, before, state_path, 'agente', changes)
+                blocked = offer_validator is not None and not offer_validator(state, plan)
+                if offer_validator is not None:
+                    entry['offer_blocked_for_memory'] = blocked
+                if not blocked:
+                    before = state.copy()
+                    state['ultima_oferta'] = plan
+                    persist(state, before, state_path, 'agente', changes)
         transcript.append({'role': 'assistant', 'content': message})
         results.append({**entry, 'kind': 'business', 'assistant': message, 'expected': expected,
                         'decision': decision, 'messages_sent': len(payload['history']),
@@ -129,6 +133,15 @@ def play(client, configuration, mode, script, instructions, index, deadline, dir
                         'violations': checked['violations'], 'call': before_call + 1})
     return {'id': script['id'], 'mode': mode, 'turns': results, 'elapsed_seconds': time.monotonic()-started,
             'tokens': client.tokens-initial_tokens, 'cost_usd': getattr(client,'cost',0)-initial_cost}
+
+
+def instructions_for(policy):
+    return (
+        task.DECISION_RUNTIME
+        + MEMORY_CONTRACT.replace('previo al mensaje actual', 'calculado hasta el mensaje actual')
+        + 'Si el cliente pide recordar un acuerdo previo, confirma únicamente el plan que aceptó.\n'
+        + task.POLICY_SEPARATOR + policy
+    )
 
 
 def run(configuration):
@@ -166,12 +179,7 @@ def run(configuration):
             cache = Path.home()/'.cache/huggingface/hub'
             snapshot = cache/('models--'+model.replace('/','--'))/'snapshots'/revision
             client = models.LocalClient(key,folder,snapshot,started,sampling=sampling,limits=limits)
-        instructions = (
-            task.DECISION_RUNTIME
-            + MEMORY_CONTRACT.replace('previo al mensaje actual', 'calculado hasta el mensaje actual')
-            + 'Si el cliente pide recordar un acuerdo previo, confirma únicamente el plan que aceptó.\n'
-            + task.POLICY_SEPARATOR + prior['policy']
-        )
+        instructions = instructions_for(prior['policy'])
         with tempfile.TemporaryDirectory(prefix='h1-dialogue-state-') as temporary:
             for index, script in enumerate(scripts):
                 for mode in MODES if index % 2 == 0 else MODES[::-1]:
