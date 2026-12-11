@@ -79,3 +79,25 @@ El caso tiene capacidad mensual de 175. El control usa esa capacidad registrada 
 Las 40 llamadas costaron aproximadamente **US$0,0039**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/calls.jsonl) · [Trazas de memoria](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/report.json).
 
 En las cinco repeticiones por condición, Luna acertó los 20 turnos evaluados y no volvió a emitir la oferta inviable. La reproducción verifica que el control evita que ese fallo contamine el estado. La corrida nueva muestra un empate en aciertos sobre este guion. El control se aplica al guardar. La validación de la respuesta antes de enviarla sería un cambio adicional.
+
+## Validación antes del envío
+
+### Diseño de la prueba
+
+El control revisa la oferta generada con la capacidad vigente, la intención y la tabla de deudas del harness. Si la oferta incumple una regla, Python busca el mayor plan viable, usando uno o dos pagos. Si falta la capacidad, el agente pregunta. Si ningún plan es viable o el cliente pidió terminar, el agente cierra el turno. La decisión que se envía es la que actualiza la última oferta en el YAML. El control actúa sobre ofertas y reutiliza las reglas de la validación al guardar.
+
+```mermaid
+flowchart LR
+    A["LLM genera una oferta"] --> B{"¿La cuota cabe<br/>en la capacidad vigente?"}
+    B -->|Sí| D["Enviar la oferta"]
+    B -->|No| C["Buscar plan viable<br/>o preguntar o cerrar"]
+    C --> D
+    D --> E["Actualizar el YAML<br/>si se envió una oferta"]
+    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
+    class C,E state
+```
+
+- **Reproducción.** Se usa la oferta registrada de C en dos cuotas de 300 para un cliente con capacidad de 175 y una oferta anterior de B en dos cuotas de 150. Se compara lo que recibe el cliente y el YAML después de cada variante.
+- **Corridas.** Doce turnos sintéticos nuevos con Luna y Qwen3 8B sin razonamiento, con H1 fija. Incluyen límites de cuota, reducciones de capacidad, retiro de presupuesto y petición de cierre. Cada perfil genera una propuesta por caso. Esa misma propuesta y el mismo estado inicial se procesan con envío directo y envío validado para aislar el efecto del control. El conocimiento de la decisión esperada se usa solo para evaluar.
+- **Indicadores.** Aciertos e infracciones de la respuesta enviada, ofertas bloqueadas, tokens y latencia por turno. Los dos flujos comparten los tokens y el tiempo de generación. Se mide aparte el procesamiento de cada variante, incluida la escritura de memoria. El control es local y no hace una segunda llamada.
+- **Límites.** Hasta 24 llamadas, con 2.048 tokens de salida por llamada y 10 minutos por perfil. Luna usa razonamiento bajo y un máximo reservado de US$0,02. Qwen usa el perfil local de H1, con semilla 82.000 más la posición del caso. Sin reintentos.
