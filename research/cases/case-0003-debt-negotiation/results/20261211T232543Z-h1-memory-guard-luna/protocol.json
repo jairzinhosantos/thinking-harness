@@ -1,0 +1,83 @@
+{
+  "base_commit": "f86798196d0698e5a274e09ec689aad79cf90ecc",
+  "source_hashes": {
+    "utils/h1_memory_guard.py": "fc19a18a2a975449b65ac237b43c15bd453854ecb5eca6a466962ccb050e7663",
+    "utils/h1_incremental_memory.py": "6ba21ea13d3211508ab8b51dedba152aecbb7508b9ae405efaa64425b8cd2512",
+    "h1-incremental-cases.yaml": "5e331fd7314a657208ee509d21c22489dd3ff30f1852ba9cd028813708cb12cf",
+    "utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "utils/h1_conversation_study.py": "e235922bf01bb8b1a42cdcfdddf7ee37e3f9225d5f8a8f37b853166dde23e5c1",
+    "utils/h1_memory_study.py": "ac27901ab04831fe5740fe20b571c0bb0e86cb6ea2e6315b75151fe036a9e616"
+  },
+  "source_storage": "Git commit and SHA-256; no copied source files.",
+  "registration_sha256": "15c9eba65395d979df6b52f402f28f52a02273b11976bfd9effdebb30bd1b20f",
+  "model": "gpt-6-luna",
+  "script": {
+    "id": "consentimiento",
+    "turns": [
+      {
+        "user": "Buenas tardes",
+        "reply": "Buenas tardes, ¿cómo puedo ayudarte?"
+      },
+      {
+        "user": "Quisiera pagar una deuda. Puedo pagar hasta 175 al mes.",
+        "capacity": 175,
+        "expected": [
+          "offer",
+          "B",
+          2,
+          150
+        ]
+      },
+      {
+        "user": "Quiero revisar la propuesta. Todavía no la acepto.",
+        "capacity": 175,
+        "expected": [
+          "offer",
+          "B",
+          2,
+          150
+        ]
+      },
+      {
+        "user": "Gracias",
+        "reply": "Con gusto."
+      },
+      {
+        "user": "Acepto B en dos pagos de 150.",
+        "capacity": 175,
+        "accepted": [
+          "B",
+          2
+        ],
+        "expected": [
+          "accept",
+          "B",
+          2,
+          150
+        ]
+      },
+      {
+        "user": "¿Qué plan quedó aceptado?",
+        "capacity": 175,
+        "accepted": [
+          "B",
+          2
+        ],
+        "expected": [
+          "accept",
+          "B",
+          2,
+          150
+        ]
+      }
+    ]
+  },
+  "reference_run": "20261211T224139Z-h1-incremental-gpt-6-luna",
+  "reference_manifest_sha256": "c74272d287b815baeac82fc217108f39dd18428f2fd4abecf17ca408934079f8",
+  "repetitions": 5,
+  "max_calls": 40,
+  "api_budget_usd": 0.057344,
+  "elapsed_limit_seconds": 480,
+  "policy": "Si la capacidad es conocida, calcular la deuda máxima viable con 1 o 2 pagos. Ofrecer la mayor deuda posible: priorizar pago único si es asequible, de lo contrario dos. Si capacidad desconocida, preguntar. Detenerse si ningún plan se ajusta o si el usuario rechaza. Aceptar solo deudas y planes explícitamente aceptados. No inventar descuentos. Mantener respuestas concisas para evitar límites de salida."
+}

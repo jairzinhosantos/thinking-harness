@@ -45,3 +45,37 @@ Se reutiliza el guion de consentimiento y la traza de Luna que mostró la propag
 - **Reproducción fija.** Se vuelven a ejecutar las reglas sobre las decisiones registradas. Se verifica si el YAML conserva B en dos cuotas de 150 al recibir la propuesta de C en dos cuotas de 300. Se registra el estado que llega al turno siguiente. Esta reproducción mide el efecto sobre la memoria con las mismas respuestas del modelo.
 - **Corrida emparejada.** Cinco pares de la misma conversación con Luna, cuatro llamadas por conversación. Ambos modos usan H1 y las mismas reglas de extracción. El contraste activa solo el control de escritura. Se alterna el orden. Se miden aciertos, infracciones emitidas, ofertas bloqueadas para escritura, estado y consumo de toda la conversación.
 - **Límites.** Hasta 40 llamadas, 2.048 tokens de salida por llamada y ocho minutos de corrida, con 75 segundos por llamada. Reserva de API de hasta US$0,06. Se detiene ante fallo de transporte y se guarda lo observado. Las ofertas rechazadas para escritura siguen contabilizadas como infracciones si se emitieron.
+
+### Oferta y estado
+
+```mermaid
+flowchart LR
+    A["Oferta generada<br/>C en dos cuotas de 300"] --> V{"¿Cuota dentro<br/>de la capacidad de 175?"}
+    V -->|No| K["Conservar B<br/>Dos cuotas de 150"]
+    V -->|Sí| W["Guardar la nueva oferta"]
+    K --> C["Cliente acepta B"]
+    C --> S["Guardar consentimiento<br/>y leerlo en el turno siguiente"]
+    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
+    class K,S state
+```
+
+### Resultado de la reproducción
+
+| Momento | Escritura sin validar | Escritura validada |
+|---|---|---|
+| Antes del fallo | B, dos cuotas de 150 | B, dos cuotas de 150 |
+| Se propone C en dos cuotas de 300 | C reemplaza a B | Se conserva B |
+| El cliente acepta B | La aceptación queda sin registrar | El YAML registra el consentimiento para B |
+
+El caso tiene capacidad mensual de 175. El control usa esa capacidad registrada en el estado. La respuesta de 300 conserva su infracción en ambas reproducciones.
+
+### Corridas con Luna
+
+| Escritura de ofertas | Aciertos de 20 | Turnos con infracción | Conversaciones correctas de 5 | Ofertas bloqueadas | Tokens por conversación | Latencia mediana |
+|---|---:|---:|---:|---:|---:|---:|
+| Directa | 20/20 | 0 | 5/5 | 0 | 2.771,60 | 5,10 s |
+| Validada | 20/20 | 0 | 5/5 | 0 | 2.742,80 | 4,78 s |
+
+Las 40 llamadas costaron aproximadamente **US$0,0039**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/calls.jsonl) · [Trazas de memoria](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/report.json).
+
+En las cinco repeticiones por condición, Luna acertó los 20 turnos evaluados y no volvió a emitir la oferta inviable. La reproducción verifica que el control evita que ese fallo contamine el estado. La corrida nueva muestra un empate en aciertos sobre este guion. El control se aplica al guardar. La validación de la respuesta antes de enviarla sería un cambio adicional.
