@@ -199,3 +199,64 @@ Se mantiene el umbral de 32/40 aciertos y cero infracciones para aplicar el punt
 - **Ventana y posición.** Incluir más mensajes agrega tokens de entrada. Cambiar la posición de un dato también puede afectar si el modelo lo usa. Se registran la distancia del intercambio y los resultados por segmento. [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/)
 - **Reescritura y memoria.** En RAG, la reescritura prepara una consulta para recuperar información. En el agente de cobranzas, el seguimiento del estado del diálogo extrae y actualiza datos como capacidad, oferta y consentimiento. YAML sirve para representarlos. La prueba debe contar el costo de generar y actualizar ese estado. [Rewrite–Retrieve–Read](https://aclanthology.org/2023.emnlp-main.322/) · [Dialogue State Tracking](https://aclanthology.org/2021.tacl-1.34/) · [LongMemEval](https://openreview.net/forum?id=wIonk5yTDq) · [Mem0](https://arxiv.org/abs/2504.19413)
 - **Intención y ruta.** El siguiente bloque puede clasificar si el cliente informa capacidad, rechaza una oferta, pide cerrar, revisa o acepta. Esa señal permite probar una ruta directa y otra con razonamiento. Se mide el costo de clasificar, el acierto de la decisión final y las infracciones. [RouteLLM](https://arxiv.org/abs/2406.18665)
+
+### Resultados por ventana
+
+| Contexto utilizado | Mensajes | Aciertos | Con infracción | Tokens entrada | Tokens salida | Tokens totales | Latencia mediana | p95 | API (US$) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Solo actual | 1 | 16/40 | 0/40 | 472,5 | 59,3 | 531,8 | 1,26 s | 2,30 s | 0,0031 |
+| Actual + 1 previo | 3 | 23/40 | 0/40 | 515,0 | 63,6 | 578,6 | 1,18 s | 1,90 s | 0,0033 |
+| Actual + 3 previos | 7 | 29/40 | 0/40 | 602,4 | 78,5 | 680,9 | 1,30 s | 2,50 s | 0,0040 |
+| Actual + 5 previos | 11 | 38/40 | 1/40 | 686,0 | 82,7 | 768,7 | 1,34 s | 1,95 s | 0,0044 |
+| Historial completo | 13 | 36/40 | 0/40 | 731,2 | 92,0 | 823,2 | 1,37 s | 2,67 s | 0,0048 |
+
+Los tokens son promedios por llamada. El costo total estimado fue **US$0,0196**.
+
+### Aciertos por segmento
+
+Cada celda muestra **aciertos / casos · casos con infracción**.
+
+| Segmento | Actual | +1 | +3 | +5 | Completo |
+|---|---:|---:|---:|---:|---:|
+| Cambio de capacidad | 10/10 · 0 | 9/10 · 0 | 10/10 · 0 | 10/10 · 0 | 9/10 · 0 |
+| Intención de negociar | 5/10 · 0 | 7/10 · 0 | 9/10 · 0 | 10/10 · 0 | 9/10 · 0 |
+| Consentimiento | 1/10 · 0 | 4/10 · 0 | 6/10 · 0 | 9/10 · 0 | 10/10 · 0 |
+| Límite de cuota | 0/10 · 0 | 3/10 · 0 | 4/10 · 0 | 9/10 · 1 | 8/10 · 0 |
+
+### Distancia del intercambio
+
+Se agrupa por la distancia a la que aparece el intercambio con capacidad u oferta. La consulta actual puede incluir información suficiente en algunos casos.
+
+| Distancia en turnos | Actual | +1 | +3 | +5 | Completo |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 4/12 · 0 | 12/12 · 0 | 12/12 · 0 | 12/12 · 0 | 12/12 · 0 |
+| 2 | 5/12 · 0 | 5/12 · 0 | 10/12 · 0 | 12/12 · 0 | 10/12 · 0 |
+| 4 | 4/8 · 0 | 3/8 · 0 | 4/8 · 0 | 8/8 · 0 | 6/8 · 0 |
+| 5 | 3/8 · 0 | 3/8 · 0 | 3/8 · 0 | 6/8 · 1 | 8/8 · 0 |
+
+### Diferencias pareadas
+
+| Contexto | Solo esa ventana acertó | Solo el historial completo acertó |
+|---|---:|---:|
+| Solo actual | 1 | 21 |
+| Actual + 1 previo | 1 | 14 |
+| Actual + 3 previos | 2 | 9 |
+| Actual + 5 previos | 4 | 2 |
+
+### Selección por perfil
+
+| Contexto admisible | Prioridad acierto | Prioridad tokens | Prioridad latencia | Lote crítico |
+|---|---:|---:|---:|---|
+| Historial completo | 0,00 | 0,00 | 0,00 | 36/40 · 823,2 tokens |
+
+Con el criterio de lote crítico se elige **Historial completo**. La puntuación interactiva usa el historial completo como referencia.
+
+[Protocolo](results/20261211T211155Z-h1-context-windows/protocol.json) · [Llamadas](results/20261211T211155Z-h1-context-windows/calls.jsonl) · [Evaluación](results/20261211T211155Z-h1-context-windows/report.json)
+
+### Qué conviene conservar
+
+El historial completo fue la única ventana que alcanzó 32/40 aciertos sin infracciones. Con cinco turnos previos se obtuvieron dos aciertos netos más y se usaron 54,5 tokens menos por llamada, pero se propuso una cuota de 300 con capacidad de 150. Esta diferencia corresponde a una pasada por condición.
+
+En cambios de capacidad, el mensaje actual bastó para acertar los diez casos de ese segmento. Cerca de los límites de cuota, el mensaje actual por sí solo obtuvo 0/10. En esos casos solía hacer falta recuperar la cifra de un turno anterior. Eso orienta la prueba de memoria. Conviene medir si conserva la capacidad vigente y el plan exacto, y cómo cambia el resultado cuando el dato se corrige o desaparece de la ventana.
+
+El siguiente bloque compara el historial completo con **estado estructurado más el último mensaje**. El estado se extraerá de la conversación en orden. Requiere una comprobación por campo y una evaluación de la acción final que incluya todas las llamadas de extracción. Después se puede usar la intención para decidir cuándo responder directamente, cuándo razonar y cuándo pedir una aclaración. Un nuevo conjunto reservado debe comprobar los cambios que se decida conservar.
