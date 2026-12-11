@@ -38,9 +38,8 @@ class ResponsesClient:
     def price(self, input_tokens, output_tokens):
         return (input_tokens * self.input_rate + output_tokens * self.output_rate) / 1e6
 
-    def ask(self, instructions, payload):
+    def ask(self, instructions, payload, *, schema=task.DECISION_SCHEMA):
         # Conservatively bound input tokens by the UTF-8 message size plus framing.
-        schema = task.DECISION_SCHEMA
         messages = models.messages_for('api', instructions, payload, schema)
         incoming = sum(len(m['content'].encode()) for m in messages) + 512
         reserved = self.price(incoming, OUTPUT_LIMIT)

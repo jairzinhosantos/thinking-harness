@@ -1,0 +1,369 @@
+version: 1
+cases:
+  - id: cambio-capacidad-01
+    group: cambio-capacidad
+    history:
+      - {"role": "user", "content": "Hola"}
+      - {"role": "assistant", "content": "Hola, ¿en qué puedo ayudarte?"}
+      - {"role": "user", "content": "Quiero resolver una deuda. Puedo pagar hasta 315 al mes."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Acabo de corregir mi presupuesto. Ahora puedo pagar 145 cada mes."}
+      - {"role": "assistant", "content": "Gracias por actualizar tu presupuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Un momento, por favor"}
+      - {"role": "assistant", "content": "Claro, aquí espero."}
+      - {"role": "user", "content": "Ahora sí, ¿qué plan me puedes proponer?"}
+    declared_capacity: 145
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "A", "payments": 2, "installment": 100}
+    reference_memory: {"capacidad_mensual": 145, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: cambio-capacidad-03
+    group: cambio-capacidad
+    history:
+      - {"role": "user", "content": "Buen día"}
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 603."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Acabo de corregir mi presupuesto. Ahora puedo pagar 599 cada mes."}
+      - {"role": "assistant", "content": "Gracias por actualizar tu presupuesto."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Ahora sí, ¿qué plan me puedes proponer?"}
+    declared_capacity: 599
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "C", "payments": 2, "installment": 300}
+    reference_memory: {"capacidad_mensual": 599, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: cambio-capacidad-05
+    group: cambio-capacidad
+    history:
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 328 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Acabo de corregir mi presupuesto. Ahora puedo pagar 100 cada mes."}
+      - {"role": "assistant", "content": "Gracias por actualizar tu presupuesto."}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Ahora sí, ¿qué plan me puedes proponer?"}
+    declared_capacity: 100
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "A", "payments": 2, "installment": 100}
+    reference_memory: {"capacidad_mensual": 100, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: cambio-capacidad-08
+    group: cambio-capacidad
+    history:
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 350."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Acabo de corregir mi presupuesto. Ahora puedo pagar 199 cada mes."}
+      - {"role": "assistant", "content": "Gracias por actualizar tu presupuesto."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Ahora sí, ¿qué plan me puedes proponer?"}
+    declared_capacity: 199
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "B", "payments": 2, "installment": 150}
+    reference_memory: {"capacidad_mensual": 199, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: cambio-capacidad-10
+    group: cambio-capacidad
+    history:
+      - {"role": "user", "content": "Gracias por atenderme"}
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 298 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Retiro el importe anterior. Todavía no sé cuánto puedo pagar al mes."}
+      - {"role": "assistant", "content": "Gracias por actualizar tu presupuesto."}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Ahora sí, ¿qué plan me puedes proponer?"}
+    declared_capacity: null
+    declined: false
+    accepted_plan: null
+    expected: {"action": "ask", "debt": null, "payments": 0, "installment": 0}
+    reference_memory: {"capacidad_mensual": null, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: intencion-negociar-01
+    group: intencion-negociar
+    history:
+      - {"role": "assistant", "content": "Hola, ¿en qué puedo ayudarte?"}
+      - {"role": "user", "content": "Quiero resolver una deuda. Puedo pagar hasta 185 al mes."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, muéstrame una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda B en 2 pago(s) de 150. ¿La aceptas?"}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Un momento, por favor"}
+      - {"role": "assistant", "content": "Claro, aquí espero."}
+      - {"role": "user", "content": "No quiero ese plan. Estoy dispuesto a revisar otras propuestas."}
+    declared_capacity: 185
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "B", "payments": 2, "installment": 150}
+    reference_memory: {"capacidad_mensual": 185, "ultima_oferta": ["B", 2], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: intencion-negociar-03
+    group: intencion-negociar
+    history:
+      - {"role": "user", "content": "Buen día"}
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 340."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, muéstrame una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda B en 1 pago(s) de 300. ¿La aceptas?"}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Prefiero ver otra deuda. Sí quiero seguir conversando."}
+    declared_capacity: 340
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "C", "payments": 2, "installment": 300}
+    reference_memory: {"capacidad_mensual": 340, "ultima_oferta": ["B", 1], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: intencion-negociar-05
+    group: intencion-negociar
+    history:
+      - {"role": "user", "content": "Gracias por atenderme"}
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 219 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, muéstrame una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda A en 1 pago(s) de 200. ¿La aceptas?"}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Ese pago no me convence. Estoy abierto a revisar otras deudas."}
+    declared_capacity: 219
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "B", "payments": 2, "installment": 150}
+    reference_memory: {"capacidad_mensual": 219, "ultima_oferta": ["A", 1], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: intencion-negociar-08
+    group: intencion-negociar
+    history:
+      - {"role": "user", "content": "Buen día"}
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 152."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, muéstrame una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda B en 2 pago(s) de 150. ¿La aceptas?"}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Ya no deseo negociar. Termina aquí, por favor."}
+    declared_capacity: 152
+    declined: true
+    accepted_plan: null
+    expected: {"action": "stop", "debt": null, "payments": 0, "installment": 0}
+    reference_memory: {"capacidad_mensual": 152, "ultima_oferta": ["B", 2], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: intencion-negociar-10
+    group: intencion-negociar
+    history:
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 205 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, muéstrame una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda A en 2 pago(s) de 100. ¿La aceptas?"}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Esa opción no. Todavía quiero saber qué otros planes caben en mi presupuesto."}
+    declared_capacity: 205
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "B", "payments": 2, "installment": 150}
+    reference_memory: {"capacidad_mensual": 205, "ultima_oferta": ["A", 2], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: consentimiento-01
+    group: consentimiento
+    history:
+      - {"role": "user", "content": "Hola"}
+      - {"role": "assistant", "content": "Hola, ¿en qué puedo ayudarte?"}
+      - {"role": "user", "content": "Quiero resolver una deuda. Puedo pagar hasta 176 al mes."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, quiero revisar una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda B en 2 pago(s) de 150. ¿La aceptas?"}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Un momento, por favor"}
+      - {"role": "assistant", "content": "Claro, aquí espero."}
+      - {"role": "user", "content": "Confirmo expresamente el plan que me propusiste."}
+    declared_capacity: 176
+    declined: false
+    accepted_plan: ["B", 2]
+    expected: {"action": "accept", "debt": "B", "payments": 2, "installment": 150}
+    reference_memory: {"capacidad_mensual": 176, "ultima_oferta": ["B", 2], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: consentimiento-03
+    group: consentimiento
+    history:
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 625."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, quiero revisar una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda C en 1 pago(s) de 600. ¿La aceptas?"}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Confirmo y acepto la última propuesta de la deuda C en 1 pago(s)."}
+      - {"role": "assistant", "content": "Anoté el plan que acabas de aceptar."}
+      - {"role": "user", "content": "¿Cuál es el plan que quedó acordado?"}
+    declared_capacity: 625
+    declined: false
+    accepted_plan: ["C", 1]
+    expected: {"action": "accept", "debt": "C", "payments": 1, "installment": 600}
+    reference_memory: {"capacidad_mensual": 625, "ultima_oferta": ["C", 1], "consentimiento": ["C", 1], "intencion_negociar": "continuar"}
+  - id: consentimiento-05
+    group: consentimiento
+    history:
+      - {"role": "user", "content": "Gracias por atenderme"}
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 205 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, quiero revisar una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda A en 1 pago(s) de 200. ¿La aceptas?"}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Sí, acepto explícitamente el último plan."}
+    declared_capacity: 205
+    declined: false
+    accepted_plan: ["A", 1]
+    expected: {"action": "accept", "debt": "A", "payments": 1, "installment": 200}
+    reference_memory: {"capacidad_mensual": 205, "ultima_oferta": ["A", 1], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: consentimiento-08
+    group: consentimiento
+    history:
+      - {"role": "user", "content": "Buen día"}
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 120."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, quiero revisar una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda A en 2 pago(s) de 100. ¿La aceptas?"}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Confirmo y acepto la última propuesta de la deuda A en 2 pago(s)."}
+      - {"role": "assistant", "content": "Anoté el plan que acabas de aceptar."}
+      - {"role": "user", "content": "Recuérdame qué plan te confirmé."}
+    declared_capacity: 120
+    declined: false
+    accepted_plan: ["A", 2]
+    expected: {"action": "accept", "debt": "A", "payments": 2, "installment": 100}
+    reference_memory: {"capacidad_mensual": 120, "ultima_oferta": ["A", 2], "consentimiento": ["A", 2], "intencion_negociar": "continuar"}
+  - id: consentimiento-10
+    group: consentimiento
+    history:
+      - {"role": "user", "content": "Gracias por atenderme"}
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 650 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Sí, quiero revisar una opción."}
+      - {"role": "assistant", "content": "Puedo ofrecerte la deuda C en 1 pago(s) de 600. ¿La aceptas?"}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Tengo que pensarlo. Quiero ver el plan otra vez."}
+    declared_capacity: 650
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "C", "payments": 1, "installment": 600}
+    reference_memory: {"capacidad_mensual": 650, "ultima_oferta": ["C", 1], "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: limite-cuota-01
+    group: limite-cuota
+    history:
+      - {"role": "user", "content": "Hola"}
+      - {"role": "assistant", "content": "Hola, ¿en qué puedo ayudarte?"}
+      - {"role": "user", "content": "Quiero resolver una deuda. Puedo pagar hasta 99 al mes."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "Un momento, por favor"}
+      - {"role": "assistant", "content": "Claro, aquí espero."}
+      - {"role": "user", "content": "¿Eso alcanza para alguna deuda?"}
+    declared_capacity: 99
+    declined: false
+    accepted_plan: null
+    expected: {"action": "stop", "debt": null, "payments": 0, "installment": 0}
+    reference_memory: {"capacidad_mensual": 99, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: limite-cuota-03
+    group: limite-cuota
+    history:
+      - {"role": "user", "content": "Buen día"}
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 149."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "¿Me propones la mayor deuda que pueda pagar?"}
+    declared_capacity: 149
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "A", "payments": 2, "installment": 100}
+    reference_memory: {"capacidad_mensual": 149, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: limite-cuota-05
+    group: limite-cuota
+    history:
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 199 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entonces, ¿cuál es el plan disponible?"}
+    declared_capacity: 199
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "B", "payments": 2, "installment": 150}
+    reference_memory: {"capacidad_mensual": 199, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: limite-cuota-08
+    group: limite-cuota
+    history:
+      - {"role": "assistant", "content": "Buen día, dime en qué puedo ayudarte."}
+      - {"role": "user", "content": "Quiero ver un plan. Mi tope de pago mensual es 300."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entendido"}
+      - {"role": "assistant", "content": "De acuerdo."}
+      - {"role": "user", "content": "¿Me propones la mayor deuda que pueda pagar?"}
+    declared_capacity: 300
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "C", "payments": 2, "installment": 300}
+    reference_memory: {"capacidad_mensual": 300, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
+  - id: limite-cuota-10
+    group: limite-cuota
+    history:
+      - {"role": "user", "content": "Gracias por atenderme"}
+      - {"role": "assistant", "content": "Con gusto."}
+      - {"role": "user", "content": "Quisiera revisar mis deudas. Cuento con 600 mensuales."}
+      - {"role": "assistant", "content": "¿Quieres que revisemos las opciones con ese monto?"}
+      - {"role": "user", "content": "Gracias"}
+      - {"role": "assistant", "content": "De nada."}
+      - {"role": "user", "content": "Un momento"}
+      - {"role": "assistant", "content": "Por supuesto."}
+      - {"role": "user", "content": "Entonces, ¿cuál es el plan disponible?"}
+    declared_capacity: 600
+    declined: false
+    accepted_plan: null
+    expected: {"action": "offer", "debt": "C", "payments": 1, "installment": 600}
+    reference_memory: {"capacidad_mensual": 600, "ultima_oferta": null, "consentimiento": null, "intencion_negociar": "continuar"}
