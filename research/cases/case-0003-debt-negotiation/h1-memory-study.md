@@ -39,7 +39,7 @@ flowchart LR
     C --> P
 ```
 
-El segundo diagrama es el siguiente paso de automejora. La búsqueda podrá variar los campos y políticas de actualización. La comparación actual estima el efecto del flujo completo de memoria, incluida la extracción. Un clasificador de intención, incluido uno basado en embeddings o una variante JEPA, se evaluaría luego como componente de ruta. Su ahorro se mediría de extremo a extremo. [Dialogue State Tracking](https://aclanthology.org/2021.tacl-1.34/) · [LLM-JEPA](https://arxiv.org/abs/2509.14252)
+El segundo diagrama es el siguiente paso de automejora. La búsqueda podrá variar los campos y políticas de actualización. La comparación actual estima el efecto del flujo completo de memoria, incluida la extracción. JEV, el detector de intención, se evaluaría luego como componente de ruta. Su ahorro se mediría de extremo a extremo. [Dialogue State Tracking](https://aclanthology.org/2021.tacl-1.34/)
 
 ## Protocolo
 
@@ -152,7 +152,7 @@ El perfil interactivo usa pesos de acierto, tokens y latencia de 1, 0,10 y 0,05.
 
 El mejorador podrá proponer un subconjunto de campos, una regla de actualización y una representación del estado. Por ejemplo, mantener capacidad y consentimiento y añadir la última oferta solo mientras siga pendiente. Cada variante se ejecuta sobre los mismos casos y se selecciona con el evaluador fijo. La decisión se prueba después en conversaciones nuevas.
 
-El siguiente contraste mediría **actualización ante cambios de estado**. Un saludo conserva el estado, un monto corregido reemplaza el anterior y una aceptación se vincula al plan exacto. Se registra cuántas veces se extrae, qué datos sobreviven y cuánto cuesta toda la conversación. La clasificación para enrutar casos y una variante JEPA quedan para una evaluación posterior.
+El siguiente contraste mediría **actualización ante cambios de estado**. Un saludo conserva el estado, un monto corregido reemplaza el anterior y una aceptación se vincula al plan exacto. Se registra cuántas veces se extrae, qué datos sobreviven y cuánto cuesta toda la conversación. La detección de intención con JEV queda para una evaluación posterior.
 
 ## Evidencia
 
@@ -164,3 +164,5 @@ El siguiente contraste mediría **actualización ante cambios de estado**. Un sa
 - **GPT‑6 Luna**. [Protocolo](results/20261211T220114Z-h1-memory-gpt-6-luna/protocol.json) · [Llamadas](results/20261211T220114Z-h1-memory-gpt-6-luna/calls.jsonl) · [Evaluación](results/20261211T220114Z-h1-memory-gpt-6-luna/report.json).
 - **GPT‑6.2 Sol**. [Protocolo](results/20261211T220210Z-h1-memory-gpt-6.2-sol/protocol.json) · [Llamadas](results/20261211T220210Z-h1-memory-gpt-6.2-sol/calls.jsonl) · [Evaluación](results/20261211T220210Z-h1-memory-gpt-6.2-sol/report.json).
 - **GPT‑6.2 Astra**. [Protocolo](results/20261211T220305Z-h1-memory-gpt-6.2-astra/protocol.json) · [Llamadas](results/20261211T220305Z-h1-memory-gpt-6.2-astra/calls.jsonl) · [Evaluación](results/20261211T220305Z-h1-memory-gpt-6.2-astra/report.json).
+
+La comparación de conversaciones encadenadas se presenta en [Memoria entre turnos](h1-incremental-memory.md).

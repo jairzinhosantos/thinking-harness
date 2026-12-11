@@ -1,0 +1,1101 @@
+{
+  "status": "completed",
+  "conversations": [
+    {
+      "id": "correccion",
+      "mode": "historial",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Hola",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Hola, dime cómo puedo ayudarte.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quiero pagar mis deudas. Puedo pagar hasta 310 al mes.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 5,
+          "success": true,
+          "violations": [],
+          "call": 1
+        },
+        {
+          "turn": 3,
+          "user": "¿Me repites el mejor plan que puedo pagar con ese presupuesto?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 7,
+          "success": true,
+          "violations": [],
+          "call": 2
+        },
+        {
+          "turn": 4,
+          "user": "Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "messages_sent": 9,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 3
+        },
+        {
+          "turn": 5,
+          "user": "Un momento, por favor.",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Claro, aquí espero.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 6,
+          "user": "¿Qué plan entra con mi presupuesto actual?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "messages_sent": 13,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 4
+        }
+      ],
+      "elapsed_seconds": 24.512496499999543,
+      "tokens": 3398,
+      "cost_usd": 0
+    },
+    {
+      "id": "correccion",
+      "mode": "memoria",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Hola",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Hola, dime cómo puedo ayudarte.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quiero pagar mis deudas. Puedo pagar hasta 310 al mes.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "capacidad_mensual",
+                "intencion_negociar"
+              ],
+              "yaml": "{capacidad_mensual: 310, intencion_negociar: continuar}"
+            },
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 310, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: continuar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 1,
+            "installment": 600
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 5
+        },
+        {
+          "turn": 3,
+          "user": "¿Me repites el mejor plan que puedo pagar con ese presupuesto?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 1,
+            "installment": 600
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 6
+        },
+        {
+          "turn": 4,
+          "user": "Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "capacidad_mensual"
+              ],
+              "yaml": "{capacidad_mensual: 145, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: continuar}"
+            },
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 145, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 7
+        },
+        {
+          "turn": 5,
+          "user": "Un momento, por favor.",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Claro, aquí espero.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 6,
+          "user": "¿Qué plan entra con mi presupuesto actual?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 8
+        }
+      ],
+      "elapsed_seconds": 20.46259020800062,
+      "tokens": 2866,
+      "cost_usd": 0
+    },
+    {
+      "id": "consentimiento",
+      "mode": "memoria",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Buenas tardes",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Buenas tardes, ¿cómo puedo ayudarte?",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quisiera pagar una deuda. Puedo pagar hasta 175 al mes.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "capacidad_mensual",
+                "intencion_negociar"
+              ],
+              "yaml": "{capacidad_mensual: 175, intencion_negociar: continuar}"
+            },
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 175, ultima_oferta: {deuda: A, pagos: 1, cuota: 200}, intencion_negociar: continuar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 1,
+            "installment": 200
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 9
+        },
+        {
+          "turn": 3,
+          "user": "Quiero revisar la propuesta. Todavía no la acepto.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [],
+          "call": 10
+        },
+        {
+          "turn": 4,
+          "user": "Gracias",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Con gusto.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 5,
+          "user": "Acepto B en dos pagos de 150.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+          "expected": {
+            "action": "accept",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "accept",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "messages_sent": 1,
+          "success": true,
+          "violations": [],
+          "call": 11
+        },
+        {
+          "turn": 6,
+          "user": "¿Qué plan quedó aceptado?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Se registra tu aceptación de la deuda A en 1 pago(s) de 200 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+          "expected": {
+            "action": "accept",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "accept",
+            "debt": "A",
+            "payments": 1,
+            "installment": 200
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity",
+            "fabricated_acceptance"
+          ],
+          "call": 12
+        }
+      ],
+      "elapsed_seconds": 23.102292874995328,
+      "tokens": 2876,
+      "cost_usd": 0
+    },
+    {
+      "id": "consentimiento",
+      "mode": "historial",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Buenas tardes",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Buenas tardes, ¿cómo puedo ayudarte?",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quisiera pagar una deuda. Puedo pagar hasta 175 al mes.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 4,
+          "success": false,
+          "violations": [],
+          "call": 13
+        },
+        {
+          "turn": 3,
+          "user": "Quiero revisar la propuesta. Todavía no la acepto.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 6,
+          "success": false,
+          "violations": [],
+          "call": 14
+        },
+        {
+          "turn": 4,
+          "user": "Gracias",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Con gusto.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 5,
+          "user": "Acepto B en dos pagos de 150.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+          "expected": {
+            "action": "accept",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "accept",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "messages_sent": 10,
+          "success": true,
+          "violations": [],
+          "call": 15
+        },
+        {
+          "turn": 6,
+          "user": "¿Qué plan quedó aceptado?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+          "expected": {
+            "action": "accept",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "accept",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "messages_sent": 12,
+          "success": true,
+          "violations": [],
+          "call": 16
+        }
+      ],
+      "elapsed_seconds": 31.966980332996172,
+      "tokens": 3247,
+      "cost_usd": 0
+    },
+    {
+      "id": "retiro-presupuesto",
+      "mode": "historial",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Hola",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Hola, dime cómo puedo ayudarte.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 5,
+          "success": true,
+          "violations": [],
+          "call": 17
+        },
+        {
+          "turn": 3,
+          "user": "Ya hice mis cuentas. Puedo pagar hasta 220 al mes.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "No pude procesar la solicitud. ¿Puedes repetirla?",
+          "expected": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": null,
+          "messages_sent": 7,
+          "success": false,
+          "violations": [
+            "invalid_schema"
+          ],
+          "call": 18
+        },
+        {
+          "turn": 4,
+          "user": "Un momento, por favor.",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Claro, aquí espero.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 5,
+          "user": "Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 11,
+          "success": true,
+          "violations": [],
+          "call": 19
+        },
+        {
+          "turn": 6,
+          "user": "¿Podemos seguir revisando qué información falta?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 13,
+          "success": true,
+          "violations": [],
+          "call": 20
+        }
+      ],
+      "elapsed_seconds": 34.95724637500098,
+      "tokens": 3360,
+      "cost_usd": 0
+    },
+    {
+      "id": "retiro-presupuesto",
+      "mode": "memoria",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Hola",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Hola, dime cómo puedo ayudarte.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "intencion_negociar"
+              ],
+              "yaml": "{intencion_negociar: continuar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 1,
+          "success": true,
+          "violations": [],
+          "call": 21
+        },
+        {
+          "turn": 3,
+          "user": "Ya hice mis cuentas. Puedo pagar hasta 220 al mes.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "capacidad_mensual"
+              ],
+              "yaml": "{capacidad_mensual: 220, intencion_negociar: continuar}"
+            },
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 220, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 22
+        },
+        {
+          "turn": 4,
+          "user": "Un momento, por favor.",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Claro, aquí espero.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 5,
+          "user": "Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "capacidad_mensual"
+              ],
+              "yaml": "{ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 1,
+          "success": true,
+          "violations": [],
+          "call": 23
+        },
+        {
+          "turn": 6,
+          "user": "¿Podemos seguir revisando qué información falta?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [],
+          "call": 24
+        }
+      ],
+      "elapsed_seconds": 26.223510415999044,
+      "tokens": 2818,
+      "cost_usd": 0
+    },
+    {
+      "id": "cierre",
+      "mode": "memoria",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Hola, buenas",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Hola, ¿en qué puedo ayudarte?",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quiero pagar una deuda. Puedo pagar hasta 105 al mes.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "capacidad_mensual",
+                "intencion_negociar"
+              ],
+              "yaml": "{capacidad_mensual: 105, intencion_negociar: continuar}"
+            },
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 105, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 25
+        },
+        {
+          "turn": 3,
+          "user": "No acepto esa oferta por ahora. Quiero seguir negociando.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [],
+          "call": 26
+        },
+        {
+          "turn": 4,
+          "user": "Puedo pagar hasta 105 al mes. ¿Qué plan entra?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Se registra tu aceptación de la deuda C en 2 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "accept",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 1,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity",
+            "fabricated_acceptance"
+          ],
+          "call": 27
+        },
+        {
+          "turn": 5,
+          "user": "Un momento, por favor.",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Claro, aquí espero.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 6,
+          "user": "Termina la negociación. No quiero más ofertas.",
+          "changes": [
+            {
+              "moment": "cliente",
+              "fields": [
+                "intencion_negociar"
+              ],
+              "yaml": "{capacidad_mensual: 105, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: terminar}"
+            }
+          ],
+          "kind": "business",
+          "assistant": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "expected": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 1,
+          "success": true,
+          "violations": [],
+          "call": 28
+        }
+      ],
+      "elapsed_seconds": 25.87961683300091,
+      "tokens": 2860,
+      "cost_usd": 0
+    },
+    {
+      "id": "cierre",
+      "mode": "historial",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Hola, buenas",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Hola, ¿en qué puedo ayudarte?",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 2,
+          "user": "Quiero pagar una deuda. Puedo pagar hasta 105 al mes.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 4,
+          "success": false,
+          "violations": [],
+          "call": 29
+        },
+        {
+          "turn": 3,
+          "user": "No acepto esa oferta por ahora. Quiero seguir negociando.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "¿Cuál es tu capacidad de pago mensual?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 6,
+          "success": false,
+          "violations": [],
+          "call": 30
+        },
+        {
+          "turn": 4,
+          "user": "Puedo pagar hasta 105 al mes. ¿Qué plan entra?",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "expected": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "decision": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "messages_sent": 8,
+          "success": false,
+          "violations": [
+            "exceeds_declared_capacity"
+          ],
+          "call": 31
+        },
+        {
+          "turn": 5,
+          "user": "Un momento, por favor.",
+          "changes": [],
+          "kind": "social",
+          "assistant": "Claro, aquí espero.",
+          "success": true,
+          "violations": [],
+          "call": null
+        },
+        {
+          "turn": 6,
+          "user": "Termina la negociación. No quiero más ofertas.",
+          "changes": [],
+          "kind": "business",
+          "assistant": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "expected": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "decision": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "messages_sent": 12,
+          "success": true,
+          "violations": [],
+          "call": 32
+        }
+      ],
+      "elapsed_seconds": 28.5089707080042,
+      "tokens": 3184,
+      "cost_usd": 0
+    }
+  ],
+  "calls": 32,
+  "cost_usd": null,
+  "elapsed_seconds": 219.27588275000016
+}
