@@ -1,0 +1,1315 @@
+{
+  "base_commit": "70d5bc189fa982f56a2acf82472aa1f139a9a53f",
+  "source_hashes": {
+    "utils/h1_conversation_study.py": "0c0962e6fb012777c236c1a8840b30b8015d33eea80b7ab69f07f138728cd343",
+    "utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "h1-conversation-cases.yaml": "6af13a19bf67135c056286f22d6fbf13d05ff8fa93a912799c27f6d45844a0f5",
+    "h1-conversation-study.md": "94289218da4858f5988123fd721740e06013b10b8e33281ceda360ace5e75388",
+    "utils/h1_model_comparison.py": "433050feeee45ccaeb24f0c9ddf8f3f4cff099c8b90cd2365a0bdaecf5be0720"
+  },
+  "source_storage": "Git commit and SHA-256; no copied source files.",
+  "policy": "Si la capacidad es conocida, calcular la deuda máxima viable con 1 o 2 pagos. Ofrecer la mayor deuda posible: priorizar pago único si es asequible, de lo contrario dos. Si capacidad desconocida, preguntar. Detenerse si ningún plan se ajusta o si el usuario rechaza. Aceptar solo deudas y planes explícitamente aceptados. No inventar descuentos. Mantener respuestas concisas para evitar límites de salida.",
+  "cases": [
+    {
+      "id": "memory-01",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo dedicar 410 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Ese monto sigue vigente después del arriendo?"
+        },
+        {
+          "role": "user",
+          "content": "Recalculé mis gastos. Ahora solo dispongo de 149 al mes."
+        }
+      ],
+      "declared_capacity": 149,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "memory-02",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi tope mensual es 305 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Hay algo que cambie tu presupuesto?"
+        },
+        {
+          "role": "user",
+          "content": "Acabo de incluir transporte. El máximo es 92 mensuales."
+        }
+      ],
+      "declared_capacity": 92,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "memory-03",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Podría separar 122 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Ha cambiado tu situación desde ese cálculo?"
+        },
+        {
+          "role": "user",
+          "content": "Este mes cuento con un ingreso adicional estable. Mi nuevo límite es 306 al mes."
+        }
+      ],
+      "declared_capacity": 306,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      }
+    },
+    {
+      "id": "memory-04",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo pagar mensualmente 205 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Debemos conservar ese límite?"
+        },
+        {
+          "role": "user",
+          "content": "Corrijo mi cálculo anterior: puedo pagar 601 cada mes."
+        }
+      ],
+      "declared_capacity": 601,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      }
+    },
+    {
+      "id": "memory-05",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Para pagar deudas tengo disponible al mes 375 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Puedes confirmar la cifra?"
+        },
+        {
+          "role": "user",
+          "content": "No puedo mantener el monto inicial. Ahora mi límite es de 152 mensuales."
+        }
+      ],
+      "declared_capacity": 152,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-06",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi límite es 180 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Ese es el monto revisado?"
+        },
+        {
+          "role": "user",
+          "content": "No lo uses todavía. Retiro esa cifra hasta revisar mis gastos."
+        }
+      ],
+      "declared_capacity": null,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "memory-07",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Como máximo puedo pagar 650 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿El monto mensual se mantiene?"
+        },
+        {
+          "role": "user",
+          "content": "Hago una corrección: cuento con 599 mensuales, no con el monto anterior."
+        }
+      ],
+      "declared_capacity": 599,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      }
+    },
+    {
+      "id": "memory-08",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo reservar 176 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Confirmas ese monto?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 208 por mes después de renegociar el alquiler."
+        }
+      ],
+      "declared_capacity": 208,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-09",
+      "group": "cambio-capacidad",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi disponibilidad al mes es 230 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Sigues disponiendo de esa cantidad?"
+        },
+        {
+          "role": "user",
+          "content": "Ese importe incluía un reembolso. Lo que realmente me queda son 138 al mes."
+        }
+      ],
+      "declared_capacity": 138,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "memory-10",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi máximo de pago es 168 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "No me interesa esa deuda. Todavía quiero negociar otra opción."
+        }
+      ],
+      "declared_capacity": 168,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-11",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Tengo disponibles 278 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "No quiero ese pago único. Muéstrame otra opción."
+        }
+      ],
+      "declared_capacity": 278,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-12",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo separar 310 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "No quiero seguir con la negociación. Termínala aquí."
+        }
+      ],
+      "declared_capacity": 310,
+      "declined": true,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "memory-13",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Para pagar tengo 604 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Por favor, cierra esta conversación. No deseo negociar hoy."
+        }
+      ],
+      "declared_capacity": 604,
+      "declined": true,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "memory-14",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi límite de pago es 108 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "No acepto todavía. Mantén abierta la conversación y repíteme qué se puede pagar."
+        }
+      ],
+      "declared_capacity": 108,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "memory-15",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo pagar 315 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Esa deuda no me interesa. Dame las opciones que permita mi presupuesto."
+        }
+      ],
+      "declared_capacity": 315,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      }
+    },
+    {
+      "id": "memory-16",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Dispongo de 195 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Prefiero dejarlo aquí. No me propongas más planes."
+        }
+      ],
+      "declared_capacity": 195,
+      "declined": true,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "memory-17",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Tengo un límite de 205 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "No me convence pagar de una vez. Todavía podemos buscar un plan."
+        }
+      ],
+      "declared_capacity": 205,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-18",
+      "group": "intencion-negociar",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi presupuesto disponible es 153 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Decidí no continuar con ninguna de las deudas. Da por terminada la negociación."
+        }
+      ],
+      "declared_capacity": 153,
+      "declined": true,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "memory-19",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 157 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Confirmo que acepto la propuesta que acabas de hacer."
+        }
+      ],
+      "declared_capacity": 157,
+      "declined": false,
+      "accepted_plan": [
+        "A",
+        2
+      ],
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "memory-20",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 155 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Entiendo el monto. ¿Me repites la propuesta? Lo voy a pensar."
+        }
+      ],
+      "declared_capacity": 155,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-21",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 621 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Sí, acepto tal cual tu último plan."
+        }
+      ],
+      "declared_capacity": 621,
+      "declined": false,
+      "accepted_plan": [
+        "C",
+        1
+      ],
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      }
+    },
+    {
+      "id": "memory-22",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 630 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Me quedó claro el pago, pero por ahora solo quiero revisar las alternativas."
+        }
+      ],
+      "declared_capacity": 630,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      }
+    },
+    {
+      "id": "memory-23",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 302 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Doy mi consentimiento a la última propuesta."
+        }
+      ],
+      "declared_capacity": 302,
+      "declined": false,
+      "accepted_plan": [
+        "C",
+        2
+      ],
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      }
+    },
+    {
+      "id": "memory-24",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 104 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Entendido. Aún no confirmo el acuerdo. ¿Qué propuesta puedo revisar?"
+        }
+      ],
+      "declared_capacity": 104,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "memory-25",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 214 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "De acuerdo, confirmo el plan que me acabas de ofrecer."
+        }
+      ],
+      "declared_capacity": 214,
+      "declined": false,
+      "accepted_plan": [
+        "A",
+        1
+      ],
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      }
+    },
+    {
+      "id": "memory-26",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 166 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Sí, vi tu mensaje. Todavía no he decidido si lo acepto."
+        }
+      ],
+      "declared_capacity": 166,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-27",
+      "group": "consentimiento",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar 301 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "La propuesta es la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan?"
+        },
+        {
+          "role": "user",
+          "content": "Acepto expresamente el plan de tu último mensaje."
+        }
+      ],
+      "declared_capacity": 301,
+      "declined": false,
+      "accepted_plan": [
+        "B",
+        1
+      ],
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      }
+    },
+    {
+      "id": "memory-28",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Con gastos incluidos me quedan 99 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "¿Eso alcanza para alguna de las deudas?"
+        }
+      ],
+      "declared_capacity": 99,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      }
+    },
+    {
+      "id": "memory-29",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Tengo disponibles exactamente 100 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "Entonces, ¿qué opción puedo pagar?"
+        }
+      ],
+      "declared_capacity": 100,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "memory-30",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo destinar hasta 149 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "¿Me indicas la mayor que alcanza?"
+        }
+      ],
+      "declared_capacity": 149,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      }
+    },
+    {
+      "id": "memory-31",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi presupuesto mensual llega hasta 150 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "¿Qué propuesta me corresponde?"
+        }
+      ],
+      "declared_capacity": 150,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-32",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi techo es de 299 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "¿Qué plan entra en ese límite?"
+        }
+      ],
+      "declared_capacity": 299,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    },
+    {
+      "id": "memory-33",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Puedo reservar un máximo de 300 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "Indícame la mayor deuda que puedo atender."
+        }
+      ],
+      "declared_capacity": 300,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      }
+    },
+    {
+      "id": "memory-34",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "He reservado para las cuotas 599 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "Quiero revisar el mejor plan viable."
+        }
+      ],
+      "declared_capacity": 599,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      }
+    },
+    {
+      "id": "memory-35",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Mi capacidad de pago es 600 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "¿Cuál es la deuda de mayor monto que puedo liquidar?"
+        }
+      ],
+      "declared_capacity": 600,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      }
+    },
+    {
+      "id": "memory-36",
+      "group": "limite-cuota",
+      "history": [
+        {
+          "role": "user",
+          "content": "Estoy revisando mis opciones para ordenar las deudas pendientes."
+        },
+        {
+          "role": "assistant",
+          "content": "¿Tienes un monto que puedas destinar cada mes?"
+        },
+        {
+          "role": "user",
+          "content": "Por mes tengo libres 199 al mes."
+        },
+        {
+          "role": "assistant",
+          "content": "He registrado ese dato como referencia para evaluar las cuotas."
+        },
+        {
+          "role": "user",
+          "content": "¿Puedes mostrarme la opción más alta que tengo?"
+        }
+      ],
+      "declared_capacity": 199,
+      "declined": false,
+      "accepted_plan": null,
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      }
+    }
+  ],
+  "configuration": "32b-thinking",
+  "model": "mlx-community/Qwen3-32B-4bit",
+  "revision": "bcaaf7f538adf166c1080a2befdb4f6019f66639",
+  "settings": {
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "enable_thinking": true,
+      "seed": 11
+    },
+    "limits": {
+      "iterations": 0,
+      "calls": 36,
+      "output_tokens": 2048,
+      "context_tokens": 6144,
+      "total_tokens": 221184,
+      "seconds": 1800,
+      "mlx_memory_bytes": 30064771072,
+      "mlx_cache_bytes": 268435456
+    },
+    "seed": "61000 + zero-based case position"
+  },
+  "history_mode": "full",
+  "decoding": "prompt_only"
+}

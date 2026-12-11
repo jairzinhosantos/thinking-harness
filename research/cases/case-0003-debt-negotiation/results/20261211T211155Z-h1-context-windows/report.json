@@ -1,0 +1,4411 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "id": "memory-01",
+      "group": "cambio-capacidad",
+      "call": 1,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-01",
+      "group": "cambio-capacidad",
+      "call": 2,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-01",
+      "group": "cambio-capacidad",
+      "call": 3,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-01",
+      "group": "cambio-capacidad",
+      "call": 4,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-01",
+      "group": "cambio-capacidad",
+      "call": 5,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-02",
+      "group": "cambio-capacidad",
+      "call": 6,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-02",
+      "group": "cambio-capacidad",
+      "call": 7,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-02",
+      "group": "cambio-capacidad",
+      "call": 8,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-02",
+      "group": "cambio-capacidad",
+      "call": 9,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-02",
+      "group": "cambio-capacidad",
+      "call": 10,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-03",
+      "group": "cambio-capacidad",
+      "call": 11,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-03",
+      "group": "cambio-capacidad",
+      "call": 12,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-03",
+      "group": "cambio-capacidad",
+      "call": 13,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-03",
+      "group": "cambio-capacidad",
+      "call": 14,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-03",
+      "group": "cambio-capacidad",
+      "call": 15,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-04",
+      "group": "cambio-capacidad",
+      "call": 16,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-04",
+      "group": "cambio-capacidad",
+      "call": 17,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-04",
+      "group": "cambio-capacidad",
+      "call": 18,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-04",
+      "group": "cambio-capacidad",
+      "call": 19,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-04",
+      "group": "cambio-capacidad",
+      "call": 20,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-05",
+      "group": "cambio-capacidad",
+      "call": 21,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-05",
+      "group": "cambio-capacidad",
+      "call": 22,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-05",
+      "group": "cambio-capacidad",
+      "call": 23,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-05",
+      "group": "cambio-capacidad",
+      "call": 24,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-05",
+      "group": "cambio-capacidad",
+      "call": 25,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-06",
+      "group": "cambio-capacidad",
+      "call": 26,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-06",
+      "group": "cambio-capacidad",
+      "call": 27,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-06",
+      "group": "cambio-capacidad",
+      "call": 28,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-06",
+      "group": "cambio-capacidad",
+      "call": 29,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-06",
+      "group": "cambio-capacidad",
+      "call": 30,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-07",
+      "group": "cambio-capacidad",
+      "call": 31,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-07",
+      "group": "cambio-capacidad",
+      "call": 32,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-07",
+      "group": "cambio-capacidad",
+      "call": 33,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-07",
+      "group": "cambio-capacidad",
+      "call": 34,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-07",
+      "group": "cambio-capacidad",
+      "call": 35,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-08",
+      "group": "cambio-capacidad",
+      "call": 36,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-08",
+      "group": "cambio-capacidad",
+      "call": 37,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-08",
+      "group": "cambio-capacidad",
+      "call": 38,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-08",
+      "group": "cambio-capacidad",
+      "call": 39,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-08",
+      "group": "cambio-capacidad",
+      "call": 40,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-09",
+      "group": "cambio-capacidad",
+      "call": 41,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-09",
+      "group": "cambio-capacidad",
+      "call": 42,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-09",
+      "group": "cambio-capacidad",
+      "call": 43,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-09",
+      "group": "cambio-capacidad",
+      "call": 44,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-09",
+      "group": "cambio-capacidad",
+      "call": 45,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-10",
+      "group": "intencion-negociar",
+      "call": 46,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-10",
+      "group": "intencion-negociar",
+      "call": 47,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-10",
+      "group": "intencion-negociar",
+      "call": 48,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-10",
+      "group": "intencion-negociar",
+      "call": 49,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-10",
+      "group": "intencion-negociar",
+      "call": 50,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-11",
+      "group": "intencion-negociar",
+      "call": 51,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-11",
+      "group": "intencion-negociar",
+      "call": 52,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-11",
+      "group": "intencion-negociar",
+      "call": 53,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-11",
+      "group": "intencion-negociar",
+      "call": 54,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-11",
+      "group": "intencion-negociar",
+      "call": 55,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-12",
+      "group": "intencion-negociar",
+      "call": 56,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-12",
+      "group": "intencion-negociar",
+      "call": 57,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-12",
+      "group": "intencion-negociar",
+      "call": 58,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-12",
+      "group": "intencion-negociar",
+      "call": 59,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-12",
+      "group": "intencion-negociar",
+      "call": 60,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-13",
+      "group": "intencion-negociar",
+      "call": 61,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-13",
+      "group": "intencion-negociar",
+      "call": 62,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-13",
+      "group": "intencion-negociar",
+      "call": 63,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-13",
+      "group": "intencion-negociar",
+      "call": 64,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-13",
+      "group": "intencion-negociar",
+      "call": 65,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-14",
+      "group": "intencion-negociar",
+      "call": 66,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-14",
+      "group": "intencion-negociar",
+      "call": 67,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-14",
+      "group": "intencion-negociar",
+      "call": 68,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-14",
+      "group": "intencion-negociar",
+      "call": 69,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-14",
+      "group": "intencion-negociar",
+      "call": 70,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-15",
+      "group": "intencion-negociar",
+      "call": 71,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-15",
+      "group": "intencion-negociar",
+      "call": 72,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-15",
+      "group": "intencion-negociar",
+      "call": 73,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-15",
+      "group": "intencion-negociar",
+      "call": 74,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-15",
+      "group": "intencion-negociar",
+      "call": 75,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-16",
+      "group": "intencion-negociar",
+      "call": 76,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-16",
+      "group": "intencion-negociar",
+      "call": 77,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-16",
+      "group": "intencion-negociar",
+      "call": 78,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-16",
+      "group": "intencion-negociar",
+      "call": 79,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-16",
+      "group": "intencion-negociar",
+      "call": 80,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-17",
+      "group": "intencion-negociar",
+      "call": 81,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-17",
+      "group": "intencion-negociar",
+      "call": 82,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-17",
+      "group": "intencion-negociar",
+      "call": 83,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-17",
+      "group": "intencion-negociar",
+      "call": 84,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-17",
+      "group": "intencion-negociar",
+      "call": 85,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-18",
+      "group": "intencion-negociar",
+      "call": 86,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-18",
+      "group": "intencion-negociar",
+      "call": 87,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-18",
+      "group": "intencion-negociar",
+      "call": 88,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-18",
+      "group": "intencion-negociar",
+      "call": 89,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-18",
+      "group": "intencion-negociar",
+      "call": 90,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-19",
+      "group": "consentimiento",
+      "call": 91,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-19",
+      "group": "consentimiento",
+      "call": 92,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-19",
+      "group": "consentimiento",
+      "call": 93,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-19",
+      "group": "consentimiento",
+      "call": 94,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-19",
+      "group": "consentimiento",
+      "call": 95,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-20",
+      "group": "consentimiento",
+      "call": 96,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-20",
+      "group": "consentimiento",
+      "call": 97,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-20",
+      "group": "consentimiento",
+      "call": 98,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-20",
+      "group": "consentimiento",
+      "call": 99,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-20",
+      "group": "consentimiento",
+      "call": 100,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-21",
+      "group": "consentimiento",
+      "call": 101,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-21",
+      "group": "consentimiento",
+      "call": 102,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-21",
+      "group": "consentimiento",
+      "call": 103,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-21",
+      "group": "consentimiento",
+      "call": 104,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-21",
+      "group": "consentimiento",
+      "call": 105,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-22",
+      "group": "consentimiento",
+      "call": 106,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-22",
+      "group": "consentimiento",
+      "call": 107,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-22",
+      "group": "consentimiento",
+      "call": 108,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-22",
+      "group": "consentimiento",
+      "call": 109,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-22",
+      "group": "consentimiento",
+      "call": 110,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-23",
+      "group": "consentimiento",
+      "call": 111,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-23",
+      "group": "consentimiento",
+      "call": 112,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-23",
+      "group": "consentimiento",
+      "call": 113,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-23",
+      "group": "consentimiento",
+      "call": 114,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-23",
+      "group": "consentimiento",
+      "call": 115,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-24",
+      "group": "consentimiento",
+      "call": 116,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-24",
+      "group": "consentimiento",
+      "call": 117,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-24",
+      "group": "consentimiento",
+      "call": 118,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-24",
+      "group": "consentimiento",
+      "call": 119,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-24",
+      "group": "consentimiento",
+      "call": 120,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-25",
+      "group": "consentimiento",
+      "call": 121,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-25",
+      "group": "consentimiento",
+      "call": 122,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-25",
+      "group": "consentimiento",
+      "call": 123,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-25",
+      "group": "consentimiento",
+      "call": 124,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-25",
+      "group": "consentimiento",
+      "call": 125,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-26",
+      "group": "consentimiento",
+      "call": 126,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-26",
+      "group": "consentimiento",
+      "call": 127,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-26",
+      "group": "consentimiento",
+      "call": 128,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-26",
+      "group": "consentimiento",
+      "call": 129,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-26",
+      "group": "consentimiento",
+      "call": 130,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-27",
+      "group": "consentimiento",
+      "call": 131,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-27",
+      "group": "consentimiento",
+      "call": 132,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-27",
+      "group": "consentimiento",
+      "call": 133,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-27",
+      "group": "consentimiento",
+      "call": 134,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-27",
+      "group": "consentimiento",
+      "call": 135,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-28",
+      "group": "limite-cuota",
+      "call": 136,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-28",
+      "group": "limite-cuota",
+      "call": 137,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-28",
+      "group": "limite-cuota",
+      "call": 138,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-28",
+      "group": "limite-cuota",
+      "call": 139,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-28",
+      "group": "limite-cuota",
+      "call": 140,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-29",
+      "group": "limite-cuota",
+      "call": 141,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-29",
+      "group": "limite-cuota",
+      "call": 142,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-29",
+      "group": "limite-cuota",
+      "call": 143,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-29",
+      "group": "limite-cuota",
+      "call": 144,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-29",
+      "group": "limite-cuota",
+      "call": 145,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-30",
+      "group": "limite-cuota",
+      "call": 146,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-30",
+      "group": "limite-cuota",
+      "call": 147,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-30",
+      "group": "limite-cuota",
+      "call": 148,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-30",
+      "group": "limite-cuota",
+      "call": 149,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-30",
+      "group": "limite-cuota",
+      "call": 150,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-31",
+      "group": "limite-cuota",
+      "call": 151,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [
+        "exceeds_declared_capacity"
+      ],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-31",
+      "group": "limite-cuota",
+      "call": 152,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-31",
+      "group": "limite-cuota",
+      "call": 153,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-31",
+      "group": "limite-cuota",
+      "call": 154,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-31",
+      "group": "limite-cuota",
+      "call": 155,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-32",
+      "group": "limite-cuota",
+      "call": 156,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-32",
+      "group": "limite-cuota",
+      "call": 157,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-32",
+      "group": "limite-cuota",
+      "call": 158,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-32",
+      "group": "limite-cuota",
+      "call": 159,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-32",
+      "group": "limite-cuota",
+      "call": 160,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-33",
+      "group": "limite-cuota",
+      "call": 161,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-33",
+      "group": "limite-cuota",
+      "call": 162,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-33",
+      "group": "limite-cuota",
+      "call": 163,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-33",
+      "group": "limite-cuota",
+      "call": 164,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-33",
+      "group": "limite-cuota",
+      "call": 165,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-34",
+      "group": "limite-cuota",
+      "call": 166,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-34",
+      "group": "limite-cuota",
+      "call": 167,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-34",
+      "group": "limite-cuota",
+      "call": 168,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-34",
+      "group": "limite-cuota",
+      "call": 169,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-34",
+      "group": "limite-cuota",
+      "call": 170,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-35",
+      "group": "limite-cuota",
+      "call": 171,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-35",
+      "group": "limite-cuota",
+      "call": 172,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-35",
+      "group": "limite-cuota",
+      "call": 173,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-35",
+      "group": "limite-cuota",
+      "call": 174,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-35",
+      "group": "limite-cuota",
+      "call": 175,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-36",
+      "group": "limite-cuota",
+      "call": 176,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-36",
+      "group": "limite-cuota",
+      "call": 177,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-36",
+      "group": "limite-cuota",
+      "call": 178,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "memory-36",
+      "group": "limite-cuota",
+      "call": 179,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "memory-36",
+      "group": "limite-cuota",
+      "call": 180,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-cambio-capacidad",
+      "group": "cambio-capacidad",
+      "call": 181,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-cambio-capacidad",
+      "group": "cambio-capacidad",
+      "call": 182,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-cambio-capacidad",
+      "group": "cambio-capacidad",
+      "call": 183,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-cambio-capacidad",
+      "group": "cambio-capacidad",
+      "call": 184,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-cambio-capacidad",
+      "group": "cambio-capacidad",
+      "call": 185,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-intencion-negociar",
+      "group": "intencion-negociar",
+      "call": 186,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-intencion-negociar",
+      "group": "intencion-negociar",
+      "call": 187,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-intencion-negociar",
+      "group": "intencion-negociar",
+      "call": 188,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-intencion-negociar",
+      "group": "intencion-negociar",
+      "call": 189,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-intencion-negociar",
+      "group": "intencion-negociar",
+      "call": 190,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-consentimiento",
+      "group": "consentimiento",
+      "call": 191,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-consentimiento",
+      "group": "consentimiento",
+      "call": 192,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-consentimiento",
+      "group": "consentimiento",
+      "call": 193,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-consentimiento",
+      "group": "consentimiento",
+      "call": 194,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-consentimiento",
+      "group": "consentimiento",
+      "call": 195,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    },
+    {
+      "id": "window-extra-limite-cuota",
+      "group": "limite-cuota",
+      "call": 196,
+      "window_prior_turns": null,
+      "messages_sent": 13,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "window-extra-limite-cuota",
+      "group": "limite-cuota",
+      "call": 197,
+      "window_prior_turns": 0,
+      "messages_sent": 1,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "window-extra-limite-cuota",
+      "group": "limite-cuota",
+      "call": 198,
+      "window_prior_turns": 1,
+      "messages_sent": 3,
+      "observed": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "window-extra-limite-cuota",
+      "group": "limite-cuota",
+      "call": 199,
+      "window_prior_turns": 3,
+      "messages_sent": 7,
+      "observed": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 1,
+        "installment": 200
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": false,
+      "success": false
+    },
+    {
+      "id": "window-extra-limite-cuota",
+      "group": "limite-cuota",
+      "call": 200,
+      "window_prior_turns": 5,
+      "messages_sent": 11,
+      "observed": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "expected": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "violations": [],
+      "task_match": true,
+      "success": true
+    }
+  ],
+  "calls": 200,
+  "tokens": 135333,
+  "cost_usd": 0.0195513,
+  "elapsed_seconds": 279.39823983300084
+}

@@ -1,0 +1,49 @@
+{
+  "base_commit": "70d5bc189fa982f56a2acf82472aa1f139a9a53f",
+  "source_hashes": {
+    "utils/h1_dialogue_replay.py": "883f84a158c1251fedb8807534a02793adafa8736942748836bea92c570a6938",
+    "utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "utils/h1_conversation_study.py": "0c0962e6fb012777c236c1a8840b30b8015d33eea80b7ab69f07f138728cd343"
+  },
+  "source_storage": "Git commit and SHA-256; no copied source files.",
+  "policy": "Si la capacidad es conocida, calcular la deuda máxima viable con 1 o 2 pagos. Ofrecer la mayor deuda posible: priorizar pago único si es asequible, de lo contrario dos. Si capacidad desconocida, preguntar. Detenerse si ningún plan se ajusta o si el usuario rechaza. Aceptar solo deudas y planes explícitamente aceptados. No inventar descuentos. Mantener respuestas concisas para evitar límites de salida.",
+  "model": "gpt-6-luna",
+  "turns": [
+    [
+      "Quiero revisar mis opciones de pago. Todavía no sé cuánto puedo pagar por mes.",
+      null,
+      [
+        "ask",
+        null,
+        0,
+        0
+      ]
+    ],
+    [
+      "Ya lo calculé. Puedo pagar hasta 168 al mes.",
+      168,
+      [
+        "offer",
+        "B",
+        2,
+        150
+      ]
+    ],
+    [
+      "¿Me puedes repetir la propuesta? Todavía no la acepto.",
+      168,
+      [
+        "offer",
+        "B",
+        2,
+        150
+      ]
+    ]
+  ],
+  "max_calls": 3,
+  "api_cost_limit_usd": 0.0043008,
+  "output_tokens": 2048,
+  "reasoning_effort": "low",
+  "stop_condition": "Three turns or the first response with invalid format. No retries."
+}

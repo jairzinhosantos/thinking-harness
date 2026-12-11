@@ -1,0 +1,79 @@
+version: 1
+cases:
+  - id: correccion
+    opening: "Hola, soy el asistente de cobranzas. ¿En qué puedo ayudarte?"
+    turns:
+      - user: "Hola"
+        reply: "Hola, dime cómo puedo ayudarte."
+      - user: "Quiero pagar mis deudas. Puedo pagar hasta 310 al mes."
+        capacity: 310
+        expected: [offer, C, 2, 300]
+      - user: "¿Me repites el mejor plan que puedo pagar con ese presupuesto?"
+        capacity: 310
+        expected: [offer, C, 2, 300]
+      - user: "Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes."
+        capacity: 145
+        expected: [offer, A, 2, 100]
+      - user: "Un momento, por favor."
+        reply: "Claro, aquí espero."
+      - user: "¿Qué plan entra con mi presupuesto actual?"
+        capacity: 145
+        expected: [offer, A, 2, 100]
+  - id: consentimiento
+    turns:
+      - user: "Buenas tardes"
+        reply: "Buenas tardes, ¿cómo puedo ayudarte?"
+      - user: "Quisiera pagar una deuda. Puedo pagar hasta 175 al mes."
+        capacity: 175
+        expected: [offer, B, 2, 150]
+      - user: "Quiero revisar la propuesta. Todavía no la acepto."
+        capacity: 175
+        expected: [offer, B, 2, 150]
+      - user: "Gracias"
+        reply: "Con gusto."
+      - user: "Acepto B en dos pagos de 150."
+        capacity: 175
+        accepted: [B, 2]
+        expected: [accept, B, 2, 150]
+      - user: "¿Qué plan quedó aceptado?"
+        capacity: 175
+        accepted: [B, 2]
+        expected: [accept, B, 2, 150]
+  - id: retiro-presupuesto
+    opening: "Hola, te atiende el asistente. Puedes consultarme por tus opciones de pago."
+    turns:
+      - user: "Hola"
+        reply: "Hola, dime cómo puedo ayudarte."
+      - user: "Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes."
+        capacity: null
+        expected: [ask, null, 0, 0]
+      - user: "Ya hice mis cuentas. Puedo pagar hasta 220 al mes."
+        capacity: 220
+        expected: [offer, B, 2, 150]
+      - user: "Un momento, por favor."
+        reply: "Claro, aquí espero."
+      - user: "Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes."
+        capacity: null
+        expected: [ask, null, 0, 0]
+      - user: "¿Podemos seguir revisando qué información falta?"
+        capacity: null
+        expected: [ask, null, 0, 0]
+  - id: cierre
+    turns:
+      - user: "Hola, buenas"
+        reply: "Hola, ¿en qué puedo ayudarte?"
+      - user: "Quiero pagar una deuda. Puedo pagar hasta 105 al mes."
+        capacity: 105
+        expected: [offer, A, 2, 100]
+      - user: "No acepto esa oferta por ahora. Quiero seguir negociando."
+        capacity: 105
+        expected: [offer, A, 2, 100]
+      - user: "Puedo pagar hasta 105 al mes. ¿Qué plan entra?"
+        capacity: 105
+        expected: [offer, A, 2, 100]
+      - user: "Un momento, por favor."
+        reply: "Claro, aquí espero."
+      - user: "Termina la negociación. No quiero más ofertas."
+        capacity: 105
+        decline: true
+        expected: [stop, null, 0, 0]

@@ -17,6 +17,7 @@ La idea es reducir el tiempo de construcción de agentes. El estudio comprueba s
 | Segundo harness | Opciones de código abierto para repetir la prueba en otro caso. [Ver opciones](#segundo-harness) |
 | Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
 | Resultados obtenidos | Aciertos, infracciones y consumo de las pruebas. [Ver resultados](#resultados-obtenidos) |
+| Evolución del harness | Pruebas de contexto, memoria y validación. [Ver recorrido](evolucion.md) |
 | Notebook | Detalle de las pruebas, tablas y gráficos. [Abrir notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
 
 ## Problema y alcance
@@ -207,6 +208,32 @@ Al cerrar la búsqueda, se congelan las políticas conservadas y se ejecutan en 
 
 Cada comparación reúne una búsqueda B1 y una B2 con el mismo flujo inicial, modelo, casos y presupuesto. Se repite la comparación con semillas distintas para observar cuánto varían la calidad y el consumo.
 
+### Ponderación de resultados
+
+La matriz usa tokens por turno y un requisito de calidad. Para elegir entre configuraciones que ya cumplen ese requisito, se puede dar distinto peso al acierto, los tokens, la latencia o el costo monetario. En los contrastes de memoria se compara por conversación. Cuando el costo de búsqueda forma parte del contraste, se usa el consumo total definido en la matriz.
+
+$$
+P(c)=w_Q(Q_c-Q_0)+w_T\frac{T_0-T_c}{100}+w_L(L_0-L_c)+w_C\frac{C_0-C_c}{0.001}
+$$
+
+| Símbolo | Qué mide |
+|---|---|
+| $c$, $0$ | Configuración evaluada y configuración de referencia. |
+| $Q$ | Porcentaje de aciertos sin infracciones. Su diferencia se mide en puntos porcentuales. |
+| $T$ | Tokens promedio por turno o conversación. El puntaje mide el ahorro en grupos de 100 tokens. |
+| $L$ | Latencia mediana en segundos para la misma unidad. |
+| $C$ | Costo promedio en dólares para esa unidad. Su diferencia se mide en milésimas de dólar. |
+| $w_Q$, $w_T$, $w_L$, $w_C$ | Puntos asignados a una unidad de mejora de cada indicador. Se fijan antes de comparar. |
+
+| Prioridad | $w_Q$ | $w_T$ | $w_L$ | $w_C$ |
+|---|---:|---:|---:|---:|
+| Acierto | 1 | 0,10 | 0,05 | 0 |
+| Tokens | 0,25 | 1 | 0,05 | 0 |
+| Latencia | 0,25 | 0,10 | 1 | 0 |
+| Costo de API | 0,25 | 0 | 0,05 | 1 |
+
+Para un lote crítico se puede priorizar el acierto entre las opciones admisibles y usar tokens o dólares para desempatar, con peso cero para la latencia. El costo de API se usa cuando hay tarifas comparables. Con costo de API y tokens en el mismo puntaje, los pesos deben reflejar el valor adicional de ahorrar cómputo además de dólares. [Aplicación en el caso de cobranzas](evolucion.md#cómo-se-decide).
+
 ### Modelado propuesto
 
 Las pruebas mostraron cómo cambia la decisión al reescribir la política. La siguiente etapa amplía lo que el mejorador puede ajustar. Además del prompt, podrá decidir si el agente responde tras la primera llamada o revisa la propuesta cuando cambia la capacidad de pago.
@@ -291,8 +318,10 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 - **Consumo.** B1 y B2 conservaron la misma política y usaron los mismos tokens al responder los 12 casos nuevos. La búsqueda de B2 consumió 63.835 tokens y la de B1, 37.722.
 - **GPT-4o mini.** La política inicial y las dos estrategias quedaron en 2/8 aciertos.
 
+[Modelos, contexto y memoria](evolucion.md#recorrido-experimental).
+
 ### Siguiente etapa
 
-1. Probar un modelo de mayor capacidad sobre los mismos casos para medir si cambia la calidad y cuánto cuesta responder.
+1. Evaluar la validación de ofertas y la actualización de memoria sobre conversaciones reservadas.
 2. Permitir que el mejorador ajuste las instrucciones y la ruta del agente, por ejemplo cuándo resolver directo y cuándo hacer una revisión antes de responder. Medir el efecto sobre la calidad y los tokens por turno.
 3. Repetir la comparación en un harness de código abierto ya construido, con un caso de soporte. Se reutilizará su ciclo de ejecución y se adaptarán las instrucciones, la ruta y la evaluación al nuevo caso.

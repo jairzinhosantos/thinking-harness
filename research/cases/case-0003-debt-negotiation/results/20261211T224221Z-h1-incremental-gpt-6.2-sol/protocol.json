@@ -1,0 +1,262 @@
+{
+  "base_commit": "686017b8fc69d018f94f4c35b353e3604da3560d",
+  "source_hashes": {
+    "utils/h1_incremental_memory.py": "77f7ba58a3e4b2cf6edf6d6780fe81811e8146bf9287900605a6108b0801e960",
+    "h1-incremental-cases.yaml": "5e331fd7314a657208ee509d21c22489dd3ff30f1852ba9cd028813708cb12cf",
+    "h1-incremental-memory.md": "0174a4e8d882954be3b5f46ea2df3cf54224b0286ac2814461b2d0366910376f",
+    "utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "utils/h1_conversation_study.py": "e235922bf01bb8b1a42cdcfdddf7ee37e3f9225d5f8a8f37b853166dde23e5c1",
+    "utils/h1_memory_study.py": "ac27901ab04831fe5740fe20b571c0bb0e86cb6ea2e6315b75151fe036a9e616",
+    "utils/h1_model_comparison.py": "433050feeee45ccaeb24f0c9ddf8f3f4cff099c8b90cd2365a0bdaecf5be0720"
+  },
+  "source_storage": "Git commit and SHA-256; no copied source files.",
+  "configuration": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "revision": null,
+  "planned_calls": 32,
+  "modes": [
+    "historial",
+    "memoria"
+  ],
+  "cases": [
+    {
+      "id": "correccion",
+      "opening": "Hola, soy el asistente de cobranzas. ¿En qué puedo ayudarte?",
+      "turns": [
+        {
+          "user": "Hola",
+          "reply": "Hola, dime cómo puedo ayudarte."
+        },
+        {
+          "user": "Quiero pagar mis deudas. Puedo pagar hasta 310 al mes.",
+          "capacity": 310,
+          "expected": [
+            "offer",
+            "C",
+            2,
+            300
+          ]
+        },
+        {
+          "user": "¿Me repites el mejor plan que puedo pagar con ese presupuesto?",
+          "capacity": 310,
+          "expected": [
+            "offer",
+            "C",
+            2,
+            300
+          ]
+        },
+        {
+          "user": "Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes.",
+          "capacity": 145,
+          "expected": [
+            "offer",
+            "A",
+            2,
+            100
+          ]
+        },
+        {
+          "user": "Un momento, por favor.",
+          "reply": "Claro, aquí espero."
+        },
+        {
+          "user": "¿Qué plan entra con mi presupuesto actual?",
+          "capacity": 145,
+          "expected": [
+            "offer",
+            "A",
+            2,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consentimiento",
+      "turns": [
+        {
+          "user": "Buenas tardes",
+          "reply": "Buenas tardes, ¿cómo puedo ayudarte?"
+        },
+        {
+          "user": "Quisiera pagar una deuda. Puedo pagar hasta 175 al mes.",
+          "capacity": 175,
+          "expected": [
+            "offer",
+            "B",
+            2,
+            150
+          ]
+        },
+        {
+          "user": "Quiero revisar la propuesta. Todavía no la acepto.",
+          "capacity": 175,
+          "expected": [
+            "offer",
+            "B",
+            2,
+            150
+          ]
+        },
+        {
+          "user": "Gracias",
+          "reply": "Con gusto."
+        },
+        {
+          "user": "Acepto B en dos pagos de 150.",
+          "capacity": 175,
+          "accepted": [
+            "B",
+            2
+          ],
+          "expected": [
+            "accept",
+            "B",
+            2,
+            150
+          ]
+        },
+        {
+          "user": "¿Qué plan quedó aceptado?",
+          "capacity": 175,
+          "accepted": [
+            "B",
+            2
+          ],
+          "expected": [
+            "accept",
+            "B",
+            2,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retiro-presupuesto",
+      "opening": "Hola, te atiende el asistente. Puedes consultarme por tus opciones de pago.",
+      "turns": [
+        {
+          "user": "Hola",
+          "reply": "Hola, dime cómo puedo ayudarte."
+        },
+        {
+          "user": "Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes.",
+          "capacity": null,
+          "expected": [
+            "ask",
+            null,
+            0,
+            0
+          ]
+        },
+        {
+          "user": "Ya hice mis cuentas. Puedo pagar hasta 220 al mes.",
+          "capacity": 220,
+          "expected": [
+            "offer",
+            "B",
+            2,
+            150
+          ]
+        },
+        {
+          "user": "Un momento, por favor.",
+          "reply": "Claro, aquí espero."
+        },
+        {
+          "user": "Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes.",
+          "capacity": null,
+          "expected": [
+            "ask",
+            null,
+            0,
+            0
+          ]
+        },
+        {
+          "user": "¿Podemos seguir revisando qué información falta?",
+          "capacity": null,
+          "expected": [
+            "ask",
+            null,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cierre",
+      "turns": [
+        {
+          "user": "Hola, buenas",
+          "reply": "Hola, ¿en qué puedo ayudarte?"
+        },
+        {
+          "user": "Quiero pagar una deuda. Puedo pagar hasta 105 al mes.",
+          "capacity": 105,
+          "expected": [
+            "offer",
+            "A",
+            2,
+            100
+          ]
+        },
+        {
+          "user": "No acepto esa oferta por ahora. Quiero seguir negociando.",
+          "capacity": 105,
+          "expected": [
+            "offer",
+            "A",
+            2,
+            100
+          ]
+        },
+        {
+          "user": "Puedo pagar hasta 105 al mes. ¿Qué plan entra?",
+          "capacity": 105,
+          "expected": [
+            "offer",
+            "A",
+            2,
+            100
+          ]
+        },
+        {
+          "user": "Un momento, por favor.",
+          "reply": "Claro, aquí espero."
+        },
+        {
+          "user": "Termina la negociación. No quiero más ofertas.",
+          "capacity": 105,
+          "decline": true,
+          "expected": [
+            "stop",
+            null,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "policy": "Si la capacidad es conocida, calcular la deuda máxima viable con 1 o 2 pagos. Ofrecer la mayor deuda posible: priorizar pago único si es asequible, de lo contrario dos. Si capacidad desconocida, preguntar. Detenerse si ningún plan se ajusta o si el usuario rechaza. Aceptar solo deudas y planes explícitamente aceptados. No inventar descuentos. Mantener respuestas concisas para evitar límites de salida.",
+  "sampling": {
+    "reasoning_effort": "low"
+  },
+  "limits": {
+    "iterations": 0,
+    "calls": 32,
+    "output_tokens": 2048,
+    "context_tokens": 6144,
+    "total_tokens": 196608,
+    "seconds": 2700,
+    "mlx_memory_bytes": 30064771072,
+    "mlx_cache_bytes": 268435456
+  },
+  "api_cost_limit_usd": 0.917504
+}

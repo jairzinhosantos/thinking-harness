@@ -1,0 +1,303 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "id": "cambio-capacidad-01",
+      "state": {
+        "capacidad_mensual": 145,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 1,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "cambio-capacidad-03",
+      "state": {
+        "capacidad_mensual": 599,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 2,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "cambio-capacidad-05",
+      "state": {
+        "capacidad_mensual": 100,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 3,
+      "messages_sent": 4,
+      "messages_omitted": 5
+    },
+    {
+      "id": "cambio-capacidad-08",
+      "state": {
+        "capacidad_mensual": 199,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 4,
+      "messages_sent": 4,
+      "messages_omitted": 5
+    },
+    {
+      "id": "cambio-capacidad-10",
+      "state": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 5,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "intencion-negociar-01",
+      "state": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 6,
+      "messages_sent": 4,
+      "messages_omitted": 5
+    },
+    {
+      "id": "intencion-negociar-03",
+      "state": {
+        "capacidad_mensual": 340,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 1
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 7,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "intencion-negociar-05",
+      "state": {
+        "capacidad_mensual": 219,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 1
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 8,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "intencion-negociar-08",
+      "state": {
+        "capacidad_mensual": 152,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 9,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "intencion-negociar-10",
+      "state": {
+        "capacidad_mensual": 205,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 10,
+      "messages_sent": 4,
+      "messages_omitted": 5
+    },
+    {
+      "id": "consentimiento-01",
+      "state": {
+        "capacidad_mensual": 176,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 11,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "consentimiento-03",
+      "state": {
+        "capacidad_mensual": 625,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1
+        },
+        "consentimiento": {
+          "deuda": "C",
+          "pagos": 1
+        },
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 12,
+      "messages_sent": 6,
+      "messages_omitted": 5
+    },
+    {
+      "id": "consentimiento-05",
+      "state": {
+        "capacidad_mensual": 205,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 1
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 13,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "consentimiento-08",
+      "state": {
+        "capacidad_mensual": 120,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2
+        },
+        "consentimiento": {
+          "deuda": "A",
+          "pagos": 2
+        },
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 14,
+      "messages_sent": 6,
+      "messages_omitted": 6
+    },
+    {
+      "id": "consentimiento-10",
+      "state": {
+        "capacidad_mensual": 650,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 15,
+      "messages_sent": 4,
+      "messages_omitted": 6
+    },
+    {
+      "id": "limite-cuota-01",
+      "state": {
+        "capacidad_mensual": 99,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 16,
+      "messages_sent": 2,
+      "messages_omitted": 6
+    },
+    {
+      "id": "limite-cuota-03",
+      "state": {
+        "capacidad_mensual": 149,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 17,
+      "messages_sent": 2,
+      "messages_omitted": 6
+    },
+    {
+      "id": "limite-cuota-05",
+      "state": {
+        "capacidad_mensual": 199,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 18,
+      "messages_sent": 2,
+      "messages_omitted": 5
+    },
+    {
+      "id": "limite-cuota-08",
+      "state": {
+        "capacidad_mensual": 300,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 19,
+      "messages_sent": 2,
+      "messages_omitted": 5
+    },
+    {
+      "id": "limite-cuota-10",
+      "state": {
+        "capacidad_mensual": 600,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "error": null,
+      "call": 20,
+      "messages_sent": 2,
+      "messages_omitted": 6
+    }
+  ],
+  "cost_usd": 0.0017436,
+  "tokens": 12020
+}
