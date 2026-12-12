@@ -1,12 +1,22 @@
 ---
 config:
-  htmlLabels: false
+  flowchart:
+    curve: linear
+    nodeSpacing: 24
+    rankSpacing: 29
+    padding: 11
 ---
 flowchart LR
-    A["LLM genera una oferta"] --> B{"¿La cuota cabe<br/>en la capacidad vigente?"}
-    B -->|Sí| D["Enviar la oferta"]
-    B -->|No| C["Buscar plan viable<br/>o preguntar o cerrar"]
-    C --> D
-    D --> E["Actualizar el YAML<br/>si se envió una oferta"]
-    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
-    class C,E state
+    A["Cliente<br/>Hasta 149 al mes"] --> B["Qwen3 8B sin razonamiento<br/>Una llamada con H1<br/>Propone B en 2 × 150"]
+    B --> D["Envío directo<br/>Se mantiene la oferta"]
+    B --> V["Envío validado<br/>Python detecta que 150 supera 149"]
+    D --> U["Cliente recibe B<br/>2 cuotas de 150"]
+    V --> W["Cliente recibe A<br/>2 cuotas de 100"]
+    U --> E["Evaluador fijo<br/>Espera A en 2 × 100"]
+    W --> E
+    E --> X["Directo · Desacierto<br/>Cuota impagable"]
+    E --> Y["Validado · Acierto<br/>Cuota permitida"]
+    classDef direct fill:#e9eff7,stroke:#647e99,color:#173853
+    classDef checked fill:#e1f3ee,stroke:#227563,color:#103d35
+    class D,U,X direct
+    class V,W,Y checked

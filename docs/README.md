@@ -322,19 +322,22 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 
 ## Resultados obtenidos
 
-| Prueba | Resultado |
-|---|---|
-| **Automejora de instrucciones** | Con Qwen3 8B, B1 y B2 conservaron H1. Pasaron de 3/8 a 7/8 en casos reservados y de 3/12 a 10/12 sin infracciones en casos nuevos. B2 usó 63.835 tokens de búsqueda y B1, 37.722. En la prueba con GPT-4o mini, ambas estrategias y la base quedaron en 2/8. |
-| **Modelos con H1** | En 36 casos, Luna y Sol lograron 34/36 aciertos sin infracciones con el historial preparado. |
-| **Historial de conversación** | En los 40 casos con Luna, solo el historial completo alcanzó el mínimo de calidad, con 36/40 aciertos y cero infracciones. |
-| **Memoria entre turnos** | Frente al historial completo, Sol y Astra mantuvieron 15/16 aciertos y cero infracciones con 14,3 % menos tokens por conversación. |
-| **Validación de ofertas** | Con H1 fija, el control antes del envío bloqueó 15 ofertas inválidas en los dos Qwen sin razonamiento. Cada perfil se evaluó en los mismos 12 casos. |
-
-**Transferencia con Qwen3 8B**
-
-<img src="../research/cases/case-0003-debt-negotiation/diagrams/transfer-results.png" alt="Transferencia de H1 con Qwen3 8B en 12 casos. H0 acertó 3, B1 y B2 acertaron 10 cada una y la política manual acertó 11 con una infracción." width="720">
-
 ### Validación por perfil
+
+Un **perfil** combina el modelo y su configuración de razonamiento. Por eso Qwen3 8B aparece dos veces.
+
+- **Directo.** El cliente recibe la propuesta del modelo sin un control previo.
+- **Validado.** El harness comprueba la oferta antes de enviarla. Si incumple las reglas, Python calcula una alternativa.
+
+El evaluador califica ambos envíos con la misma respuesta de referencia.
+
+![Una llamada a Qwen3 8B, dos rutas de envío y una referencia común](diagrams/evolution-offer-delivery.svg)
+
+**12 casos independientes × 7 perfiles = 84 llamadas.** Cada llamada usó el mensaje actual, la memoria YAML y las instrucciones H1.
+
+**64/84 aciertos con envío directo y 79/84 con validación.** Las infracciones bajaron de 16 a 1. El control corrigió siete ofertas del Qwen3 8B y ocho del 32B, ambos sin razonamiento.
+
+![Aciertos por perfil con envío directo y validado en los mismos doce casos](../research/cases/case-0003-debt-negotiation/diagrams/offer-send-results.png)
 
 | Perfil | Aciertos envío directo | Aciertos con validación | Infracciones envío directo | Infracciones con validación |
 |---|---:|---:|---:|---:|
@@ -345,18 +348,54 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 | GPT‑6 Luna | 12/12 | 12/12 | 0 | 0 |
 | GPT‑6.2 Sol | 12/12 | 12/12 | 0 | 0 |
 | GPT‑6.2 Astra | 12/12 | 12/12 | 0 | 0 |
+| **Total** | 64/84 (76,2 %) | 79/84 (94,0 %) | 16 | 1 |
 
-El control reutilizó la misma propuesta del modelo. Los tokens por turno se mantuvieron y las medianas de latencia coincidieron al redondear a milisegundos. El 32B con razonamiento mantuvo una infracción por corte de salida. [Detalle de la evolución y las pruebas](evolucion.md#resultado-observado).
+**Qwen3 8B sin razonamiento · De 2/12 a 9/12**
+
+| Qué pasó en los 12 casos | Casos | Aciertos directos | Aciertos validados |
+|---|---:|---:|---:|
+| Acertó al pedir el presupuesto y al cerrar la negociación. | 2 | 2 | 2 |
+| La cuota superaba el presupuesto. Python corrigió la decisión. | 7 | 0 | 7 |
+| Volvió a pedir un presupuesto conocido o eligió una deuda viable menor. | 3 | 0 | 0 |
+| **Total** | **12** | **2** | **9** |
+
+La regla de envío recuperó siete aciertos con el mismo modelo y la misma política H1. Con 9/12 (75 %), este perfil aún queda por debajo del mínimo de 10/12.
+
+El control se ejecutó en Python. Ambos envíos compartieron la llamada al modelo y consumieron los mismos tokens. La latencia mediana coincidió al redondear a milisegundos. El único incumplimiento pendiente fue una salida incompleta del 32B con razonamiento.
+
+### Memoria entre turnos
+
+En otra prueba, cada perfil atendió cuatro conversaciones de seis turnos. Se calificaron las cuatro decisiones de negociación de cada conversación. Los dos intercambios sociales se resolvieron con reglas locales.
+
+| Entrada al modelo | Aciertos | Turnos con infracción |
+|---|---:|---:|
+| Historial completo | 83/112 (74,1 %) | 11 |
+| Mensaje actual y YAML | 77/112 (68,8 %) | 22 |
+
+**El YAML ahorró tokens en los siete perfiles.** En conjunto hubo seis aciertos menos y once turnos más con infracciones. Sol y Astra sí mantuvieron 15/16 aciertos y cero infracciones con 14,3 % menos tokens por conversación.
+
+<details>
+<summary>Etapa anterior · Selección y transferencia de H1</summary>
+
+**Transferencia con Qwen3 8B**
+
+<img src="../research/cases/case-0003-debt-negotiation/diagrams/transfer-results.png" alt="Transferencia de H1 con Qwen3 8B en 12 casos. H0 acertó 3, B1 y B2 acertaron 10 cada una y la política manual acertó 11 con una infracción." width="720">
+
+Con Qwen3 8B, B1 y B2 conservaron H1. Pasaron de 3/8 a 7/8 aciertos en casos reservados y de 3/12 a 10/12 en transferencia. B1 usó 37.722 tokens de búsqueda y B2, 63.835. Con GPT-4o mini, las tres configuraciones quedaron en 2/8.
+
+Con H1 fija, Luna y Sol acertaron 34/36 casos sin infracciones en la prueba de historial preparado.
+
+</details>
 
 ### Qué muestran las pruebas
 
-| Si se prioriza | Qué se observó |
+| Prioridad | Resultado |
 |---|---|
-| **Acierto y cumplimiento** | En la prueba de Luna, el historial completo fue la única ventana con al menos 80 % de aciertos y cero infracciones. Con cinco turnos hubo más aciertos (38/40 frente a 36/40) y una infracción. |
-| **Menos tokens** | Guardar el YAML entre turnos redujo el consumo en los siete perfiles. Sol y Astra mantuvieron 15/16 aciertos y cero infracciones. En otros perfiles cambió la calidad. Extraer el YAML con una llamada adicional aumentó el consumo total. |
-| **Menor latencia** | Con YAML, la mediana de Sol bajó de 5,07 a 4,84 s por conversación y la de Astra subió de 8,43 a 8,61 s. El ahorro de tokens no garantiza una respuesta más rápida. |
+| **Aciertos y cumplimiento** | En 40 casos con Luna, el historial completo logró 36/40 sin infracciones. Con cinco turnos hubo 38/40 y una infracción. Solo la primera opción cumplió ambos requisitos. |
+| **Tokens** | Conviene contar también lo que cuesta preparar la memoria. Extraer el YAML con una llamada extra elevó el consumo total. Actualizarlo por reglas locales ahorró tokens. |
+| **Latencia** | Con YAML, la mediana de Sol bajó de 5,07 a 4,84 s por conversación y la de Astra subió de 8,43 a 8,61 s. |
 
-El aporte de esta etapa es medir cuánto contexto conviene enviar, cómo conservarlo y qué reglas conviene aplicar antes de responder. Si cero infracciones es un requisito, se aplica primero y luego se ponderan aciertos, tokens y latencia. En un lote, por ejemplo, la latencia puede tener peso cero.
+Se exige al menos 80 % de aciertos y cero infracciones por perfil. Entre las opciones que cumplen ambos criterios se ponderan aciertos, tokens y latencia según el caso de uso. [Ver conversaciones y decisiones](evolucion.md#decisiones-por-turno).
 
 ### Siguiente etapa
 

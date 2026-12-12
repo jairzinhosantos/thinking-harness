@@ -1,0 +1,18 @@
+---
+config:
+  flowchart:
+    curve: linear
+    nodeSpacing: 19
+    rankSpacing: 31
+    padding: 12
+---
+flowchart LR
+    M["Mensaje del cliente"] --> H["Historial completo<br/>Pares previos + mensaje"]
+    M --> Y["Memoria YAML<br/>Datos vigentes + mensaje"]
+    H --> A["Modelo con H1<br/>Decide la acción"]
+    Y --> A
+    A --> R["Python redacta<br/>la respuesta"]
+    R --> E["Evaluador fijo<br/>Compara con la referencia"]
+    R --> S["Siguiente turno<br/>Se suma la respuesta o<br/>se actualiza la oferta"]
+    classDef state fill:#e1f3ee,stroke:#227563,color:#103d35
+    class Y,S state
