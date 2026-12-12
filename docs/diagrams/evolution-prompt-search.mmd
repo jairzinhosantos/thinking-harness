@@ -2,24 +2,25 @@
 config:
   sequence:
     mirrorActors: false
-    actorMargin: 75
-    messageMargin: 20
+    actorMargin: 67
+    messageMargin: 18
+    noteMargin: 8
     wrap: true
-    wrapPadding: 12
+    wrapPadding: 5
 ---
 sequenceDiagram
-    participant P as Harness Python
-    participant M as Qwen3 8B
-    Note over P: Inicio con H0 y φ0
-    P->>M: Mejorador · H vigente, φ y fallos
-    M-->>P: Texto de la política candidata
-    P->>M: Negociador · candidata y casos
-    M-->>P: Decisiones para evaluar
-    Note over P: Python decide si conserva H
-    alt B1 · Instrucciones fijas
-        Note over P: El siguiente intento usa φ0
-    else B2 · Queda otro intento
-        P->>M: Actualizador · φ vigente, candidata y resultados de desarrollo
-        M-->>P: Texto nuevo de las instrucciones
-        Note over P: Si es válido, usa el texto nuevo en el próximo intento
-    end
+    participant H as Harness
+    participant M as Mejorador<br/>Qwen3 8B
+    participant N as Negociador<br/>Qwen3 8B
+    participant E as Evaluador fijo
+    participant U as Actualizador<br/>Qwen3 8B
+    H->>M: H0 + φ0 + fallos
+    M-->>H: 9 · Política candidata
+    H->>N: Probar la candidata
+    N-->>E: Decisiones de negociación
+    E-->>H: 4/4 sin infracciones · Se conserva H1
+    H->>U: B2 · φ0 + candidata + resultados de desarrollo
+    U-->>H: 18 · Nuevas instrucciones del mejorador (φ1)
+    H->>M: H1 + φ1 + fallos
+    M-->>H: 19 · Otra candidata
+    Note over H,E: Tras evaluarla, obtiene 3/4. Se conserva H1 para el siguiente intento.
