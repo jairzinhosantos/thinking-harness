@@ -1,0 +1,12 @@
+---
+config:
+  htmlLabels: false
+---
+flowchart LR
+    A["Oferta generada<br/>C en dos cuotas de 300"] --> V{"¿Cuota dentro<br/>de la capacidad de 175?"}
+    V -->|No| K["Conservar B<br/>Dos cuotas de 150"]
+    V -->|Sí| W["Guardar la nueva oferta"]
+    K --> C["Cliente acepta B"]
+    C --> S["Guardar consentimiento<br/>y leerlo en el turno siguiente"]
+    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
+    class K,S state

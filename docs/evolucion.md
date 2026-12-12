@@ -4,18 +4,7 @@
 
 ## Recorrido experimental
 
-```mermaid
-flowchart LR
-    A["H0 y H1<br/>Mejorar instrucciones"] --> B["H1 fija<br/>Comparar modelos"]
-    B --> C["Ventanas<br/>Elegir cuánto historial enviar"]
-    C --> D["YAML inicial<br/>Extraer el estado"]
-    D --> E["YAML persistente<br/>Guardar cambios por turno"]
-    E --> F["Validación previa<br/>Comprobar antes de guardar"]
-    F --> V["Validación de envío<br/>Comprobar antes de responder"]
-    V -. etapa propuesta .-> G["Espacio de búsqueda<br/>Memoria y rutas"]
-    classDef measured fill:#e5f2ed,stroke:#317361,color:#133a30
-    class E,F,V measured
-```
+![Recorrido desde la mejora del prompt hasta la validación de envío y el espacio de búsqueda propuesto](diagrams/evolution-roadmap.svg)
 
 | Etapa | Qué recibió el agente | Qué se observó |
 |---|---|---|
@@ -49,16 +38,7 @@ Se reutiliza el guion de consentimiento y la traza de Luna que mostró la propag
 
 ### Oferta y estado
 
-```mermaid
-flowchart LR
-    A["Oferta generada<br/>C en dos cuotas de 300"] --> V{"¿Cuota dentro<br/>de la capacidad de 175?"}
-    V -->|No| K["Conservar B<br/>Dos cuotas de 150"]
-    V -->|Sí| W["Guardar la nueva oferta"]
-    K --> C["Cliente acepta B"]
-    C --> S["Guardar consentimiento<br/>y leerlo en el turno siguiente"]
-    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
-    class K,S state
-```
+![La cuota de 300 supera la capacidad de 175. Se conserva la oferta de 150 y se registra su aceptación](diagrams/evolution-offer-state.svg)
 
 ### Resultado de la reproducción
 
@@ -87,16 +67,7 @@ En las cinco repeticiones por condición, Luna acertó los 20 turnos evaluados y
 
 El control revisa la oferta generada con la capacidad vigente, la intención y la tabla de deudas del harness. Si la oferta incumple una regla, Python busca el mayor plan viable, usando uno o dos pagos. Si falta la capacidad, el agente pregunta. Si ningún plan es viable o el cliente pidió terminar, el agente cierra el turno. La decisión que se envía es la que actualiza la última oferta en el YAML. El control actúa sobre ofertas y reutiliza las reglas de la validación al guardar.
 
-```mermaid
-flowchart LR
-    A["LLM genera una oferta"] --> B{"¿La cuota cabe<br/>en la capacidad vigente?"}
-    B -->|Sí| D["Enviar la oferta"]
-    B -->|No| C["Buscar plan viable<br/>o preguntar o cerrar"]
-    C --> D
-    D --> E["Actualizar el YAML<br/>si se envió una oferta"]
-    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
-    class C,E state
-```
+![El harness verifica la oferta, corrige los planes inválidos y guarda la oferta enviada](diagrams/evolution-offer-delivery.svg)
 
 - **Reproducción.** Se usa la oferta registrada de C en dos cuotas de 300 para un cliente con capacidad de 175 y una oferta anterior de B en dos cuotas de 150. Se compara lo que recibe el cliente y el YAML después de cada variante.
 - **Corridas.** Los mismos doce turnos sintéticos en siete perfiles con H1 fija. Se conservan las corridas de Luna y Qwen3 8B sin razonamiento. Se añaden Qwen3 8B con razonamiento, Qwen3 32B con y sin razonamiento, GPT‑6.2 Sol y GPT‑6.2 Astra. Incluyen límites de cuota, reducciones de capacidad, retiro de presupuesto y petición de cierre. Cada perfil genera una propuesta por caso. Esa misma propuesta y el mismo estado inicial se procesan con envío directo y envío validado para aislar el efecto del control. El conocimiento de la decisión esperada se usa solo para evaluar.
