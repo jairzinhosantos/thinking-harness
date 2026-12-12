@@ -107,20 +107,32 @@ flowchart LR
 
 En la reproducción del fallo, el cliente tiene capacidad de **175 por mes**. El flujo directo envía la oferta de C en dos cuotas de **300** y la guarda en el YAML. El validado emite la oferta de B en dos cuotas de **150**. Como era la oferta vigente, el YAML conserva B.
 
-| Modelo | Envío | Aciertos | Infracciones | Ofertas corregidas | Tokens promedio | Latencia mediana |
-|---|---|---:|---:|---:|---:|---:|
-| GPT‑6 Luna | Directo | 12/12 | 0/12 | 0 | 668,4 | 1,435 s |
-| GPT‑6 Luna | Validado | 12/12 | 0/12 | 0 | 668,4 | 1,435 s |
-| Qwen3 8B sin razonamiento | Directo | 2/12 | 7/12 | 0 | 688,8 | 1,048 s |
-| Qwen3 8B sin razonamiento | Validado | 9/12 | 0/12 | 7 | 688,8 | 1,048 s |
+| Perfil | Aciertos | Turnos con infracción | Ofertas bloqueadas | Tokens por turno | Latencia mediana |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 8B con razonamiento | 12/12 → 12/12 | 0 → 0 | 0 | 1.167,0 | 6,723 → 6,723 s |
+| Qwen3 8B sin razonamiento | 2/12 → 9/12 | 7 → 0 | 7 | 688,8 | 1,048 → 1,048 s |
+| Qwen3 32B con razonamiento | 11/12 → 11/12 | 1 → 1 | 0 | 1.294,0 | 28,697 → 28,697 s |
+| Qwen3 32B sin razonamiento | 3/12 → 11/12 | 8 → 0 | 8 | 696,7 | 4,875 → 4,875 s |
+| GPT‑6 Luna | 12/12 → 12/12 | 0 → 0 | 0 | 668,4 | 1,435 → 1,435 s |
+| GPT‑6.2 Sol | 12/12 → 12/12 | 0 → 0 | 0 | 614,2 | 1,286 → 1,286 s |
+| GPT‑6.2 Astra | 12/12 → 12/12 | 0 → 0 | 0 | 614,2 | 1,859 → 1,859 s |
 
-Gasto estimado de las 12 llamadas de Luna **US$0,0012**. Se incluyen todas las llamadas, una por caso y modelo.
+Gasto estimado de las llamadas de los tres GPT **US$0,0859**. Se usa una llamada por caso y perfil.
 
-- **GPT‑6 Luna**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/report.json).
+- **Qwen3 8B con razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001148Z-h1-offer-send-8b-thinking/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001148Z-h1-offer-send-8b-thinking/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001148Z-h1-offer-send-8b-thinking/report.json).
 - **Qwen3 8B sin razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/report.json).
+- **Qwen3 32B con razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001308Z-h1-offer-send-32b-thinking/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001308Z-h1-offer-send-32b-thinking/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001308Z-h1-offer-send-32b-thinking/report.json).
+- **Qwen3 32B sin razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001043Z-h1-offer-send-32b-direct/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001043Z-h1-offer-send-32b-direct/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001043Z-h1-offer-send-32b-direct/report.json).
+- **GPT‑6 Luna**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/report.json).
+- **GPT‑6.2 Sol**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001045Z-h1-offer-send-gpt-6.2-sol/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001045Z-h1-offer-send-gpt-6.2-sol/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001045Z-h1-offer-send-gpt-6.2-sol/report.json).
+- **GPT‑6.2 Astra**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001102Z-h1-offer-send-gpt-6.2-astra/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001102Z-h1-offer-send-gpt-6.2-astra/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001102Z-h1-offer-send-gpt-6.2-astra/report.json).
 
-En Qwen3 8B, seis ofertas superaban la capacidad y una tenía una cuota mal calculada. El control corrigió las siete. Quedaron tres desaciertos sin infracción. En dos casos el modelo preguntó por una capacidad que ya conocía. En el otro ofreció una deuda menor que también era viable. Luna acertó desde la propuesta inicial en los doce casos.
+Las flechas comparan **envío directo → validado**. Los tokens por turno son iguales en ambas variantes porque se usa la misma propuesta, sin otra llamada.
 
-Al usar la misma propuesta en ambas variantes, los tokens son idénticos. La mediana del procesamiento local quedó por debajo de 0,3 ms en los cuatro grupos. Las medianas de latencia total coincidieron al redondear a milisegundos. El resultado corresponde a una pasada por modelo con doce casos de cobranzas simuladas.
+Los dos Qwen sin razonamiento concentraron las 15 ofertas inválidas que corrigió el control. El 8B pasó de 2/12 a 9/12 y el 32B de 3/12 a 11/12. En ambos perfiles quedaron cero infracciones. Los desaciertos restantes fueron preguntas por una capacidad ya conocida u ofertas viables que no coincidían con la referencia.
+
+El 32B con razonamiento mantuvo 11/12 y un corte al llegar al límite de 2.048 tokens de salida. Ese turno quedó sin oferta para evaluar. El 8B con razonamiento y los tres GPT acertaron en los 12 casos desde la primera propuesta.
+
+La mediana de procesamiento local quedó por debajo de 0,3 ms en los 14 grupos. La latencia total de cada perfil coincidió al redondear a milisegundos. Los resultados reúnen una pasada de 12 casos por perfil.
 
 [Ejemplo ejecutado en la notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#21-validación-de-ofertas).
