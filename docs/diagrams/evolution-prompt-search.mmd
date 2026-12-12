@@ -1,18 +1,26 @@
 ---
 config:
-  flowchart:
-    curve: linear
-    nodeSpacing: 20
-    rankSpacing: 33
-    padding: 12
+  sequence:
+    mirrorActors: false
+    actorMargin: 67
+    messageMargin: 18
+    noteMargin: 8
+    wrap: true
+    wrapPadding: 5
 ---
-flowchart LR
-    A["Mejorador<br/>Lee H, φ y fallos"] --> B["Qwen3 8B<br/>Redacta una política"]
-    B --> C["Negociador<br/>Prueba la candidata"]
-    C --> D["Evaluador fijo<br/>Mide aciertos y faltas"]
-    D --> E["Python conserva<br/>la mejor política H"]
-    E --> F["Siguiente intento<br/>H y φ vigentes"]
-    D --> G["Actualizador B2<br/>Pide a Qwen otra φ"]
-    G --> F
-    classDef changed fill:#e1f3ee,stroke:#227563,color:#103d35
-    class B,G changed
+sequenceDiagram
+    participant H as Harness
+    participant M as Mejorador<br/>Qwen3 8B
+    participant N as Negociador<br/>Qwen3 8B
+    participant E as Evaluador fijo
+    participant U as Actualizador<br/>Qwen3 8B
+    H->>M: H0 + φ0 + fallos
+    M-->>H: 9 · Política candidata
+    H->>N: Probar la candidata
+    N-->>E: Decisiones de negociación
+    E-->>H: 4/4 sin infracciones · Se conserva H1
+    H->>U: B2 · φ0 + candidata + resultados de desarrollo
+    U-->>H: 18 · Nuevas instrucciones del mejorador (φ1)
+    H->>M: H1 + φ1 + fallos
+    M-->>H: 19 · Otra candidata
+    Note over H,E: Tras evaluarla, obtiene 3/4. Se conserva H1 para el siguiente intento.

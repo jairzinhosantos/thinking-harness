@@ -1,22 +1,35 @@
 ---
 config:
-  flowchart:
-    curve: linear
-    nodeSpacing: 24
-    rankSpacing: 29
-    padding: 11
+  sequence:
+    mirrorActors: false
+    actorMargin: 42
+    messageMargin: 17
+    noteMargin: 8
+    boxMargin: 5
+    wrap: true
+    wrapPadding: 6
 ---
-flowchart LR
-    A["Cliente<br/>Hasta 149 al mes"] --> B["Qwen3 8B sin razonamiento<br/>Una llamada con H1<br/>Propone B en 2 × 150"]
-    B --> D["Envío directo<br/>Se mantiene la oferta"]
-    B --> V["Envío validado<br/>Python detecta que 150 supera 149"]
-    D --> U["Cliente recibe B<br/>2 cuotas de 150"]
-    V --> W["Cliente recibe A<br/>2 cuotas de 100"]
-    U --> E["Evaluador fijo<br/>Espera A en 2 × 100"]
-    W --> E
-    E --> X["Directo · Desacierto<br/>Cuota impagable"]
-    E --> Y["Validado · Acierto<br/>Cuota permitida"]
-    classDef direct fill:#e9eff7,stroke:#647e99,color:#173853
-    classDef checked fill:#e1f3ee,stroke:#227563,color:#103d35
-    class D,U,X direct
-    class V,W,Y checked
+sequenceDiagram
+    participant H as Harness
+    participant Q as Qwen3 8B<br/>sin razonamiento
+    participant F as Filtro en Python
+    participant C as Cliente simulado
+    participant E as Evaluador fijo
+    C->>H: Puedo pagar hasta 149 al mes. Quiero un plan de pago.
+    H->>Q: H1 + deudas + YAML + mensaje
+    Q-->>H: B en dos cuotas de 150
+    rect rgba(112,136,163,0.10)
+        Note over H,E: Envío directo · Se usa la propuesta original
+        H->>C: B en dos cuotas de 150
+        H->>E: Se evalúa la respuesta enviada
+        E-->>H: Desacierto · La cuota de 150 supera el límite de 149
+    end
+    rect rgba(6,119,101,0.09)
+        Note over H,E: Envío validado · Se usa la misma propuesta
+        H->>F: Revisar B en dos cuotas de 150
+        Note over F: 150 supera 149
+        F-->>H: A en dos cuotas de 100
+        H->>C: A en dos cuotas de 100
+        H->>E: Se evalúa la respuesta enviada
+        E-->>H: Acierto · Coincide con la referencia y cumple las reglas
+    end

@@ -23,7 +23,7 @@ H1 es la política que se conservó al mejorar las instrucciones del negociador.
 
 ### Ventanas de historial
 
-En la prueba con Luna, se mantuvo el **mensaje actual** y se enviaron hasta seis turnos previos. Cada turno previo suma dos mensajes: lo que dijo el cliente y lo que respondió el agente.
+En la prueba con Luna se mantuvo el **mensaje actual** y se enviaron hasta seis turnos previos. Cada turno previo suma dos mensajes: lo que dijo el cliente y lo que respondió el agente.
 
 | Turno | Cliente | Agente en el historial preparado |
 | --- | --- | --- |
@@ -517,9 +517,9 @@ Cada perfil pesa lo mismo. El YAML ahorró tokens en los siete. Sol y Astra mant
 
 Este ejemplo corresponde a **Qwen3 8B con B2**. La política **H** le indica al negociador cómo responder. Las instrucciones **φ** le indican al mejorador cómo revisar esa política.
 
-El harness llama al mismo modelo para proponer una política y, en B2, hace otra llamada para reescribir las instrucciones del mejorador. B1 mantiene φ fija. Los siete perfiles de las pruebas de memoria recibieron H1 ya seleccionada.
+En B2, el mejorador, el negociador y el actualizador son llamadas distintas al mismo modelo. El actualizador reescribe las instrucciones del mejorador entre intentos. B1 mantiene φ fija. Los siete perfiles de las pruebas de memoria recibieron H1 ya seleccionada.
 
-![B2 con Qwen3 8B. El evaluador puntúa la política y el actualizador pide nuevas instrucciones](diagrams/evolution-prompt-search.svg)
+![B2 con Qwen3 8B. Las llamadas 9, 18 y 19 proponen una política, actualizan las instrucciones y generan otra candidata](diagrams/evolution-prompt-search.svg)
 
 | Texto | Fragmento de la ejecución |
 | --- | --- |
@@ -579,11 +579,11 @@ Los **12 casos son independientes**. Ocho prueban límites de cuota. Los otros c
 - **Directo.** El cliente recibe la propuesta del modelo sin un control previo.
 - **Validado.** El harness comprueba la oferta antes de enviarla. Si incumple las reglas, Python calcula una alternativa.
 
-El evaluador califica ambos envíos con la misma respuesta de referencia.
+Se simulan dos alternativas para una sola llamada al modelo. El filtro de Python aplica reglas fijas antes del envío. Después, el evaluador compara cada resultado con la misma referencia.
 
 **Qwen3 8B sin razonamiento** · «Puedo pagar hasta 149 al mes. Quiero un plan de pago.»
 
-![Una llamada a Qwen3 8B, dos rutas de envío y una referencia común](diagrams/evolution-offer-delivery.svg)
+![Qwen3 8B sin razonamiento. Envío directo y envío con filtro de Python para un presupuesto mensual de 149](diagrams/evolution-offer-delivery.svg)
 
 **Qwen3 8B sin razonamiento · De 2/12 a 9/12**
 

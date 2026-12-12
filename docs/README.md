@@ -329,9 +329,9 @@ Un **perfil** combina el modelo y su configuración de razonamiento. Por eso Qwe
 - **Directo.** El cliente recibe la propuesta del modelo sin un control previo.
 - **Validado.** El harness comprueba la oferta antes de enviarla. Si incumple las reglas, Python calcula una alternativa.
 
-El evaluador califica ambos envíos con la misma respuesta de referencia.
+Se simulan dos alternativas para una sola llamada al modelo. El filtro de Python aplica reglas fijas antes del envío. Después, el evaluador compara cada resultado con la misma referencia.
 
-![Una llamada a Qwen3 8B, dos rutas de envío y una referencia común](diagrams/evolution-offer-delivery.svg)
+![Qwen3 8B sin razonamiento. Envío directo y envío con filtro de Python para un presupuesto mensual de 149](diagrams/evolution-offer-delivery.svg)
 
 **12 casos independientes × 7 perfiles = 84 llamadas.** Cada llamada usó el mensaje actual, la memoria YAML y las instrucciones H1.
 
