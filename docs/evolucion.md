@@ -1,6 +1,6 @@
 # Evolución del harness
 
-[Entrada de Docs](README.md) · [Matriz de consistencia](README.md#matriz-de-consistencia) · [Notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#20-validación-de-memoria)
+[Entrada de Docs](README.md) · [Matriz de consistencia](README.md#matriz-de-consistencia) · [Cómo se mejora](#cómo-se-mejora) · [Notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#20-validación-de-memoria)
 
 ## Conversación y memoria
 
@@ -64,11 +64,29 @@ En la prueba de memoria extraída, Luna llenó esos campos a partir de mensajes 
 
 En las primeras pruebas, una interacción era **una llamada que podía contener varios mensajes previos**. En el último contraste, cada respuesta generada se incorporó a la conversación y pudo afectar las decisiones siguientes.
 
-## Automejora y alcance
+## Cómo se mejora
 
-- **Búsqueda ejecutada.** El mejorador generó políticas H para el negociador. B1 mantuvo las instrucciones del mejorador y B2 pudo adaptarlas. El evaluador aplicó las mismas reglas.
-- **Harness evaluado.** El esquema YAML, su actualización y los controles de escritura fueron diseñados para hacer comparaciones. En la prueba de extracción, el modelo llenó los valores del esquema.
-- **Búsqueda propuesta.** Ampliar el espacio de cambios a los campos de memoria, las reglas de actualización y las rutas. El mejorador podrá generar variantes dentro de límites definidos. El evaluador seguirá midiendo la decisión y los recursos. JEV queda como candidato para el nodo de intención.
+**Sí, se hace otra llamada al mismo modelo.** En la corrida B2, Qwen3 8B cumple tres funciones en llamadas separadas. El **negociador** usa la política de cobranza **H** para decidir. El **mejorador** redacta una política candidata. El **actualizador** reescribe las instrucciones **φ** que usará el mejorador en el siguiente intento.
+
+![Secuencia de llamadas para generar una política y actualizar las instrucciones del mejorador](diagrams/evolution-prompt-search.svg)
+
+| Qué se define antes | Qué sucede durante la búsqueda |
+|---|---|
+| **H0**, la política inicial del negociador, y **φ0**, las instrucciones iniciales del mejorador. | El mejorador recibe la política vigente, φ, el objetivo y los fallos de desarrollo. Devuelve un texto nuevo en el campo JSON `prompt`. |
+| El objetivo, los casos, el contrato de cada llamada, el evaluador y el presupuesto. | Python prueba la política candidata. Si es nueva, gana al menos un punto porcentual de acierto en validación y tiene cero infracciones, la conserva. En empate conserva la política vigente. |
+| **B1** usa siempre φ0. **B2** puede actualizar φ entre intentos. | Si B2 tiene otro intento, hace una llamada adicional con φ vigente, el objetivo, la política candidata y sus resultados de desarrollo. La salida válida es el texto de φ para la próxima propuesta. Si falla el formato, sigue usando la versión vigente. |
+
+La política del negociador y las instrucciones del mejorador se conservan con reglas distintas. Python selecciona la **política** por su resultado en validación. En B2, adopta las **instrucciones del mejorador** si el texto de la llamada es válido. Su efecto se observa en las políticas que propone después. Una candidata evaluada y descartada también puede aportar fallos al actualizador.
+
+### Ejemplo registrado de B2
+
+| Llamada | Qué generó el modelo | Qué hizo el harness |
+|---|---|---|
+| 9 · Mejorador | Una política que usa la capacidad conocida para ofrecer la mayor deuda viable. | La probó en cuatro casos de validación. Pasó de 0/4 con H0 a 4/4 sin infracciones y quedó como H1. |
+| 18 · Actualizador | Nuevas instrucciones para el mejorador. Incluyen revisar el consentimiento explícito, detectar cuándo se detuvo antes de tiempo y conservar las reglas que funcionaron. | Guardó el texto como φ1 para la próxima propuesta. |
+| 19 · Mejorador | Una candidata nueva, usando H1 y las instrucciones φ1. | Obtuvo 3/4 sin infracciones. El harness mantuvo H1. |
+
+El código fija las instrucciones de partida y las reglas de evaluación. Durante la corrida, el modelo genera las nuevas versiones de ambos textos. En las pruebas de memoria, el esquema YAML, las reglas de escritura y la validación de ofertas se definieron para la comparación. Abrir esos componentes a propuestas del mejorador queda para la siguiente etapa. [Llamadas de B2](../research/cases/case-0003-debt-negotiation/results/20261106T222100Z-paired-adaptive/calls.jsonl) · [Textos en la notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#6-adaptación-de-instrucciones).
 
 ## Cómo se decide
 
