@@ -11,9 +11,10 @@ flowchart LR
     C --> D["YAML inicial<br/>Extraer el estado"]
     D --> E["YAML persistente<br/>Guardar cambios por turno"]
     E --> F["Validación previa<br/>Comprobar antes de guardar"]
-    F -. etapa propuesta .-> G["Espacio de búsqueda<br/>Memoria y rutas"]
+    F --> V["Validación de envío<br/>Comprobar antes de responder"]
+    V -. etapa propuesta .-> G["Espacio de búsqueda<br/>Memoria y rutas"]
     classDef measured fill:#e5f2ed,stroke:#317361,color:#133a30
-    class E,F measured
+    class E,F,V measured
 ```
 
 | Etapa | Qué recibió el agente | Qué se observó |
@@ -101,3 +102,25 @@ flowchart LR
 - **Corridas.** Doce turnos sintéticos nuevos con Luna y Qwen3 8B sin razonamiento, con H1 fija. Incluyen límites de cuota, reducciones de capacidad, retiro de presupuesto y petición de cierre. Cada perfil genera una propuesta por caso. Esa misma propuesta y el mismo estado inicial se procesan con envío directo y envío validado para aislar el efecto del control. El conocimiento de la decisión esperada se usa solo para evaluar.
 - **Indicadores.** Aciertos e infracciones de la respuesta enviada, ofertas bloqueadas, tokens y latencia por turno. Los dos flujos comparten los tokens y el tiempo de generación. Se mide aparte el procesamiento de cada variante, incluida la escritura de memoria. El control es local y no hace una segunda llamada.
 - **Límites.** Hasta 24 llamadas, con 2.048 tokens de salida por llamada y 10 minutos por perfil. Luna usa razonamiento bajo y un máximo reservado de US$0,02. Qwen usa el perfil local de H1, con semilla 82.000 más la posición del caso. Sin reintentos.
+
+### Resultado observado
+
+En la reproducción del fallo, el cliente tiene capacidad de **175 por mes**. El flujo directo envía la oferta de C en dos cuotas de **300** y la guarda en el YAML. El validado emite la oferta de B en dos cuotas de **150**. Como era la oferta vigente, el YAML conserva B.
+
+| Modelo | Envío | Aciertos | Infracciones | Ofertas corregidas | Tokens promedio | Latencia mediana |
+|---|---|---:|---:|---:|---:|---:|
+| GPT‑6 Luna | Directo | 12/12 | 0/12 | 0 | 668,4 | 1,435 s |
+| GPT‑6 Luna | Validado | 12/12 | 0/12 | 0 | 668,4 | 1,435 s |
+| Qwen3 8B sin razonamiento | Directo | 2/12 | 7/12 | 0 | 688,8 | 1,048 s |
+| Qwen3 8B sin razonamiento | Validado | 9/12 | 0/12 | 7 | 688,8 | 1,048 s |
+
+Gasto estimado de las 12 llamadas de Luna **US$0,0012**. Se incluyen todas las llamadas, una por caso y modelo.
+
+- **GPT‑6 Luna**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/report.json).
+- **Qwen3 8B sin razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/report.json).
+
+En Qwen3 8B, seis ofertas superaban la capacidad y una tenía una cuota mal calculada. El control corrigió las siete. Quedaron tres desaciertos sin infracción. En dos casos el modelo preguntó por una capacidad que ya conocía. En el otro ofreció una deuda menor que también era viable. Luna acertó desde la propuesta inicial en los doce casos.
+
+Al usar la misma propuesta en ambas variantes, los tokens son idénticos. La mediana del procesamiento local quedó por debajo de 0,3 ms en los cuatro grupos. Las medianas de latencia total coincidieron al redondear a milisegundos. El resultado corresponde a una pasada por modelo con doce casos de cobranzas simuladas.
+
+[Ejemplo ejecutado en la notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#21-validación-de-ofertas).
