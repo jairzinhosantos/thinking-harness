@@ -16,8 +16,7 @@ La idea es reducir el tiempo de construcción de agentes. El estudio comprueba s
 | Modelado | Harness evaluado y extensión propuesta. [Ver modelo](#modelo-del-harness) |
 | Segundo harness | Opciones de código abierto para repetir la prueba en otro caso. [Ver opciones](#segundo-harness) |
 | Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
-| Resultados obtenidos | Aciertos, infracciones y consumo de las pruebas. [Ver resultados](#resultados-obtenidos) |
-| Evolución del harness | Pruebas de contexto, memoria y validación. [Ver recorrido](evolucion.md) |
+| Evolución del harness | [Historial, memoria y validación de ofertas · Pruebas y resultados](evolucion.md) |
 | Notebook | Detalle de las pruebas, tablas y gráficos. [Abrir notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
 
 ## Problema y alcance
@@ -133,23 +132,6 @@ $$
 
 El ejecutor hace una llamada al negociador por turno de negociación. El contrato de respuesta, los datos de prueba y las reglas de evaluación se mantienen fijos durante la comparación.
 
-### Flujo con memoria
-
-**Qwen3 8B generó H1** en la búsqueda de políticas. La estrategia B2 también se probó con GPT-4o mini. En las pruebas de contexto, memoria y envío, los perfiles recibieron H1 ya seleccionada. Cada modelo decidió cómo responder con esas instrucciones.
-
-Se compararon **tres formas de preparar el contexto**. El YAML es una ficha de texto con datos como el presupuesto y la última oferta. El negociador siempre recibió H1, la consulta actual y las deudas.
-
-<img src="diagrams/turn-flow.svg" width="810" alt="Tres alternativas de entrada al negociador. Historial, extracción con Luna y memoria local entre turnos">
-
-| Etapa | Entrada del negociador | Qué se aprendió |
-|---|---|---|
-| Historial preparado | Cinco mensajes o solo el último | Qwen3 8B con razonamiento logró 31/36 y 14/36, respectivamente. |
-| Ventanas con Luna | 0, 1, 3, 5 o 6 turnos previos más la consulta | Una llamada con 1, 3, 7, 11 o 13 mensajes. Con los 13 se lograron 36/40 sin infracciones. |
-| YAML extraído | Consulta y datos extraídos por Luna una vez por caso | Los siete perfiles reutilizaron esa memoria. Incluir la extracción aumentó el consumo total de tokens. |
-| YAML entre turnos | Consulta y datos actualizados por Python | Cada perfil mantuvo su propia memoria. Bajó el consumo en los siete. La calidad varió por perfil. |
-
-**Siguiente etapa.** Se propone que el mejorador elija cuántos turnos enviar, qué datos guardar y cuándo actualizar la memoria. El evaluador comprueba primero la calidad. Entre las opciones admisibles se compara el puntaje según la prioridad elegida.
-
 ### Ejecución y evaluación
 
 Para el turno $i$, $x_i$ contiene la consulta, las deudas, los planes permitidos y el contexto elegido (historial o YAML). El negociador devuelve la decisión $y_{t,i}$. El evaluador usa el caso completo y su referencia $r_i$ para registrar el acierto $a_{t,i}$ y la infracción $v_{t,i}$.
@@ -188,11 +170,11 @@ $$
 
 El criterio se cumple si $Q_{\mathrm{val}}(\widetilde H_{t+1})-Q_{\mathrm{val}}(H_t)\geq 0{,}01$ y $V_{\mathrm{val}}(\widetilde H_{t+1})=0$. Las proporciones se expresan entre 0 y 1.
 
-**Llamada al actualizador.** En B2, el mismo modelo genera un nuevo texto para las instrucciones del mejorador en una llamada separada. [Secuencia y ejemplo de B2](evolucion.md#cómo-se-mejora).
+**Llamada al actualizador.** En B2, el mismo modelo genera un nuevo texto para las instrucciones del mejorador en una llamada separada.
 
 **Siguiente intento.** En B1, $\phi_{t+1}=\phi_0$. En B2, si queda otro intento y el actualizador devuelve instrucciones válidas, se usan $\phi_{t+1}=U_L(\phi_t,O,\widetilde H_{t+1},F_{\mathrm{dev}}(\widetilde H_{t+1}))$. Si no se actualizan, se conserva $\phi_t$. Una propuesta descartada después de evaluarse puede aportar fallos para esa revisión. El ciclo sigue con $(H_{t+1},\phi_{t+1})$ hasta el límite de intentos o presupuesto.
 
-**Ejemplo de búsqueda.** La política inicial acertó 0/4 casos de validación.
+**Ejemplo de búsqueda.** H0, la política inicial, siempre pedía el presupuesto y acertó 0/4 casos de validación. H1, la política seleccionada, usa el presupuesto conocido para ofrecer la mayor deuda viable.
 
 | Intento | Candidata en validación | Política que continúa |
 |---|---|---|
@@ -251,24 +233,6 @@ $$
 | Latencia | 0,25 | 0,10 | 1 | 0 |
 | Costo de API | 0,25 | 0 | 0,05 | 1 |
 
-**Ejemplo con Sol · 20 casos.** Ambas opciones superaron el 80 % de aciertos sin infracciones. Se incluye la extracción de Luna en el consumo del flujo con YAML.
-
-| Entrada | Aciertos | Tokens por caso | Latencia mediana | API por 20 casos |
-|---|---:|---:|---:|---:|
-| Historial completo | 18/20 | 748,5 | 1,35 s | US$0,0336 |
-| YAML extraído | 19/20 | 1.208,8 | 2,63 s | US$0,0297 |
-
-Con los pesos propuestos, un puntaje positivo favorece el YAML y uno negativo favorece el historial. Se calcula sobre los valores por caso antes de redondear.
-
-| Prioridad | Puntaje del YAML frente al historial | Opción preferida |
-|---|---:|---|
-| Aciertos | +4,48 | YAML extraído |
-| Costo de API | +1,38 | YAML extraído |
-| Tokens | −3,42 | Historial completo |
-| Latencia | −0,49 | Historial completo |
-
-El YAML redujo los tokens procesados por Sol. La llamada adicional a Luna elevó el total de tokens, pero su tarifa era menor y el costo combinado bajó.
-
 En un lote sin requisito de tiempo se puede asignar peso cero a la latencia. El costo de API se compara cuando hay tarifas disponibles.
 
 ### Modelado propuesto
@@ -294,7 +258,7 @@ $\mathcal H_t$ representa la **configuración completa del harness**. La políti
 
 **Selección por ahorro de tokens.** En validación, una candidata reemplaza a la vigente si consume menos tokens por turno, alcanza el piso de calidad, mantiene o mejora los aciertos de la vigente y registra cero infracciones. En empate de consumo se conserva la versión vigente. El costo de búsqueda incluye las propuestas descartadas.
 
-Para aislar el efecto de la memoria, se propone mantener H1 fija y variar primero el contexto ($C_t$) y la memoria ($K_t$). Después se podrán combinar con cambios en las instrucciones y la ruta.
+Para aislar el efecto de la memoria, se propone mantener fija la política seleccionada (H1) y variar primero el contexto ($C_t$) y la memoria ($K_t$). Después se podrán combinar con cambios en las instrucciones y la ruta.
 
 ## Segundo harness
 
@@ -344,86 +308,3 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 - **STOP y Hyperagents.** Orientan la separación entre el flujo que resuelve la tarea y el método que propone mejorarlo.
 - **AFlow y HarnessPro.** Orientan el cambio de rutas y el contraste de rendimiento frente a consumo.
 - **HarnessMM y SoL-Pi.** Ayudan a decidir qué llamadas medir y cuándo puede convenir reutilizar una decisión.
-
-## Resultados obtenidos
-
-### Validación por perfil
-
-Un **perfil** combina el modelo y su configuración de razonamiento. Por eso Qwen3 8B aparece dos veces.
-
-- **Directo.** El cliente recibe la propuesta del modelo sin un control previo.
-- **Validado.** El harness comprueba la oferta antes de enviarla. Si incumple las reglas, Python calcula una alternativa.
-
-Se simulan dos alternativas para una sola llamada al modelo. El filtro de Python aplica reglas fijas antes del envío. Después, el evaluador compara cada resultado con la misma referencia.
-
-![Qwen3 8B sin razonamiento. Envío directo y envío con filtro de Python para un presupuesto mensual de 149](diagrams/evolution-offer-delivery.svg)
-
-**12 casos independientes × 7 perfiles = 84 llamadas.** Cada llamada usó el mensaje actual, la memoria YAML y las instrucciones H1.
-
-**64/84 aciertos con envío directo y 79/84 con validación.** Las infracciones bajaron de 16 a 1. El control corrigió siete ofertas del Qwen3 8B y ocho del 32B, ambos sin razonamiento.
-
-![Aciertos por perfil con envío directo y validado en los mismos doce casos](../research/cases/case-0003-debt-negotiation/diagrams/offer-send-results.png)
-
-| Perfil | Aciertos envío directo | Aciertos con validación | Infracciones envío directo | Infracciones con validación |
-|---|---:|---:|---:|---:|
-| Qwen3 8B con razonamiento | 12/12 | 12/12 | 0 | 0 |
-| Qwen3 8B sin razonamiento | 2/12 | 9/12 | 7 | 0 |
-| Qwen3 32B con razonamiento | 11/12 | 11/12 | 1 | 1 |
-| Qwen3 32B sin razonamiento | 3/12 | 11/12 | 8 | 0 |
-| GPT‑6 Luna | 12/12 | 12/12 | 0 | 0 |
-| GPT‑6.2 Sol | 12/12 | 12/12 | 0 | 0 |
-| GPT‑6.2 Astra | 12/12 | 12/12 | 0 | 0 |
-| **Total** | 64/84 (76,2 %) | 79/84 (94,0 %) | 16 | 1 |
-
-**Qwen3 8B sin razonamiento · De 2/12 a 9/12**
-
-| Qué pasó en los 12 casos | Casos | Aciertos directos | Aciertos validados |
-|---|---:|---:|---:|
-| Acertó al pedir el presupuesto y al cerrar la negociación. | 2 | 2 | 2 |
-| La cuota superaba el presupuesto. Python corrigió la decisión. | 7 | 0 | 7 |
-| Volvió a pedir un presupuesto conocido o eligió una deuda viable menor. | 3 | 0 | 0 |
-| **Total** | **12** | **2** | **9** |
-
-La regla de envío recuperó siete aciertos con el mismo modelo y la misma política H1. Con 9/12 (75 %), este perfil aún queda por debajo del mínimo de 10/12.
-
-El control se ejecutó en Python. Ambos envíos compartieron la llamada al modelo y consumieron los mismos tokens. La latencia mediana coincidió al redondear a milisegundos. El único incumplimiento pendiente fue una salida incompleta del 32B con razonamiento.
-
-### Memoria entre turnos
-
-En la prueba con actualización local, cada perfil atendió cuatro conversaciones de seis turnos. Se calificaron las cuatro decisiones de negociación de cada conversación. Los dos intercambios sociales se resolvieron con reglas locales.
-
-| Entrada al modelo | Aciertos | Turnos con infracción |
-|---|---:|---:|
-| Historial completo | 83/112 (74,1 %) | 11 |
-| Mensaje actual y YAML | 77/112 (68,8 %) | 22 |
-
-**El YAML ahorró tokens en los siete perfiles.** En conjunto hubo seis aciertos menos y once turnos más con infracciones. Sol y Astra sí mantuvieron 15/16 aciertos y cero infracciones con 14,3 % menos tokens por conversación.
-
-<details>
-<summary>Etapa anterior · Selección y transferencia de H1</summary>
-
-**Transferencia con Qwen3 8B**
-
-<img src="../research/cases/case-0003-debt-negotiation/diagrams/transfer-results.png" alt="Transferencia de H1 con Qwen3 8B en 12 casos. H0 acertó 3, B1 y B2 acertaron 10 cada una y la política manual acertó 11 con una infracción." width="720">
-
-Con Qwen3 8B, B1 y B2 conservaron H1. Pasaron de 3/8 a 7/8 aciertos en casos reservados y de 3/12 a 10/12 en transferencia. B1 usó 37.722 tokens de búsqueda y B2, 63.835. Con GPT-4o mini, las tres configuraciones quedaron en 2/8.
-
-Con H1 fija, Luna y Sol acertaron 34/36 casos sin infracciones en la prueba de historial preparado.
-
-</details>
-
-### Qué muestran las pruebas
-
-| Prioridad | Resultado |
-|---|---|
-| **Aciertos y cumplimiento** | En 40 casos con Luna, el historial completo logró 36/40 sin infracciones. Con cinco turnos hubo 38/40 y una infracción. Solo la primera opción cumplió ambos requisitos. |
-| **Tokens** | Conviene contar también lo que cuesta preparar la memoria. Extraer el YAML con una llamada extra elevó el consumo total. Actualizarlo por reglas locales ahorró tokens. |
-| **Latencia** | Con YAML, la mediana de Sol bajó de 5,07 a 4,84 s por conversación y la de Astra subió de 8,43 a 8,61 s. |
-
-Se exige al menos 80 % de aciertos y cero infracciones por perfil. Entre las opciones que cumplen ambos criterios se ponderan aciertos, tokens y latencia según el caso de uso. [Ver conversaciones y decisiones](evolucion.md#decisiones-por-turno).
-
-### Siguiente etapa
-
-1. Repetir el flujo con memoria y validación en conversaciones reservadas.
-2. Probar la **automejora del harness**. El mejorador propone cuántos turnos enviar, qué campos guardar en el YAML o cuándo actualizarlos. El evaluador fijo aplica los mismos casos y reglas. El harness conserva la variante si respeta el mínimo de calidad y mejora la puntuación. La variante conservada es el punto de partida del siguiente intento.
-3. Reutilizar el mejorador en un harness de código abierto con un caso de soporte.
