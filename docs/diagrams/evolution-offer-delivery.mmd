@@ -2,34 +2,34 @@
 config:
   sequence:
     mirrorActors: false
-    actorMargin: 42
+    actorMargin: 50
     messageMargin: 17
-    noteMargin: 8
+    noteMargin: 6
     boxMargin: 5
     wrap: true
     wrapPadding: 6
 ---
 sequenceDiagram
+    actor C as Cliente
     participant H as Harness
     participant Q as Qwen3 8B<br/>sin razonamiento
     participant F as Filtro en Python
-    participant C as Cliente simulado
     participant E as Evaluador fijo
-    C->>H: Puedo pagar hasta 149 al mes. Quiero un plan de pago.
+    C->>H: Puedo pagar hasta 149 al mes
     H->>Q: H1 + deudas + YAML + mensaje
     Q-->>H: B en dos cuotas de 150
     rect rgba(112,136,163,0.10)
-        Note over H,E: Envío directo · Se usa la propuesta original
-        H->>C: B en dos cuotas de 150
-        H->>E: Se evalúa la respuesta enviada
+        Note over C,E: Envío directo · Se usa la propuesta original
+        H-->>C: B en dos cuotas de 150
+        H->>E: Evaluar la respuesta enviada
         E-->>H: Desacierto · La cuota de 150 supera el límite de 149
     end
     rect rgba(6,119,101,0.09)
-        Note over H,E: Envío validado · Se usa la misma propuesta
+        Note over C,E: Envío validado · Se revisa la misma propuesta
         H->>F: Revisar B en dos cuotas de 150
         Note over F: 150 supera 149
         F-->>H: A en dos cuotas de 100
-        H->>C: A en dos cuotas de 100
-        H->>E: Se evalúa la respuesta enviada
+        H-->>C: A en dos cuotas de 100
+        H->>E: Evaluar la respuesta enviada
         E-->>H: Acierto · Coincide con la referencia y cumple las reglas
     end

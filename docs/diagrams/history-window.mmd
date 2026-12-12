@@ -1,0 +1,28 @@
+---
+config:
+  sequence:
+    mirrorActors: false
+    actorMargin: 50
+    messageMargin: 17
+    noteMargin: 6
+    boxMargin: 5
+    wrap: true
+    wrapPadding: 6
+---
+sequenceDiagram
+    actor C as Cliente
+    participant H as Harness
+    participant L as Luna
+    participant E as Evaluador fijo
+    Note over H,L: Turnos 2 y 3 del guion
+    C->>H: Puedo pagar 150 al mes
+    H-->>C: Presupuesto registrado
+    C->>H: ¿La cuota sería mensual?
+    H-->>C: Sí, se paga cada mes
+    Note over C,H: Turnos 4 a 6 · Aún sin oferta
+    C->>H: ¿Qué propuesta me corresponde?
+    H->>L: 6 turnos previos + consulta
+    L-->>H: Ofrecer B en 2 pagos
+    H-->>C: Dos cuotas de 150
+    H->>E: Comparar con la referencia
+    E-->>H: Acierto · B cuesta 300 y cada cuota cabe en el presupuesto
