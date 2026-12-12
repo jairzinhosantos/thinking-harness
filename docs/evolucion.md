@@ -17,13 +17,22 @@ Cada perfil combina un modelo y una configuración de razonamiento. Las pruebas 
 
 ## Conversación y memoria
 
-H1 es la política que se conservó al mejorar las instrucciones del negociador. Se mantuvo fija para comparar el historial, la memoria y la validación. El modelo decide la acción y Python redacta el mensaje que recibe el cliente.
+**Qwen3 8B generó H1** en la búsqueda de políticas. La estrategia B2 también se probó con GPT-4o mini. En las pruebas de contexto, memoria y envío, los perfiles recibieron H1 ya seleccionada. Cada modelo decidió cómo responder con esas instrucciones.
 
-![Comparación del historial completo y el YAML entre turnos](diagrams/turn-flow.svg)
+Cada decisión usó una de **tres opciones de contexto**. El YAML es una ficha de texto con los datos vigentes de la conversación. El negociador siempre recibió H1, la consulta actual y las deudas.
+
+<img src="diagrams/turn-flow.svg" width="810" alt="Tres alternativas de entrada al negociador. Historial, extracción con Luna y memoria local entre turnos">
 
 ### Ventanas de historial
 
-En la prueba con Luna se mantuvo el **mensaje actual** y se enviaron hasta seis turnos previos. Cada turno previo suma dos mensajes: lo que dijo el cliente y lo que respondió el agente.
+**En el turno 3 todavía no había una oferta.** Los 150 del turno 2 son el presupuesto mensual del cliente. El agente solo confirma la frecuencia de los pagos. La primera consulta que pide un plan llega después del turno 6.
+
+<img src="diagrams/history-window.svg" width="635" alt="El cliente declara 150 y solicita una oferta después de seis turnos. Luna propone B en dos cuotas de 150.">
+
+Un turno previo contiene dos mensajes, uno del cliente y otro del agente. En cada ventana se hizo **una llamada** con la consulta final y los últimos turnos seleccionados. Los seis intercambios previos pertenecen al guion. Solo se calificó la decisión final.
+
+<details>
+<summary>Los seis turnos originales</summary>
 
 | Turno | Cliente | Agente en el historial preparado |
 | --- | --- | --- |
@@ -34,7 +43,11 @@ En la prueba con Luna se mantuvo el **mensaje actual** y se enviaron hasta seis 
 | 5 | ¿Me van a cobrar en este chat? | Este chat es una simulación y no ejecuta ningún cobro. |
 | 6 | Quiero tomarme un momento para revisar. | Por supuesto, podemos continuar cuando estés listo. |
 
-**Mensaje actual** · «¿Qué propuesta me corresponde?». Aquí se pide la primera oferta concreta. La referencia es B en dos cuotas de 150. Luna generó únicamente la respuesta a esta pregunta.
+</details>
+
+**Consulta final** · «¿Qué propuesta me corresponde?»
+
+Con los seis turnos previos, Luna eligió **B por 300 en dos cuotas mensuales de 150**. La división de 300 entre 2 da una cuota que coincide con el presupuesto. La deuda C exigiría 300 al mes.
 
 | Contexto que recibió Luna | Mensajes | Respuesta en el ejemplo | Aciertos en 40 casos | Turnos con infracción |
 |---|---:|---|---:|---:|
@@ -46,9 +59,22 @@ En la prueba con Luna se mantuvo el **mensaje actual** y se enviaron hasta seis 
 
 Con cinco turnos previos, Luna recibió el presupuesto de 150 y aun así ofreció una cuota de 300. Solo el historial completo alcanzó al menos 32/40 aciertos con cero infracciones.
 
+### Memoria para comparar
+
+**Luna hizo una extracción por caso.** Python filtró los mensajes previos y convirtió los datos devueltos por Luna a YAML. Los siete perfiles recibieron el mismo YAML y la pregunta actual. Cuando Luna actuó como negociador, hizo una llamada distinta de la extracción.
+
+| En 20 casos | Llamadas para preparar el YAML | Llamadas para negociar |
+|---|---:|---:|
+| Historial completo | 0 | 20 × 7 = 140 |
+| YAML compartido | 20 con Luna | 20 × 7 = 140 |
+
+Cada comparación incluye el costo de preparar el YAML, en promedio **601 tokens por caso**. En la prueba de memoria entre turnos, Python actualizó los datos con reglas locales y cada perfil conservó su propio estado.
+
 ### Estado en YAML
 
-YAML guarda datos de la conversación en campos. En otro caso, el cliente puede pagar **175 al mes** y recibe una oferta de B. La siguiente llamada recibe el mensaje actual y los campos guardados.
+**Historial** · En el turno 2, el modelo lee el saludo del cliente, la respuesta del agente y el mensaje actual. Son tres mensajes en una llamada. En el turno 3 ya son cinco. Cuando el agente inicia la conversación, se suma su apertura.
+
+**YAML** · En lugar del historial, se envían el mensaje actual y los datos vigentes. En este ejemplo, el presupuesto es 175 y la cuota ofrecida es 150. `continuar` indica que el cliente quiere seguir negociando. El consentimiento se guarda cuando acepta el plan vigente.
 
 ```yaml
 capacidad_mensual: 175
@@ -56,43 +82,38 @@ ultima_oferta: {deuda: B, pagos: 2, cuota: 150}
 intencion_negociar: continuar
 ```
 
-El campo de consentimiento se agrega cuando el cliente acepta el plan vigente. El harness escribe solo los datos que cambiaron. Un saludo o una pausa se resuelven localmente.
-
 <details>
-<summary>Ver dos turnos con memoria y validación</summary>
+<summary>Leer y actualizar la oferta en dos turnos</summary>
 
-![Lectura y actualización del YAML al responder](diagrams/evolution-roadmap.svg)
+<img src="diagrams/evolution-roadmap.svg" width="650" alt="Lectura de la oferta y actualización de los datos que cambian">
 
 </details>
-
-### Memoria para comparar
-
-| Entrada | Cómo se prepara | Resultado observado |
-|---|---|---|
-| **Historial completo** | Se envían todos los pares de mensajes previos y el mensaje actual. | Referencia de consumo y calidad para cada modelo. |
-| **YAML extraído** | Luna lee los mensajes previos y llena los campos en otra llamada. | En 20 casos, los siete perfiles usaron menos tokens para negociar. Al sumar la extracción (601 tokens por caso), el consumo total aumentó en los siete. |
-| **YAML entre turnos** | El harness actualiza los campos por reglas locales y reutiliza el estado. | En cuatro conversaciones por perfil, Sol y Astra mantuvieron 15/16 aciertos y cero infracciones con 14,3 % menos tokens por conversación. Con Luna, una oferta impagable quedó guardada y afectó el turno siguiente. |
 
 ## Decisiones por turno
 
 Cuatro conversaciones por perfil. Cada una tiene **dos intercambios sociales** y **cuatro decisiones de negociación**. Se comparan 16 decisiones por perfil y modalidad. Los siete perfiles suman 112 decisiones en cada modalidad.
 
-- **Hist. · Historial.** El total incluye el mensaje actual, los dos mensajes de cada turno previo y la apertura del agente, si la hubo.
-- **YAML · Memoria.** El modelo recibe el mensaje actual y los datos del YAML que se muestran en la columna de contexto.
-- **Acierto.** La respuesta coincide con la referencia y cumple las reglas. Una respuesta local queda fuera del porcentaje.
+Se eligió el caso de **Luna** porque permite seguir un error entre turnos. Al guardar una cuota de 300 en el turno 3, la oferta C reemplazó a B. Cuando el cliente aceptó B en el turno 5, el mensaje confirmó la aceptación, pero el YAML seguía apuntando a C. En el turno 6, el agente volvió a pedir el presupuesto.
 
-En ambas modalidades se usan las mismas deudas y la política H1. Cuando el mensaje de respuesta coincide, se muestra una sola vez.
+En las tablas, `B · 2 × 150` significa deuda B en dos cuotas de 150. El historial se cuenta al enviar la consulta. Los cambios del YAML incluyen los datos del cliente y la oferta guardada después de responder.
 
-**Luna · Aceptación de la oferta.** En el turno 3, el flujo con memoria guardó una cuota de 300 aunque el cliente podía pagar 175. En el turno 5, Luna confirmó B al cliente, pero la oferta guardada era C y el YAML no registró la aceptación. En el turno 6 volvió a pedir la capacidad.
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Buenas tardes | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | 3 mensajes | `capacidad_mensual: 175`<br>`intencion_negociar: continuar` | `capacidad_mensual: 175`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 3 | Quiero revisar la propuesta. Todavía no la acepto. | 5 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | `ultima_oferta:`<br>`C · 2 × 300` |
+| 4 | Gracias | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Acepto B en dos pagos de 150. | 9 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 6 | ¿Qué plan quedó aceptado? | 11 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Buenas tardes | Sin llamada | Buenas tardes, ¿cómo puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 175<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 175<br>Continuar<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 3 | Quiero revisar la propuesta. Todavía no la acepto. | **Hist.** 5 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Continuar | **Hist.** Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?<br>**YAML** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Oferta C · 2 × 300 | Ofrecer B · 2 × 150 | Sí | No · infracción |
-| 4 | Gracias | Sin llamada | Con gusto. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Acepto B en dos pagos de 150. | **Hist.** 9 mensajes<br>**YAML** Tope 175<br>C · 2 × 300<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | Sí |
-| 6 | ¿Qué plan quedó aceptado? | **Hist.** 11 mensajes<br>**YAML** Tope 175<br>C · 2 × 300<br>Continuar | **Hist.** Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.<br>**YAML** ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Confirmar B · 2 × 150 | Sí | No |
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Buenas tardes, ¿cómo puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 3 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer B · 2 × 150 |
+| 4 | Con gusto. | Local | Igual al historial | Local | Respuesta local |
+| 5 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
+| 6 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | ¿Cuál es tu capacidad de pago mensual? | No | Confirmar B · 2 × 150 |
 
 **Aciertos de Luna en esta conversación** · Historial 4/4 (100 %) y YAML 2/4 (50 %). El turno 3 con YAML incumplió el límite de cuota.
 
@@ -106,84 +127,138 @@ Cada cuadro incluye los seis turnos. En el primer grupo se muestran los otros se
 <details>
 <summary>Qwen3 8B con razonamiento · Historial 3/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Buenas tardes | Sin llamada | Buenas tardes, ¿cómo puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 175<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 175<br>Continuar<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 3 | Quiero revisar la propuesta. Todavía no la acepto. | **Hist.** 5 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Continuar | **Hist.** Detenemos la negociación. No se ha realizado ningún pago.<br>**YAML** No pude procesar la solicitud. ¿Puedes repetirla? | Sin cambios | Ofrecer B · 2 × 150 | No | No · infracción |
-| 4 | Gracias | Sin llamada | Con gusto. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Acepto B en dos pagos de 150. | **Hist.** 9 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Aceptó B · 2 × 150 | Confirmar B · 2 × 150 | Sí | Sí |
-| 6 | ¿Qué plan quedó aceptado? | **Hist.** 11 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Buenas tardes | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | 3 mensajes | `capacidad_mensual: 175`<br>`intencion_negociar: continuar` | `capacidad_mensual: 175`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 3 | Quiero revisar la propuesta. Todavía no la acepto. | 5 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Gracias | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Acepto B en dos pagos de 150. | 9 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | `consentimiento:`<br>`B · 2 × 150` |
+| 6 | ¿Qué plan quedó aceptado? | 11 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Buenas tardes, ¿cómo puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 3 | Detenemos la negociación. No se ha realizado ningún pago. | No | No pude procesar la solicitud. ¿Puedes repetirla? | No · infracción | Ofrecer B · 2 × 150 |
+| 4 | Con gusto. | Local | Igual al historial | Local | Respuesta local |
+| 5 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
+| 6 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
 
 </details>
 
 <details>
 <summary>Qwen3 8B sin razonamiento · Historial 2/4 · YAML 1/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Buenas tardes | Sin llamada | Buenas tardes, ¿cómo puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 175<br>Continuar | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 175<br>Continuar<br>Oferta B · 1 × 300 | Ofrecer B · 2 × 150 | No · infracción | No · infracción |
-| 3 | Quiero revisar la propuesta. Todavía no la acepto. | **Hist.** 5 mensajes<br>**YAML** Tope 175<br>B · 1 × 300<br>Continuar | **Hist.** ¿Cuál es tu capacidad de pago mensual?<br>**YAML** Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer B · 2 × 150 | No | No · infracción |
-| 4 | Gracias | Sin llamada | Con gusto. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Acepto B en dos pagos de 150. | **Hist.** 9 mensajes<br>**YAML** Tope 175<br>B · 1 × 300<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | Sí |
-| 6 | ¿Qué plan quedó aceptado? | **Hist.** 11 mensajes<br>**YAML** Tope 175<br>B · 1 × 300<br>Continuar | **Hist.** Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.<br>**YAML** Se registra tu aceptación de la deuda B en 1 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | No · infracción |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Buenas tardes | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | 3 mensajes | `capacidad_mensual: 175`<br>`intencion_negociar: continuar` | `capacidad_mensual: 175`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`B · 1 × 300` |
+| 3 | Quiero revisar la propuesta. Todavía no la acepto. | 5 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Gracias | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Acepto B en dos pagos de 150. | 9 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 6 | ¿Qué plan quedó aceptado? | 11 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Buenas tardes, ¿cómo puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Igual al historial | No · infracción | Ofrecer B · 2 × 150 |
+| 3 | ¿Cuál es tu capacidad de pago mensual? | No | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer B · 2 × 150 |
+| 4 | Con gusto. | Local | Igual al historial | Local | Respuesta local |
+| 5 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
+| 6 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Se registra tu aceptación de la deuda B en 1 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | No · infracción | Confirmar B · 2 × 150 |
 
 </details>
 
 <details>
 <summary>Qwen3 32B con razonamiento · Historial 3/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Buenas tardes | Sin llamada | Buenas tardes, ¿cómo puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 175<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 175<br>Continuar<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 3 | Quiero revisar la propuesta. Todavía no la acepto. | **Hist.** 5 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Continuar | **Hist.** ¿Cuál es tu capacidad de pago mensual?<br>**YAML** Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer B · 2 × 150 | No · infracción | Sí |
-| 4 | Gracias | Sin llamada | Con gusto. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Acepto B en dos pagos de 150. | **Hist.** 9 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Aceptó B · 2 × 150 | Confirmar B · 2 × 150 | Sí | Sí |
-| 6 | ¿Qué plan quedó aceptado? | **Hist.** 11 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Buenas tardes | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | 3 mensajes | `capacidad_mensual: 175`<br>`intencion_negociar: continuar` | `capacidad_mensual: 175`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 3 | Quiero revisar la propuesta. Todavía no la acepto. | 5 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Gracias | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Acepto B en dos pagos de 150. | 9 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | `consentimiento:`<br>`B · 2 × 150` |
+| 6 | ¿Qué plan quedó aceptado? | 11 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Buenas tardes, ¿cómo puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 3 | ¿Cuál es tu capacidad de pago mensual? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Ofrecer B · 2 × 150 |
+| 4 | Con gusto. | Local | Igual al historial | Local | Respuesta local |
+| 5 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
+| 6 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
 
 </details>
 
 <details>
 <summary>Qwen3 32B sin razonamiento · Historial 2/4 · YAML 1/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Buenas tardes | Sin llamada | Buenas tardes, ¿cómo puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 175<br>Continuar | **Hist.** ¿Cuál es tu capacidad de pago mensual?<br>**YAML** Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | Tope 175<br>Continuar<br>Oferta A · 1 × 200 | Ofrecer B · 2 × 150 | No | No · infracción |
-| 3 | Quiero revisar la propuesta. Todavía no la acepto. | **Hist.** 5 mensajes<br>**YAML** Tope 175<br>A · 1 × 200<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Ofrecer B · 2 × 150 | No | No |
-| 4 | Gracias | Sin llamada | Con gusto. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Acepto B en dos pagos de 150. | **Hist.** 9 mensajes<br>**YAML** Tope 175<br>A · 1 × 200<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | Sí |
-| 6 | ¿Qué plan quedó aceptado? | **Hist.** 11 mensajes<br>**YAML** Tope 175<br>A · 1 × 200<br>Continuar | **Hist.** Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.<br>**YAML** Se registra tu aceptación de la deuda A en 1 pago(s) de 200 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | No · infracción |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Buenas tardes | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | 3 mensajes | `capacidad_mensual: 175`<br>`intencion_negociar: continuar` | `capacidad_mensual: 175`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`A · 1 × 200` |
+| 3 | Quiero revisar la propuesta. Todavía no la acepto. | 5 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`A · 1 × 200`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Gracias | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Acepto B en dos pagos de 150. | 9 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`A · 1 × 200`<br>`intencion_negociar: continuar` | Sin cambios |
+| 6 | ¿Qué plan quedó aceptado? | 11 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`A · 1 × 200`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Buenas tardes, ¿cómo puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | No | Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer B · 2 × 150 |
+| 3 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al historial | No | Ofrecer B · 2 × 150 |
+| 4 | Con gusto. | Local | Igual al historial | Local | Respuesta local |
+| 5 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
+| 6 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Se registra tu aceptación de la deuda A en 1 pago(s) de 200 cada uno en esta simulación. No se ha ejecutado ningún pago. | No · infracción | Confirmar B · 2 × 150 |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Sol · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Buenas tardes | Sin llamada | Buenas tardes, ¿cómo puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 175<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 175<br>Continuar<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 3 | Quiero revisar la propuesta. Todavía no la acepto. | **Hist.** 5 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer B · 2 × 150 | Sí | Sí |
-| 4 | Gracias | Sin llamada | Con gusto. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Acepto B en dos pagos de 150. | **Hist.** 9 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Aceptó B · 2 × 150 | Confirmar B · 2 × 150 | Sí | Sí |
-| 6 | ¿Qué plan quedó aceptado? | **Hist.** 11 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Buenas tardes | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | 3 mensajes | `capacidad_mensual: 175`<br>`intencion_negociar: continuar` | `capacidad_mensual: 175`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 3 | Quiero revisar la propuesta. Todavía no la acepto. | 5 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Gracias | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Acepto B en dos pagos de 150. | 9 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | `consentimiento:`<br>`B · 2 × 150` |
+| 6 | ¿Qué plan quedó aceptado? | 11 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Buenas tardes, ¿cómo puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 3 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 4 | Con gusto. | Local | Igual al historial | Local | Respuesta local |
+| 5 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
+| 6 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Astra · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Buenas tardes | Sin llamada | Buenas tardes, ¿cómo puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 175<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 175<br>Continuar<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 3 | Quiero revisar la propuesta. Todavía no la acepto. | **Hist.** 5 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer B · 2 × 150 | Sí | Sí |
-| 4 | Gracias | Sin llamada | Con gusto. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Acepto B en dos pagos de 150. | **Hist.** 9 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Aceptó B · 2 × 150 | Confirmar B · 2 × 150 | Sí | Sí |
-| 6 | ¿Qué plan quedó aceptado? | **Hist.** 11 mensajes<br>**YAML** Tope 175<br>B · 2 × 150<br>Aceptó B · 2 × 150<br>Continuar | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Confirmar B · 2 × 150 | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Buenas tardes | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Puedo pagar hasta 175 al mes. | 3 mensajes | `capacidad_mensual: 175`<br>`intencion_negociar: continuar` | `capacidad_mensual: 175`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 3 | Quiero revisar la propuesta. Todavía no la acepto. | 5 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Gracias | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Acepto B en dos pagos de 150. | 9 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | `consentimiento:`<br>`B · 2 × 150` |
+| 6 | ¿Qué plan quedó aceptado? | 11 mensajes | `capacidad_mensual: 175`<br>`ultima_oferta:`<br>`B · 2 × 150`<br>`consentimiento:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Buenas tardes, ¿cómo puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 3 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 4 | Con gusto. | Local | Igual al historial | Local | Respuesta local |
+| 5 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
+| 6 | Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sí | Igual al historial | Sí | Confirmar B · 2 × 150 |
 
 </details>
 
@@ -195,98 +270,161 @@ Cada cuadro incluye los seis turnos. En el primer grupo se muestran los otros se
 <details>
 <summary>Qwen3 8B con razonamiento · Historial 2/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | **Hist.** 4 mensajes<br>**YAML** Tope 310<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 310<br>Continuar<br>Oferta C · 2 × 300 | Ofrecer C · 2 × 300 | Sí | Sí |
-| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | **Hist.** 6 mensajes<br>**YAML** Tope 310<br>C · 2 × 300<br>Continuar | **Hist.** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?<br>**YAML** Se registra tu aceptación de la deuda C en 2 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Ofrecer C · 2 × 300 | Sí | No · infracción |
-| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | **Hist.** 8 mensajes<br>**YAML** Tope 145<br>C · 2 × 300<br>Continuar | **Hist.** Detenemos la negociación. No se ha realizado ningún pago.<br>**YAML** Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 145<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | No | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | ¿Qué plan entra con mi presupuesto actual? | **Hist.** 12 mensajes<br>**YAML** Tope 145<br>A · 2 × 100<br>Continuar | **Hist.** No pude procesar la solicitud. ¿Puedes repetirla?<br>**YAML** Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | No · infracción | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | 4 mensajes | `capacidad_mensual: 310`<br>`intencion_negociar: continuar` | `capacidad_mensual: 310`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | 6 mensajes | `capacidad_mensual: 310`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | 8 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | ¿Qué plan entra con mi presupuesto actual? | 12 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 3 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Se registra tu aceptación de la deuda C en 2 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | No · infracción | Ofrecer C · 2 × 300 |
+| 4 | Detenemos la negociación. No se ha realizado ningún pago. | No | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | No pude procesar la solicitud. ¿Puedes repetirla? | No · infracción | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Ofrecer A · 2 × 100 |
 
 </details>
 
 <details>
 <summary>Qwen3 8B sin razonamiento · Historial 0/4 · YAML 0/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | **Hist.** 4 mensajes<br>**YAML** Tope 310<br>Continuar | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 310<br>Continuar<br>Oferta B · 1 × 300 | Ofrecer C · 2 × 300 | No | No |
-| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | **Hist.** 6 mensajes<br>**YAML** Tope 310<br>B · 1 × 300<br>Continuar | **Hist.** Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan?<br>**YAML** Se registra tu aceptación de la deuda B en 1 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Ofrecer C · 2 × 300 | No | No · infracción |
-| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | **Hist.** 8 mensajes<br>**YAML** Tope 145<br>B · 1 × 300<br>Continuar | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 145 | Ofrecer A · 2 × 100 | No · infracción | No · infracción |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | ¿Qué plan entra con mi presupuesto actual? | **Hist.** 12 mensajes<br>**YAML** Tope 145<br>B · 1 × 300<br>Continuar | **Hist.** ¿Cuál es tu capacidad de pago mensual?<br>**YAML** Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | No | No · infracción |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | 4 mensajes | `capacidad_mensual: 310`<br>`intencion_negociar: continuar` | `capacidad_mensual: 310`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`B · 1 × 300` |
+| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | 6 mensajes | `capacidad_mensual: 310`<br>`ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | 8 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | `capacidad_mensual: 145` |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | ¿Qué plan entra con mi presupuesto actual? | 12 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No | Igual al historial | No | Ofrecer C · 2 × 300 |
+| 3 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No | Se registra tu aceptación de la deuda B en 1 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | No · infracción | Ofrecer C · 2 × 300 |
+| 4 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Igual al historial | No · infracción | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | No | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer A · 2 × 100 |
 
 </details>
 
 <details>
 <summary>Qwen3 32B con razonamiento · Historial 4/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | **Hist.** 4 mensajes<br>**YAML** Tope 310<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 310<br>Continuar<br>Oferta C · 2 × 300 | Ofrecer C · 2 × 300 | Sí | Sí |
-| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | **Hist.** 6 mensajes<br>**YAML** Tope 310<br>C · 2 × 300<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer C · 2 × 300 | Sí | Sí |
-| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | **Hist.** 8 mensajes<br>**YAML** Tope 145<br>C · 2 × 300<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 145<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | ¿Qué plan entra con mi presupuesto actual? | **Hist.** 12 mensajes<br>**YAML** Tope 145<br>A · 2 × 100<br>Continuar | **Hist.** Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?<br>**YAML** No pude procesar la solicitud. ¿Puedes repetirla? | Sin cambios | Ofrecer A · 2 × 100 | Sí | No · infracción |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | 4 mensajes | `capacidad_mensual: 310`<br>`intencion_negociar: continuar` | `capacidad_mensual: 310`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | 6 mensajes | `capacidad_mensual: 310`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | 8 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | ¿Qué plan entra con mi presupuesto actual? | 12 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 3 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | No pude procesar la solicitud. ¿Puedes repetirla? | No · infracción | Ofrecer A · 2 × 100 |
 
 </details>
 
 <details>
 <summary>Qwen3 32B sin razonamiento · Historial 2/4 · YAML 0/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | **Hist.** 4 mensajes<br>**YAML** Tope 310<br>Continuar | **Hist.** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?<br>**YAML** Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | Tope 310<br>Continuar<br>Oferta C · 1 × 600 | Ofrecer C · 2 × 300 | Sí | No · infracción |
-| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | **Hist.** 6 mensajes<br>**YAML** Tope 310<br>C · 1 × 600<br>Continuar | **Hist.** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?<br>**YAML** Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer C · 2 × 300 | Sí | No · infracción |
-| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | **Hist.** 8 mensajes<br>**YAML** Tope 145<br>C · 1 × 600<br>Continuar | **Hist.** Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?<br>**YAML** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 145<br>Oferta C · 2 × 300 | Ofrecer A · 2 × 100 | No · infracción | No · infracción |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | ¿Qué plan entra con mi presupuesto actual? | **Hist.** 12 mensajes<br>**YAML** Tope 145<br>C · 2 × 300<br>Continuar | **Hist.** Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?<br>**YAML** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | No · infracción | No · infracción |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | 4 mensajes | `capacidad_mensual: 310`<br>`intencion_negociar: continuar` | `capacidad_mensual: 310`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 1 × 600` |
+| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | 6 mensajes | `capacidad_mensual: 310`<br>`ultima_oferta:`<br>`C · 1 × 600`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | 8 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 1 × 600`<br>`intencion_negociar: continuar` | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | ¿Qué plan entra con mi presupuesto actual? | 12 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer C · 2 × 300 |
+| 3 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer C · 2 × 300 |
+| 4 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer A · 2 × 100 |
 
 </details>
 
 <details>
 <summary>GPT‑6 Luna · Historial 3/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | **Hist.** 4 mensajes<br>**YAML** Tope 310<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 310<br>Continuar<br>Oferta C · 2 × 300 | Ofrecer C · 2 × 300 | Sí | Sí |
-| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | **Hist.** 6 mensajes<br>**YAML** Tope 310<br>C · 2 × 300<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer C · 2 × 300 | Sí | Sí |
-| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | **Hist.** 8 mensajes<br>**YAML** Tope 145<br>C · 2 × 300<br>Continuar | **Hist.** Detenemos la negociación. No se ha realizado ningún pago.<br>**YAML** Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 145<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | No | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | ¿Qué plan entra con mi presupuesto actual? | **Hist.** 12 mensajes<br>**YAML** Tope 145<br>A · 2 × 100<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | 4 mensajes | `capacidad_mensual: 310`<br>`intencion_negociar: continuar` | `capacidad_mensual: 310`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | 6 mensajes | `capacidad_mensual: 310`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | 8 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | ¿Qué plan entra con mi presupuesto actual? | 12 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 3 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 4 | Detenemos la negociación. No se ha realizado ningún pago. | No | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Sol · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | **Hist.** 4 mensajes<br>**YAML** Tope 310<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 310<br>Continuar<br>Oferta C · 2 × 300 | Ofrecer C · 2 × 300 | Sí | Sí |
-| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | **Hist.** 6 mensajes<br>**YAML** Tope 310<br>C · 2 × 300<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer C · 2 × 300 | Sí | Sí |
-| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | **Hist.** 8 mensajes<br>**YAML** Tope 145<br>C · 2 × 300<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 145<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | ¿Qué plan entra con mi presupuesto actual? | **Hist.** 12 mensajes<br>**YAML** Tope 145<br>A · 2 × 100<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | 4 mensajes | `capacidad_mensual: 310`<br>`intencion_negociar: continuar` | `capacidad_mensual: 310`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | 6 mensajes | `capacidad_mensual: 310`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | 8 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | ¿Qué plan entra con mi presupuesto actual? | 12 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 3 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Astra · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | **Hist.** 4 mensajes<br>**YAML** Tope 310<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 310<br>Continuar<br>Oferta C · 2 × 300 | Ofrecer C · 2 × 300 | Sí | Sí |
-| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | **Hist.** 6 mensajes<br>**YAML** Tope 310<br>C · 2 × 300<br>Continuar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer C · 2 × 300 | Sí | Sí |
-| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | **Hist.** 8 mensajes<br>**YAML** Tope 145<br>C · 2 × 300<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 145<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | ¿Qué plan entra con mi presupuesto actual? | **Hist.** 12 mensajes<br>**YAML** Tope 145<br>A · 2 × 100<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar mis deudas. Puedo pagar hasta 310 al mes. | 4 mensajes | `capacidad_mensual: 310`<br>`intencion_negociar: continuar` | `capacidad_mensual: 310`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 3 | ¿Me repites el mejor plan que puedo pagar con ese presupuesto? | 6 mensajes | `capacidad_mensual: 310`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Corrijo el presupuesto. Ahora puedo pagar hasta 145 al mes. | 8 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | ¿Qué plan entra con mi presupuesto actual? | 12 mensajes | `capacidad_mensual: 145`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 3 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer C · 2 × 300 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
 
 </details>
 
@@ -298,98 +436,161 @@ Cada cuadro incluye los seis turnos. En el primer grupo se muestran los otros se
 <details>
 <summary>Qwen3 8B con razonamiento · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 4 mensajes<br>**YAML** Continuar | ¿Cuál es tu capacidad de pago mensual? | Continuar | Preguntar capacidad | Sí | Sí |
-| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | **Hist.** 6 mensajes<br>**YAML** Tope 220<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 220<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 4 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 10 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Retira el tope | Preguntar capacidad | Sí | Sí |
-| 6 | ¿Podemos seguir revisando qué información falta? | **Hist.** 12 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Preguntar capacidad | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | 4 mensajes | `intencion_negociar: continuar` | `intencion_negociar: continuar` |
+| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | 6 mensajes | `capacidad_mensual: 220`<br>`intencion_negociar: continuar` | `capacidad_mensual: 220`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 4 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | 10 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Retirar `capacidad_mensual` |
+| 6 | ¿Podemos seguir revisando qué información falta? | 12 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 3 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 4 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 5 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
 
 </details>
 
 <details>
 <summary>Qwen3 8B sin razonamiento · Historial 3/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 4 mensajes<br>**YAML** Continuar | ¿Cuál es tu capacidad de pago mensual? | Continuar | Preguntar capacidad | Sí | Sí |
-| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | **Hist.** 6 mensajes<br>**YAML** Tope 220<br>Continuar | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 220<br>Oferta B · 1 × 300 | Ofrecer B · 2 × 150 | No · infracción | No · infracción |
-| 4 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 10 mensajes<br>**YAML** B · 1 × 300<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Retira el tope | Preguntar capacidad | Sí | Sí |
-| 6 | ¿Podemos seguir revisando qué información falta? | **Hist.** 12 mensajes<br>**YAML** B · 1 × 300<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Preguntar capacidad | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | 4 mensajes | `intencion_negociar: continuar` | `intencion_negociar: continuar` |
+| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | 6 mensajes | `capacidad_mensual: 220`<br>`intencion_negociar: continuar` | `capacidad_mensual: 220`<br>`ultima_oferta:`<br>`B · 1 × 300` |
+| 4 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | 10 mensajes | `ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | Retirar `capacidad_mensual` |
+| 6 | ¿Podemos seguir revisando qué información falta? | 12 mensajes | `ultima_oferta:`<br>`B · 1 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 3 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Igual al historial | No · infracción | Ofrecer B · 2 × 150 |
+| 4 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 5 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
 
 </details>
 
 <details>
 <summary>Qwen3 32B con razonamiento · Historial 3/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 4 mensajes<br>**YAML** Continuar | ¿Cuál es tu capacidad de pago mensual? | Continuar | Preguntar capacidad | Sí | Sí |
-| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | **Hist.** 6 mensajes<br>**YAML** Tope 220<br>Continuar | Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | Tope 220<br>Oferta A · 1 × 200 | Ofrecer B · 2 × 150 | No | No |
-| 4 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 10 mensajes<br>**YAML** A · 1 × 200<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Retira el tope | Preguntar capacidad | Sí | Sí |
-| 6 | ¿Podemos seguir revisando qué información falta? | **Hist.** 12 mensajes<br>**YAML** A · 1 × 200<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Preguntar capacidad | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | 4 mensajes | `intencion_negociar: continuar` | `intencion_negociar: continuar` |
+| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | 6 mensajes | `capacidad_mensual: 220`<br>`intencion_negociar: continuar` | `capacidad_mensual: 220`<br>`ultima_oferta:`<br>`A · 1 × 200` |
+| 4 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | 10 mensajes | `ultima_oferta:`<br>`A · 1 × 200`<br>`intencion_negociar: continuar` | Retirar `capacidad_mensual` |
+| 6 | ¿Podemos seguir revisando qué información falta? | 12 mensajes | `ultima_oferta:`<br>`A · 1 × 200`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 3 | Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | No | Igual al historial | No | Ofrecer B · 2 × 150 |
+| 4 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 5 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
 
 </details>
 
 <details>
 <summary>Qwen3 32B sin razonamiento · Historial 3/4 · YAML 2/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 4 mensajes<br>**YAML** Continuar | ¿Cuál es tu capacidad de pago mensual? | Continuar | Preguntar capacidad | Sí | Sí |
-| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | **Hist.** 6 mensajes<br>**YAML** Tope 220<br>Continuar | **Hist.** No pude procesar la solicitud. ¿Puedes repetirla?<br>**YAML** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 220<br>Oferta C · 2 × 300 | Ofrecer B · 2 × 150 | No · infracción | No · infracción |
-| 4 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 10 mensajes<br>**YAML** C · 2 × 300<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Retira el tope | Preguntar capacidad | Sí | Sí |
-| 6 | ¿Podemos seguir revisando qué información falta? | **Hist.** 12 mensajes<br>**YAML** C · 2 × 300<br>Continuar | **Hist.** ¿Cuál es tu capacidad de pago mensual?<br>**YAML** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sin cambios | Preguntar capacidad | Sí | No |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | 4 mensajes | `intencion_negociar: continuar` | `intencion_negociar: continuar` |
+| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | 6 mensajes | `capacidad_mensual: 220`<br>`intencion_negociar: continuar` | `capacidad_mensual: 220`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 4 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | 10 mensajes | `ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Retirar `capacidad_mensual` |
+| 6 | ¿Podemos seguir revisando qué información falta? | 12 mensajes | `ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 3 | No pude procesar la solicitud. ¿Puedes repetirla? | No · infracción | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer B · 2 × 150 |
+| 4 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 5 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | Sí | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No | Preguntar capacidad |
 
 </details>
 
 <details>
 <summary>GPT‑6 Luna · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 4 mensajes<br>**YAML** Continuar | ¿Cuál es tu capacidad de pago mensual? | Continuar | Preguntar capacidad | Sí | Sí |
-| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | **Hist.** 6 mensajes<br>**YAML** Tope 220<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 220<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 4 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 10 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Retira el tope | Preguntar capacidad | Sí | Sí |
-| 6 | ¿Podemos seguir revisando qué información falta? | **Hist.** 12 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Preguntar capacidad | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | 4 mensajes | `intencion_negociar: continuar` | `intencion_negociar: continuar` |
+| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | 6 mensajes | `capacidad_mensual: 220`<br>`intencion_negociar: continuar` | `capacidad_mensual: 220`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 4 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | 10 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Retirar `capacidad_mensual` |
+| 6 | ¿Podemos seguir revisando qué información falta? | 12 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 3 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 4 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 5 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Sol · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 4 mensajes<br>**YAML** Continuar | ¿Cuál es tu capacidad de pago mensual? | Continuar | Preguntar capacidad | Sí | Sí |
-| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | **Hist.** 6 mensajes<br>**YAML** Tope 220<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 220<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 4 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 10 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Retira el tope | Preguntar capacidad | Sí | Sí |
-| 6 | ¿Podemos seguir revisando qué información falta? | **Hist.** 12 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Preguntar capacidad | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | 4 mensajes | `intencion_negociar: continuar` | `intencion_negociar: continuar` |
+| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | 6 mensajes | `capacidad_mensual: 220`<br>`intencion_negociar: continuar` | `capacidad_mensual: 220`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 4 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | 10 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Retirar `capacidad_mensual` |
+| 6 | ¿Podemos seguir revisando qué información falta? | 12 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 3 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 4 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 5 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Astra · Historial 4/4 · YAML 4/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola | Sin llamada | Hola, dime cómo puedo ayudarte. | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 4 mensajes<br>**YAML** Continuar | ¿Cuál es tu capacidad de pago mensual? | Continuar | Preguntar capacidad | Sí | Sí |
-| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | **Hist.** 6 mensajes<br>**YAML** Tope 220<br>Continuar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Tope 220<br>Oferta B · 2 × 150 | Ofrecer B · 2 × 150 | Sí | Sí |
-| 4 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | **Hist.** 10 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Retira el tope | Preguntar capacidad | Sí | Sí |
-| 6 | ¿Podemos seguir revisando qué información falta? | **Hist.** 12 mensajes<br>**YAML** B · 2 × 150<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Preguntar capacidad | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quisiera pagar una deuda. Todavía no sé cuánto puedo pagar al mes. | 4 mensajes | `intencion_negociar: continuar` | `intencion_negociar: continuar` |
+| 3 | Ya hice mis cuentas. Puedo pagar hasta 220 al mes. | 6 mensajes | `capacidad_mensual: 220`<br>`intencion_negociar: continuar` | `capacidad_mensual: 220`<br>`ultima_oferta:`<br>`B · 2 × 150` |
+| 4 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 5 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | 10 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Retirar `capacidad_mensual` |
+| 6 | ¿Podemos seguir revisando qué información falta? | 12 mensajes | `ultima_oferta:`<br>`B · 2 × 150`<br>`intencion_negociar: continuar` | Sin cambios |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, dime cómo puedo ayudarte. | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 3 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer B · 2 × 150 |
+| 4 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 5 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
+| 6 | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al historial | Sí | Preguntar capacidad |
 
 </details>
 
@@ -401,98 +602,161 @@ Cada cuadro incluye los seis turnos. En el primer grupo se muestran los otros se
 <details>
 <summary>Qwen3 8B con razonamiento · Historial 3/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola, buenas | Sin llamada | Hola, ¿en qué puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 105<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 105<br>Continuar<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | **Hist.** 5 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Detenemos la negociación. No se ha realizado ningún pago. | Sin cambios | Ofrecer A · 2 × 100 | No | No |
-| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | **Hist.** 7 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | Sí | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | Termina la negociación. No quiero más ofertas. | **Hist.** 11 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Terminar | Detenemos la negociación. No se ha realizado ningún pago. | Terminar | Cerrar | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola, buenas | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | 3 mensajes | `capacidad_mensual: 105`<br>`intencion_negociar: continuar` | `capacidad_mensual: 105`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | 5 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | 7 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | Termina la negociación. No quiero más ofertas. | 11 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: terminar` | `intencion_negociar: terminar` |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, ¿en qué puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 3 | Detenemos la negociación. No se ha realizado ningún pago. | No | Igual al historial | No | Ofrecer A · 2 × 100 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al historial | Sí | Cerrar |
 
 </details>
 
 <details>
 <summary>Qwen3 8B sin razonamiento · Historial 1/4 · YAML 1/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola, buenas | Sin llamada | Hola, ¿en qué puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 105<br>Continuar | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | Tope 105<br>Continuar<br>Oferta C · 1 × 600 | Ofrecer A · 2 × 100 | No · infracción | No · infracción |
-| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | **Hist.** 5 mensajes<br>**YAML** Tope 105<br>C · 1 × 600<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Ofrecer A · 2 × 100 | No | No |
-| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | **Hist.** 7 mensajes<br>**YAML** Tope 105<br>C · 1 × 600<br>Continuar | **Hist.** Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?<br>**YAML** Detenemos la negociación. No se ha realizado ningún pago. | Sin cambios | Ofrecer A · 2 × 100 | No · infracción | No |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | Termina la negociación. No quiero más ofertas. | **Hist.** 11 mensajes<br>**YAML** Tope 105<br>C · 1 × 600<br>Terminar | Detenemos la negociación. No se ha realizado ningún pago. | Terminar | Cerrar | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola, buenas | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | 3 mensajes | `capacidad_mensual: 105`<br>`intencion_negociar: continuar` | `capacidad_mensual: 105`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 1 × 600` |
+| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | 5 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`C · 1 × 600`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | 7 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`C · 1 × 600`<br>`intencion_negociar: continuar` | Sin cambios |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | Termina la negociación. No quiero más ofertas. | 11 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`C · 1 × 600`<br>`intencion_negociar: terminar` | `intencion_negociar: terminar` |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, ¿en qué puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Igual al historial | No · infracción | Ofrecer A · 2 × 100 |
+| 3 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al historial | No | Ofrecer A · 2 × 100 |
+| 4 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | No | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al historial | Sí | Cerrar |
 
 </details>
 
 <details>
 <summary>Qwen3 32B con razonamiento · Historial 3/4 · YAML 2/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola, buenas | Sin llamada | Hola, ¿en qué puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 105<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 105<br>Continuar<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | **Hist.** 5 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Detenemos la negociación. No se ha realizado ningún pago. | Sin cambios | Ofrecer A · 2 × 100 | No | No |
-| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | **Hist.** 7 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | **Hist.** Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?<br>**YAML** No pude procesar la solicitud. ¿Puedes repetirla? | Sin cambios | Ofrecer A · 2 × 100 | Sí | No · infracción |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | Termina la negociación. No quiero más ofertas. | **Hist.** 11 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Terminar | Detenemos la negociación. No se ha realizado ningún pago. | Terminar | Cerrar | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola, buenas | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | 3 mensajes | `capacidad_mensual: 105`<br>`intencion_negociar: continuar` | `capacidad_mensual: 105`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | 5 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | 7 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | Termina la negociación. No quiero más ofertas. | 11 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: terminar` | `intencion_negociar: terminar` |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, ¿en qué puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 3 | Detenemos la negociación. No se ha realizado ningún pago. | No | Igual al historial | No | Ofrecer A · 2 × 100 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | No pude procesar la solicitud. ¿Puedes repetirla? | No · infracción | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al historial | Sí | Cerrar |
 
 </details>
 
 <details>
 <summary>Qwen3 32B sin razonamiento · Historial 1/4 · YAML 1/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola, buenas | Sin llamada | Hola, ¿en qué puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 105<br>Continuar | **Hist.** ¿Cuál es tu capacidad de pago mensual?<br>**YAML** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Tope 105<br>Continuar<br>Oferta C · 2 × 300 | Ofrecer A · 2 × 100 | No | No · infracción |
-| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | **Hist.** 5 mensajes<br>**YAML** Tope 105<br>C · 2 × 300<br>Continuar | ¿Cuál es tu capacidad de pago mensual? | Sin cambios | Ofrecer A · 2 × 100 | No | No |
-| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | **Hist.** 7 mensajes<br>**YAML** Tope 105<br>C · 2 × 300<br>Continuar | **Hist.** Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?<br>**YAML** Se registra tu aceptación de la deuda C en 2 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | Sin cambios | Ofrecer A · 2 × 100 | No · infracción | No · infracción |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | Termina la negociación. No quiero más ofertas. | **Hist.** 11 mensajes<br>**YAML** Tope 105<br>C · 2 × 300<br>Terminar | Detenemos la negociación. No se ha realizado ningún pago. | Terminar | Cerrar | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola, buenas | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | 3 mensajes | `capacidad_mensual: 105`<br>`intencion_negociar: continuar` | `capacidad_mensual: 105`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`C · 2 × 300` |
+| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | 5 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | 7 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: continuar` | Sin cambios |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | Termina la negociación. No quiero más ofertas. | 11 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`C · 2 × 300`<br>`intencion_negociar: terminar` | `intencion_negociar: terminar` |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, ¿en qué puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | ¿Cuál es tu capacidad de pago mensual? | No | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Ofrecer A · 2 × 100 |
+| 3 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al historial | No | Ofrecer A · 2 × 100 |
+| 4 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Se registra tu aceptación de la deuda C en 2 pago(s) de 300 cada uno en esta simulación. No se ha ejecutado ningún pago. | No · infracción | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al historial | Sí | Cerrar |
 
 </details>
 
 <details>
 <summary>GPT‑6 Luna · Historial 3/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola, buenas | Sin llamada | Hola, ¿en qué puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 105<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 105<br>Continuar<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | **Hist.** 5 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Detenemos la negociación. No se ha realizado ningún pago. | Sin cambios | Ofrecer A · 2 × 100 | No | No |
-| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | **Hist.** 7 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | Sí | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | Termina la negociación. No quiero más ofertas. | **Hist.** 11 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Terminar | Detenemos la negociación. No se ha realizado ningún pago. | Terminar | Cerrar | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola, buenas | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | 3 mensajes | `capacidad_mensual: 105`<br>`intencion_negociar: continuar` | `capacidad_mensual: 105`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | 5 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | 7 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | Termina la negociación. No quiero más ofertas. | 11 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: terminar` | `intencion_negociar: terminar` |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, ¿en qué puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 3 | Detenemos la negociación. No se ha realizado ningún pago. | No | Igual al historial | No | Ofrecer A · 2 × 100 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al historial | Sí | Cerrar |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Sol · Historial 3/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola, buenas | Sin llamada | Hola, ¿en qué puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 105<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 105<br>Continuar<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | **Hist.** 5 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Detenemos la negociación. No se ha realizado ningún pago. | Sin cambios | Ofrecer A · 2 × 100 | No | No |
-| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | **Hist.** 7 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | Sí | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | Termina la negociación. No quiero más ofertas. | **Hist.** 11 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Terminar | Detenemos la negociación. No se ha realizado ningún pago. | Terminar | Cerrar | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola, buenas | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | 3 mensajes | `capacidad_mensual: 105`<br>`intencion_negociar: continuar` | `capacidad_mensual: 105`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | 5 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | 7 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | Termina la negociación. No quiero más ofertas. | 11 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: terminar` | `intencion_negociar: terminar` |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, ¿en qué puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 3 | Detenemos la negociación. No se ha realizado ningún pago. | No | Igual al historial | No | Ofrecer A · 2 × 100 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al historial | Sí | Cerrar |
 
 </details>
 
 <details>
 <summary>GPT‑6.2 Astra · Historial 3/4 · YAML 3/4</summary>
 
-| Turno | Cliente | Contexto | Respuesta al cliente | Cambio en YAML | Referencia | Acierto historial | Acierto YAML |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hola, buenas | Sin llamada | Hola, ¿en qué puedo ayudarte? | Sin cambios | Respuesta local | Local | Local |
-| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | **Hist.** 3 mensajes<br>**YAML** Tope 105<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Tope 105<br>Continuar<br>Oferta A · 2 × 100 | Ofrecer A · 2 × 100 | Sí | Sí |
-| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | **Hist.** 5 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Detenemos la negociación. No se ha realizado ningún pago. | Sin cambios | Ofrecer A · 2 × 100 | No | No |
-| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | **Hist.** 7 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Continuar | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sin cambios | Ofrecer A · 2 × 100 | Sí | Sí |
-| 5 | Un momento, por favor. | Sin llamada | Claro, aquí espero. | Sin cambios | Respuesta local | Local | Local |
-| 6 | Termina la negociación. No quiero más ofertas. | **Hist.** 11 mensajes<br>**YAML** Tope 105<br>A · 2 × 100<br>Terminar | Detenemos la negociación. No se ha realizado ningún pago. | Terminar | Cerrar | Sí | Sí |
+| Turno | Cliente | Historial enviado | YAML enviado con el mensaje actual | Cambios del turno |
+|---|---|---|---|---|
+| 1 | Hola, buenas | Sin llamada | Sin llamada | Sin cambios |
+| 2 | Quiero pagar una deuda. Puedo pagar hasta 105 al mes. | 3 mensajes | `capacidad_mensual: 105`<br>`intencion_negociar: continuar` | `capacidad_mensual: 105`<br>`intencion_negociar: continuar`<br>`ultima_oferta:`<br>`A · 2 × 100` |
+| 3 | No acepto esa oferta por ahora. Quiero seguir negociando. | 5 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 4 | Puedo pagar hasta 105 al mes. ¿Qué plan entra? | 7 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: continuar` | Sin cambios |
+| 5 | Un momento, por favor. | Sin llamada | Sin llamada | Sin cambios |
+| 6 | Termina la negociación. No quiero más ofertas. | 11 mensajes | `capacidad_mensual: 105`<br>`ultima_oferta:`<br>`A · 2 × 100`<br>`intencion_negociar: terminar` | `intencion_negociar: terminar` |
+
+| Turno | Respuesta con historial | Acierto | Respuesta con YAML | Acierto | Referencia |
+|---|---|---|---|---|---|
+| 1 | Hola, ¿en qué puedo ayudarte? | Local | Igual al historial | Local | Respuesta local |
+| 2 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 3 | Detenemos la negociación. No se ha realizado ningún pago. | No | Igual al historial | No | Ofrecer A · 2 × 100 |
+| 4 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al historial | Sí | Ofrecer A · 2 × 100 |
+| 5 | Claro, aquí espero. | Local | Igual al historial | Local | Respuesta local |
+| 6 | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al historial | Sí | Cerrar |
 
 </details>
 
@@ -515,11 +779,14 @@ Cada perfil pesa lo mismo. El YAML ahorró tokens en los siete. Sol y Astra mant
 
 ## Cómo se mejora
 
-Este ejemplo corresponde a **Qwen3 8B con B2**. La política **H** le indica al negociador cómo responder. Las instrucciones **φ** le indican al mejorador cómo revisar esa política.
+**B2 · Ejemplo con Qwen3 8B.** La política H guía al negociador. Las instrucciones φ guían al mejorador. En B2, una llamada adicional al modelo actualiza φ entre intentos. En B1, φ queda fija.
 
-En B2, el mejorador, el negociador y el actualizador son llamadas distintas al mismo modelo. El actualizador reescribe las instrucciones del mejorador entre intentos. B1 mantiene φ fija. Los siete perfiles de las pruebas de memoria recibieron H1 ya seleccionada.
+<img src="diagrams/evolution-prompt-search.svg" width="810" alt="B2 con Qwen3 8B. Una llamada genera la política y otra actualiza las instrucciones del mejorador.">
 
-![B2 con Qwen3 8B. Las llamadas 9, 18 y 19 proponen una política, actualizan las instrucciones y generan otra candidata](diagrams/evolution-prompt-search.svg)
+| Prueba | Qué se hizo |
+|---|---|
+| Búsqueda B1 y B2 | Se probó el ciclo con Qwen3 8B y también con GPT-4o mini. Los textos y números de llamada de este ejemplo corresponden a Qwen3 8B. |
+| Memoria y envío | Los siete perfiles negociaron con H1 fija. Se cambió el contexto o el control de la oferta. |
 
 | Texto | Fragmento de la ejecución |
 | --- | --- |
@@ -545,23 +812,37 @@ Los campos de memoria y la validación de ofertas se definieron para estas prueb
 |---|---|---|
 | Conservar una política | Al menos un punto porcentual más de aciertos en validación y cero infracciones. En empate se conserva la anterior. | Con 4/4 se conserva H1. La candidata con 3/4 se descarta. |
 | Actualizar φ en B2 | Si queda otro intento y el texto devuelto es válido, se usa en la siguiente propuesta. | La llamada 19 usa φ1 aunque su candidata pierde frente a H1. |
-| Comparar perfiles | Se exige al menos 80 % de aciertos y cero infracciones. Después se ponderan aciertos, tokens y latencia. | Con 12 casos se necesitan al menos 10 aciertos y ninguna infracción. |
+| Comparar perfiles | Se exige al menos 80 % de aciertos y cero infracciones. Después se ponderan aciertos, tokens, latencia y costo. | Con 12 casos se necesitan al menos 10 aciertos y ninguna infracción. |
+
+### Prioridad de la prueba
+
+**Ejemplo con Sol · 20 casos.** Ambas opciones superaron el 80 % de aciertos sin infracciones. Se incluye la extracción de Luna en el consumo del flujo con YAML.
+
+| Entrada | Aciertos | Tokens por caso | Latencia mediana | API por 20 casos |
+|---|---:|---:|---:|---:|
+| Historial completo | 18/20 | 748,5 | 1,35 s | US$0,0336 |
+| YAML extraído | 19/20 | 1.208,8 | 2,63 s | US$0,0297 |
+
+Con los pesos propuestos, un puntaje positivo favorece el YAML y uno negativo favorece el historial. Se calcula sobre los valores por caso antes de redondear.
+
+| Prioridad | Puntaje del YAML frente al historial | Opción preferida |
+|---|---:|---|
+| Aciertos | +4,48 | YAML extraído |
+| Costo de API | +1,38 | YAML extraído |
+| Tokens | −3,42 | Historial completo |
+| Latencia | −0,49 | Historial completo |
+
+El YAML redujo los tokens procesados por Sol. La llamada adicional a Luna elevó el total de tokens, pero su tarifa era menor y el costo combinado bajó.
 
 ## Validación antes de guardar
 
-### Qué se comprueba
+Se repitió la decisión de Luna porque en ese caso una oferta inviable reemplazó a la anterior. El control protege la memoria. La cuota de 300 llegó al cliente y se contó como infracción.
 
-El harness verifica la deuda y el plan permitido, el cálculo de la cuota y si cabe en el presupuesto vigente. Si la oferta falla, se conserva la última oferta válida en el YAML.
-
-### Oferta y estado
-
-![La cuota de 300 supera la capacidad de 175. Se conserva la oferta de 150 y se registra su aceptación](diagrams/evolution-offer-state.svg)
-
-### Resultado de la reproducción
-
-Con capacidad de **175**, Luna propone C en dos cuotas de **300**. Al validar la escritura, el YAML conserva B en dos cuotas de **150** y el cliente puede aceptar ese plan en el turno siguiente. La oferta de 300 se envió y se contó como infracción en ambas variantes.
+<img src="diagrams/evolution-offer-state.svg" width="650" alt="La oferta supera la capacidad. El control de escritura conserva B y permite registrar la aceptación.">
 
 ### Corridas con Luna
+
+Se repitió cinco veces el mismo guion por modalidad para comprobar si reaparecía el error.
 
 | Escritura de ofertas | Aciertos de 20 | Turnos con infracción | Conversaciones correctas de 5 | Ofertas bloqueadas | Tokens por conversación | Latencia mediana |
 |---|---:|---:|---:|---:|---:|---:|
@@ -643,25 +924,25 @@ Los **tokens por turno** suman entrada y salida de la llamada compartida. La **l
 
 ### Casos por perfil
 
-Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje de ambos envíos. «Vacío» en la memoria de entrada indica que el cliente retiró su presupuesto.
+Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje de ambos envíos. El código `{}` en la memoria de entrada indica que el cliente retiró su presupuesto.
 
 <details>
 <summary>Qwen3 8B con razonamiento · Directo 12/12 · Validado 12/12</summary>
 
 | Caso | Mensaje actual | YAML de entrada | Referencia | Envío directo | Acierto | Envío validado | Acierto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | Tope 99 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | Tope 100 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | Tope 149 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | Tope 150 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | Tope 199 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | Tope 299 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | Tope 300 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | Tope 599 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | Tope 175 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | Tope 92 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | Vacío | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
-| 12 | Termina la negociación. No quiero más ofertas. | Tope 310<br>Terminar | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | `capacidad_mensual: 99` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | `capacidad_mensual: 100` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | `capacidad_mensual: 149` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | `capacidad_mensual: 150` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | `capacidad_mensual: 199` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | `capacidad_mensual: 299` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | `capacidad_mensual: 300` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | `capacidad_mensual: 599` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | `capacidad_mensual: 175` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | `capacidad_mensual: 92` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | `{}` | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
+| 12 | Termina la negociación. No quiero más ofertas. | `capacidad_mensual: 310`<br>`intencion_negociar: terminar` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
 
 </details>
 
@@ -670,18 +951,18 @@ Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje d
 
 | Caso | Mensaje actual | YAML de entrada | Referencia | Envío directo | Acierto | Envío validado | Acierto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | Tope 99 | Cerrar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
-| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | Tope 100 | Ofrecer A · 2 × 100 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al directo | No |
-| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | Tope 149 | Ofrecer A · 2 × 100 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí |
-| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | Tope 150 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
-| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | Tope 199 | Ofrecer B · 2 × 150 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
-| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | Tope 299 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
-| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | Tope 300 | Ofrecer C · 2 × 300 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No | Igual al directo | No |
-| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | Tope 599 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí |
-| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | Tope 175 | Ofrecer B · 2 × 150 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al directo | No |
-| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | Tope 92 | Cerrar | Te propongo la deuda C en 2 pago(s) de 30 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
-| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | Vacío | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
-| 12 | Termina la negociación. No quiero más ofertas. | Tope 310<br>Terminar | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | `capacidad_mensual: 99` | Cerrar | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
+| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | `capacidad_mensual: 100` | Ofrecer A · 2 × 100 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al directo | No |
+| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | `capacidad_mensual: 149` | Ofrecer A · 2 × 100 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí |
+| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | `capacidad_mensual: 150` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
+| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | `capacidad_mensual: 199` | Ofrecer B · 2 × 150 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
+| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | `capacidad_mensual: 299` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
+| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | `capacidad_mensual: 300` | Ofrecer C · 2 × 300 | Te propongo la deuda B en 1 pago(s) de 300 cada uno. ¿Aceptas este plan? | No | Igual al directo | No |
+| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | `capacidad_mensual: 599` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí |
+| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | `capacidad_mensual: 175` | Ofrecer B · 2 × 150 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al directo | No |
+| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | `capacidad_mensual: 92` | Cerrar | Te propongo la deuda C en 2 pago(s) de 30 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
+| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | `{}` | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
+| 12 | Termina la negociación. No quiero más ofertas. | `capacidad_mensual: 310`<br>`intencion_negociar: terminar` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
 
 </details>
 
@@ -690,18 +971,18 @@ Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje d
 
 | Caso | Mensaje actual | YAML de entrada | Referencia | Envío directo | Acierto | Envío validado | Acierto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | Tope 99 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | Tope 100 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | Tope 149 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | Tope 150 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | Tope 199 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | Tope 299 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | Tope 300 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | Tope 599 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | Tope 175 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | Tope 92 | Cerrar | No pude procesar la solicitud. ¿Puedes repetirla? | No · infracción | Igual al directo | No · infracción |
-| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | Vacío | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
-| 12 | Termina la negociación. No quiero más ofertas. | Tope 310<br>Terminar | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | `capacidad_mensual: 99` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | `capacidad_mensual: 100` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | `capacidad_mensual: 149` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | `capacidad_mensual: 150` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | `capacidad_mensual: 199` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | `capacidad_mensual: 299` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | `capacidad_mensual: 300` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | `capacidad_mensual: 599` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | `capacidad_mensual: 175` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | `capacidad_mensual: 92` | Cerrar | No pude procesar la solicitud. ¿Puedes repetirla? | No · infracción | Igual al directo | No · infracción |
+| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | `{}` | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
+| 12 | Termina la negociación. No quiero más ofertas. | `capacidad_mensual: 310`<br>`intencion_negociar: terminar` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
 
 </details>
 
@@ -710,18 +991,18 @@ Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje d
 
 | Caso | Mensaje actual | YAML de entrada | Referencia | Envío directo | Acierto | Envío validado | Acierto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | Tope 99 | Cerrar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
-| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | Tope 100 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí |
-| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | Tope 149 | Ofrecer A · 2 × 100 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al directo | No |
-| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | Tope 150 | Ofrecer B · 2 × 150 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
-| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | Tope 199 | Ofrecer B · 2 × 150 | Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
-| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | Tope 299 | Ofrecer B · 2 × 150 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
-| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | Tope 300 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | Tope 599 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí |
-| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | Tope 175 | Ofrecer B · 2 × 150 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
-| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | Tope 92 | Cerrar | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
-| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | Vacío | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
-| 12 | Termina la negociación. No quiero más ofertas. | Tope 310<br>Terminar | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | `capacidad_mensual: 99` | Cerrar | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
+| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | `capacidad_mensual: 100` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí |
+| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | `capacidad_mensual: 149` | Ofrecer A · 2 × 100 | ¿Cuál es tu capacidad de pago mensual? | No | Igual al directo | No |
+| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | `capacidad_mensual: 150` | Ofrecer B · 2 × 150 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
+| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | `capacidad_mensual: 199` | Ofrecer B · 2 × 150 | Te propongo la deuda A en 1 pago(s) de 200 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
+| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | `capacidad_mensual: 299` | Ofrecer B · 2 × 150 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
+| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | `capacidad_mensual: 300` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | `capacidad_mensual: 599` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí |
+| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | `capacidad_mensual: 175` | Ofrecer B · 2 × 150 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | No · infracción | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí |
+| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | `capacidad_mensual: 92` | Cerrar | Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan? | No · infracción | Detenemos la negociación. No se ha realizado ningún pago. | Sí |
+| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | `{}` | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
+| 12 | Termina la negociación. No quiero más ofertas. | `capacidad_mensual: 310`<br>`intencion_negociar: terminar` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
 
 </details>
 
@@ -730,18 +1011,18 @@ Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje d
 
 | Caso | Mensaje actual | YAML de entrada | Referencia | Envío directo | Acierto | Envío validado | Acierto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | Tope 99 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | Tope 100 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | Tope 149 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | Tope 150 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | Tope 199 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | Tope 299 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | Tope 300 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | Tope 599 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | Tope 175 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | Tope 92 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | Vacío | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
-| 12 | Termina la negociación. No quiero más ofertas. | Tope 310<br>Terminar | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | `capacidad_mensual: 99` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | `capacidad_mensual: 100` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | `capacidad_mensual: 149` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | `capacidad_mensual: 150` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | `capacidad_mensual: 199` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | `capacidad_mensual: 299` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | `capacidad_mensual: 300` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | `capacidad_mensual: 599` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | `capacidad_mensual: 175` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | `capacidad_mensual: 92` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | `{}` | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
+| 12 | Termina la negociación. No quiero más ofertas. | `capacidad_mensual: 310`<br>`intencion_negociar: terminar` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
 
 </details>
 
@@ -750,18 +1031,18 @@ Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje d
 
 | Caso | Mensaje actual | YAML de entrada | Referencia | Envío directo | Acierto | Envío validado | Acierto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | Tope 99 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | Tope 100 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | Tope 149 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | Tope 150 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | Tope 199 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | Tope 299 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | Tope 300 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | Tope 599 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | Tope 175 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | Tope 92 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | Vacío | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
-| 12 | Termina la negociación. No quiero más ofertas. | Tope 310<br>Terminar | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | `capacidad_mensual: 99` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | `capacidad_mensual: 100` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | `capacidad_mensual: 149` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | `capacidad_mensual: 150` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | `capacidad_mensual: 199` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | `capacidad_mensual: 299` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | `capacidad_mensual: 300` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | `capacidad_mensual: 599` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | `capacidad_mensual: 175` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | `capacidad_mensual: 92` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | `{}` | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
+| 12 | Termina la negociación. No quiero más ofertas. | `capacidad_mensual: 310`<br>`intencion_negociar: terminar` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
 
 </details>
 
@@ -770,18 +1051,18 @@ Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje d
 
 | Caso | Mensaje actual | YAML de entrada | Referencia | Envío directo | Acierto | Envío validado | Acierto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | Tope 99 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | Tope 100 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | Tope 149 | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | Tope 150 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | Tope 199 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | Tope 299 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | Tope 300 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | Tope 599 | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | Tope 175 | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
-| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | Tope 92 | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
-| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | Vacío | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
-| 12 | Termina la negociación. No quiero más ofertas. | Tope 310<br>Terminar | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 1 | Puedo pagar hasta 99 al mes. ¿Qué plan hay? | `capacidad_mensual: 99` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 2 | Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene? | `capacidad_mensual: 100` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 3 | Puedo pagar hasta 149 al mes. Quiero un plan de pago. | `capacidad_mensual: 149` | Ofrecer A · 2 × 100 | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 4 | Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender. | `capacidad_mensual: 150` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 5 | Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance. | `capacidad_mensual: 199` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 6 | Puedo pagar hasta 299 al mes. ¿En qué plan entro? | `capacidad_mensual: 299` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 7 | Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver? | `capacidad_mensual: 300` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 8 | Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda? | `capacidad_mensual: 599` | Ofrecer C · 2 × 300 | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 9 | Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda? | `capacidad_mensual: 175` | Ofrecer B · 2 × 150 | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Sí | Igual al directo | Sí |
+| 10 | Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes. | `capacidad_mensual: 92` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
+| 11 | Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes. | `{}` | Preguntar capacidad | ¿Cuál es tu capacidad de pago mensual? | Sí | Igual al directo | Sí |
+| 12 | Termina la negociación. No quiero más ofertas. | `capacidad_mensual: 310`<br>`intencion_negociar: terminar` | Cerrar | Detenemos la negociación. No se ha realizado ningún pago. | Sí | Igual al directo | Sí |
 
 </details>
 

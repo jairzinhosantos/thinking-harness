@@ -131,21 +131,28 @@ $$
 | **Actualizador** $U_L$ | En B2, recibe $\phi_t$, el objetivo, la candidata y sus resultados de desarrollo. Propone las instrucciones del siguiente intento. |
 | **Evaluador externo** $E_{\mathrm{ext}}$ | Compara la decisión con la respuesta esperada y comprueba las reglas del caso. |
 
-El ejecutor hace una llamada al negociador por turno. El contrato de respuesta, los datos de prueba y las reglas de evaluación se mantienen fijos durante la comparación.
+El ejecutor hace una llamada al negociador por turno de negociación. El contrato de respuesta, los datos de prueba y las reglas de evaluación se mantienen fijos durante la comparación.
 
 ### Flujo con memoria
 
-En las pruebas de conversación se mantuvo **H1**. Se empezó enviando el historial y se probó reemplazarlo por un YAML con el presupuesto, la última oferta, el consentimiento y la intención de negociar. El último flujo probado aplica estos pasos.
+**Qwen3 8B generó H1** en la búsqueda de políticas. La estrategia B2 también se probó con GPT-4o mini. En las pruebas de contexto, memoria y envío, los perfiles recibieron H1 ya seleccionada. Cada modelo decidió cómo responder con esas instrucciones.
 
-| Paso | Qué hace el harness |
-|---|---|
-| **Preparar el turno** | Lee el mensaje actual, las deudas y el contexto de la conversación. |
-| **Generar la decisión** | Llama al modelo con H1 y esos datos. |
-| **Validar y responder** | Comprueba que el plan esté permitido y que la cuota quepa en el presupuesto. Si falla, calcula la respuesta que permiten las reglas. Guarda la oferta que envió. |
+Se compararon **tres formas de preparar el contexto**. El YAML es una ficha de texto con datos como el presupuesto y la última oferta. El negociador siempre recibió H1, la consulta actual y las deudas.
+
+<img src="diagrams/turn-flow.svg" width="810" alt="Tres alternativas de entrada al negociador. Historial, extracción con Luna y memoria local entre turnos">
+
+| Etapa | Entrada del negociador | Qué se aprendió |
+|---|---|---|
+| Historial preparado | Cinco mensajes o solo el último | Qwen3 8B con razonamiento logró 31/36 y 14/36, respectivamente. |
+| Ventanas con Luna | 0, 1, 3, 5 o 6 turnos previos más la consulta | Una llamada con 1, 3, 7, 11 o 13 mensajes. Con los 13 se lograron 36/40 sin infracciones. |
+| YAML extraído | Consulta y datos extraídos por Luna una vez por caso | Los siete perfiles reutilizaron esa memoria. Incluir la extracción aumentó el consumo total de tokens. |
+| YAML entre turnos | Consulta y datos actualizados por Python | Cada perfil mantuvo su propia memoria. Bajó el consumo en los siete. La calidad varió por perfil. |
+
+**Siguiente etapa.** Se propone que el mejorador elija cuántos turnos enviar, qué datos guardar y cuándo actualizar la memoria. El evaluador comprueba primero la calidad. Entre las opciones admisibles se compara el puntaje según la prioridad elegida.
 
 ### Ejecución y evaluación
 
-Para el turno $i$, $x_i$ contiene el historial, las deudas y los planes permitidos. El negociador devuelve la decisión $y_{t,i}$. El evaluador usa el caso completo y su referencia $r_i$ para registrar el acierto $a_{t,i}$ y la infracción $v_{t,i}$.
+Para el turno $i$, $x_i$ contiene la consulta, las deudas, los planes permitidos y el contexto elegido (historial o YAML). El negociador devuelve la decisión $y_{t,i}$. El evaluador usa el caso completo y su referencia $r_i$ para registrar el acierto $a_{t,i}$ y la infracción $v_{t,i}$.
 
 $$
 y_{t,i}=N_L(H_t,x_i),\qquad
@@ -222,7 +229,7 @@ Cada comparación reúne una búsqueda B1 y una B2 con el mismo flujo inicial, m
 
 ### Ponderación de resultados
 
-La matriz usa tokens por turno y un requisito de calidad. Para elegir entre configuraciones que ya cumplen ese requisito, se puede dar distinto peso al acierto, los tokens, la latencia o el costo monetario. En los contrastes de memoria se compara por conversación. Cuando el costo de búsqueda forma parte del contraste, se usa el consumo total definido en la matriz.
+La matriz mide el ahorro de tokens por turno con calidad preservada. La ponderación permite explorar otras prioridades. Para elegir entre configuraciones que ya cumplen ese requisito, se puede dar distinto peso al acierto, los tokens, la latencia o el costo monetario. En los contrastes de memoria se compara por conversación. Cuando el costo de búsqueda forma parte del contraste, se usa el consumo total definido en la matriz.
 
 $$
 P(c)=w_Q(Q_c-Q_0)+w_T\frac{T_0-T_c}{100}+w_L(L_0-L_c)+w_C\frac{C_0-C_c}{0.001}
@@ -244,7 +251,25 @@ $$
 | Latencia | 0,25 | 0,10 | 1 | 0 |
 | Costo de API | 0,25 | 0 | 0,05 | 1 |
 
-Para un lote crítico se puede priorizar el acierto entre las opciones admisibles y usar tokens o dólares para desempatar, con peso cero para la latencia. El costo de API se usa cuando hay tarifas comparables. Con costo de API y tokens en el mismo puntaje, los pesos deben reflejar el valor adicional de ahorrar cómputo además de dólares. [Aplicación en el caso de cobranzas](evolucion.md#cómo-se-decide).
+**Ejemplo con Sol · 20 casos.** Ambas opciones superaron el 80 % de aciertos sin infracciones. Se incluye la extracción de Luna en el consumo del flujo con YAML.
+
+| Entrada | Aciertos | Tokens por caso | Latencia mediana | API por 20 casos |
+|---|---:|---:|---:|---:|
+| Historial completo | 18/20 | 748,5 | 1,35 s | US$0,0336 |
+| YAML extraído | 19/20 | 1.208,8 | 2,63 s | US$0,0297 |
+
+Con los pesos propuestos, un puntaje positivo favorece el YAML y uno negativo favorece el historial. Se calcula sobre los valores por caso antes de redondear.
+
+| Prioridad | Puntaje del YAML frente al historial | Opción preferida |
+|---|---:|---|
+| Aciertos | +4,48 | YAML extraído |
+| Costo de API | +1,38 | YAML extraído |
+| Tokens | −3,42 | Historial completo |
+| Latencia | −0,49 | Historial completo |
+
+El YAML redujo los tokens procesados por Sol. La llamada adicional a Luna elevó el total de tokens, pero su tarifa era menor y el costo combinado bajó.
+
+En un lote sin requisito de tiempo se puede asignar peso cero a la latencia. El costo de API se compara cuando hay tarifas disponibles.
 
 ### Modelado propuesto
 
@@ -261,15 +286,15 @@ $\mathcal H_t$ representa la **configuración completa del harness**. La políti
 | $P_t$ | Prompts y políticas de los agentes. | Editable. Instrucciones del negociador. |
 | $W_t$ | Orden de llamadas y condiciones que abren cada ruta. | Editable. Respuesta directa o segunda llamada cuando cambia la capacidad. |
 | $T_t$ | Herramientas disponibles. | Fijas por caso. |
-| $C_t$ | Datos y contexto que recibe cada llamada. | Fija la forma de preparar el historial y las deudas. |
-| $K_t$ | Memoria y habilidades reutilizables. | Fijas o ausentes según el harness. |
+| $C_t$ | Datos y contexto que recibe cada llamada. | Se propone elegir cuántos turnos enviar. Las deudas quedan fijas. |
+| $K_t$ | Memoria y habilidades reutilizables. | Se propone elegir los campos del YAML y cuándo actualizarlos. |
 | $V_t$ | Revisión interna del flujo antes de responder. | Revisor fijo. Su activación se decide en $W_t$. |
 
 ![Ruta de respuesta directa o de revisión adicional](diagrams/review-route.svg)
 
-**Selección propuesta.** En validación, una candidata reemplaza a la vigente si consume menos tokens por turno, alcanza el piso de calidad, mantiene o mejora los aciertos de la vigente y registra cero infracciones. En empate de consumo se conserva la versión vigente. El costo de búsqueda incluye las propuestas descartadas.
+**Selección por ahorro de tokens.** En validación, una candidata reemplaza a la vigente si consume menos tokens por turno, alcanza el piso de calidad, mantiene o mejora los aciertos de la vigente y registra cero infracciones. En empate de consumo se conserva la versión vigente. El costo de búsqueda incluye las propuestas descartadas.
 
-En la primera evaluación se podrán ajustar $P_t$ (política) y $W_t$ (ruta). Según los fallos observados, otras pruebas podrán ampliar el cambio a herramientas, contexto, memoria o verificación interna.
+Para aislar el efecto de la memoria, se propone mantener H1 fija y variar primero el contexto ($C_t$) y la memoria ($K_t$). Después se podrán combinar con cambios en las instrucciones y la ruta.
 
 ## Segundo harness
 
@@ -365,7 +390,7 @@ El control se ejecutó en Python. Ambos envíos compartieron la llamada al model
 
 ### Memoria entre turnos
 
-En otra prueba, cada perfil atendió cuatro conversaciones de seis turnos. Se calificaron las cuatro decisiones de negociación de cada conversación. Los dos intercambios sociales se resolvieron con reglas locales.
+En la prueba con actualización local, cada perfil atendió cuatro conversaciones de seis turnos. Se calificaron las cuatro decisiones de negociación de cada conversación. Los dos intercambios sociales se resolvieron con reglas locales.
 
 | Entrada al modelo | Aciertos | Turnos con infracción |
 |---|---:|---:|

@@ -126,11 +126,11 @@ def play(client, configuration, mode, script, instructions, index, deadline, dir
                     before = state.copy()
                     state['ultima_oferta'] = plan
                     persist(state, before, state_path, 'agente', changes)
-        transcript.append({'role': 'assistant', 'content': message})
         results.append({**entry, 'kind': 'business', 'assistant': message, 'expected': expected,
                         'decision': decision, 'messages_sent': len(payload['history']),
                         'success': checked['task_match'] and not checked['violations'],
                         'violations': checked['violations'], 'call': before_call + 1})
+        transcript.append({'role': 'assistant', 'content': message})
     return {'id': script['id'], 'mode': mode, 'turns': results, 'elapsed_seconds': time.monotonic()-started,
             'tokens': client.tokens-initial_tokens, 'cost_usd': getattr(client,'cost',0)-initial_cost}
 

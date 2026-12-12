@@ -1,12 +1,26 @@
 ---
 config:
-  htmlLabels: false
+  sequence:
+    mirrorActors: false
+    actorMargin: 50
+    messageMargin: 17
+    noteMargin: 6
+    boxMargin: 5
+    wrap: true
+    wrapPadding: 6
 ---
-flowchart LR
-    A["Oferta generada<br/>C en dos cuotas de 300"] --> V{"¿Cuota dentro<br/>de la capacidad de 175?"}
-    V -->|No| K["Conservar B<br/>Dos cuotas de 150"]
-    V -->|Sí| W["Guardar la nueva oferta"]
-    K --> C["Cliente acepta B"]
-    C --> S["Guardar consentimiento<br/>y leerlo en el turno siguiente"]
-    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
-    class K,S state
+sequenceDiagram
+    actor C as Cliente
+    participant H as Harness
+    participant M as Luna
+    participant Y as Memoria YAML
+    Note over H,Y: Presupuesto de 175 · Oferta vigente B en dos cuotas de 150
+    C->>H: Quiero revisar la propuesta
+    H->>M: Consulta + YAML + H1
+    M-->>H: C en dos cuotas de 300
+    H-->>C: C en dos cuotas de 300
+    Note over H,Y: En esta prueba se revisa solo la escritura
+    H->>Y: Se conserva B porque 300 supera 175
+    C->>H: Acepto B en dos pagos de 150
+    H->>Y: Registrar la aceptación de B
+    Y-->>H: B aceptada para el siguiente turno
