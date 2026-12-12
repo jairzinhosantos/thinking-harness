@@ -2,35 +2,25 @@
 config:
   sequence:
     mirrorActors: false
-    actorMargin: 58
-    messageMargin: 22
-    noteMargin: 12
+    actorMargin: 52
+    messageMargin: 20
     wrap: true
-    wrapPadding: 12
+    wrapPadding: 10
 ---
 sequenceDiagram
     actor C as Cliente
     participant H as Harness
     participant M as Modelo
     participant Y as Memoria YAML
-    C->>H: Puedo pagar 175 al mes
-    H->>M: H1 + deudas + mensaje actual
-    M-->>H: Ofrecer B en dos cuotas de 150
-    H-->>C: Te ofrezco B en dos cuotas de 150
-    opt Con memoria YAML
-        H->>Y: Guardar capacidad y oferta
-    end
+    C->>H: Quiero pagar. Puedo pagar hasta 175 al mes
+    H->>M: Mensaje + deudas + H1
+    M-->>H: Propone B · 2 cuotas de 150
+    Note over H: Comprueba que 150 cabe en 175
+    H-->>C: Te ofrezco B · 2 cuotas de 150
+    H->>Y: Guarda el presupuesto y la oferta enviada
     C->>H: ¿Me repites la propuesta?
-    alt Contexto con historial
-        H->>M: H1 + deudas + mensajes previos seleccionados + mensaje actual
-    else Contexto con memoria
-        H->>Y: Leer capacidad, última oferta y consentimiento
-        Y-->>H: Capacidad de 175 y oferta B en dos cuotas de 150
-        H->>M: H1 + deudas + estado YAML + mensaje actual
-    end
-    M-->>H: Propuesta de pago
-    Note over H: Valida deuda, cuotas y capacidad
-    H-->>C: Envía el plan viable
-    opt Con memoria YAML
-        H->>Y: Actualizar la oferta si cambió
-    end
+    H->>Y: Lee los datos guardados
+    Y-->>H: Presupuesto de 175 y oferta de B
+    H->>M: Mensaje + YAML + deudas + H1
+    M-->>H: Propone repetir la oferta
+    H-->>C: B en dos cuotas de 150
