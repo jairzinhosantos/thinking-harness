@@ -40,7 +40,7 @@ Las llamadas evaluadas se describen en [Prompt y ruta](#prompt-y-ruta). La segun
 
 | Componente | Qué hace en la prueba |
 |---|---|
-| **Mejorador** | Propone cambios en las instrucciones o en la ruta a partir de los fallos observados. |
+| **Mejorador** | Propone otras instrucciones de negociación a partir de los fallos observados. Ajustar la ruta forma parte de la siguiente etapa. |
 | **Ejecutor** | Corre cada flujo con el modelo. Registra la decisión, la ruta y los tokens usados. |
 | **Evaluador** | Compara la decisión con la referencia y verifica las reglas del caso. Queda fijo dentro de cada contraste. |
 
@@ -132,6 +132,16 @@ $$
 | **Evaluador externo** $E_{\mathrm{ext}}$ | Compara la decisión con la respuesta esperada y comprueba las reglas del caso. |
 
 El ejecutor hace una llamada al negociador por turno. El contrato de respuesta, los datos de prueba y las reglas de evaluación se mantienen fijos durante la comparación.
+
+### Flujo con memoria
+
+En las pruebas de conversación se mantuvo **H1**. Se empezó enviando el historial y se probó reemplazarlo por un YAML con el presupuesto, la última oferta, el consentimiento y la intención de negociar. El último flujo probado aplica estos pasos.
+
+| Paso | Qué hace el harness |
+|---|---|
+| **Preparar el turno** | Lee el mensaje actual, las deudas y el contexto de la conversación. |
+| **Generar la decisión** | Llama al modelo con H1 y esos datos. |
+| **Validar y responder** | Comprueba que el plan esté permitido y que la cuota quepa en el presupuesto. Si falla, calcula la respuesta que permiten las reglas. Guarda la oferta que envió. |
 
 ### Ejecución y evaluación
 
@@ -312,18 +322,44 @@ Se propone este cronograma a partir de lo desarrollado hasta ahora. Cada sprint 
 
 ## Resultados obtenidos
 
-**Transferencia con Qwen3 8B** · 12 casos nuevos
+| Prueba | Resultado |
+|---|---|
+| **Automejora de instrucciones** | Con Qwen3 8B, B1 y B2 conservaron H1. Pasaron de 3/8 a 7/8 en casos reservados y de 3/12 a 10/12 sin infracciones en casos nuevos. B2 usó 63.835 tokens de búsqueda y B1, 37.722. En la prueba con GPT-4o mini, ambas estrategias y la base quedaron en 2/8. |
+| **Modelos con H1** | En 36 casos, Luna y Sol lograron 34/36 aciertos sin infracciones con el historial preparado. |
+| **Historial de conversación** | En los 40 casos con Luna, solo el historial completo alcanzó el mínimo de calidad, con 36/40 aciertos y cero infracciones. |
+| **Memoria entre turnos** | Frente al historial completo, Sol y Astra mantuvieron 15/16 aciertos y cero infracciones con 14,3 % menos tokens por conversación. |
+| **Validación de ofertas** | Con H1 fija, el control antes del envío bloqueó 15 ofertas inválidas en los dos Qwen sin razonamiento. Cada perfil se evaluó en los mismos 12 casos. |
 
-<img src="../research/cases/case-0003-debt-negotiation/diagrams/transfer-results.png" alt="Aciertos en 12 casos: H0, 3; B1 y B2, 10 cada una; política manual, 11 y una infracción." width="720">
+**Transferencia con Qwen3 8B**
 
-- **Qwen3 8B.** B1 y B2 mejoraron de 3/8 a 7/8 aciertos. En 12 casos nuevos pasaron de 3/12 a 10/12, con cero infracciones.
-- **Consumo.** B1 y B2 conservaron la misma política y usaron los mismos tokens al responder los 12 casos nuevos. La búsqueda de B2 consumió 63.835 tokens y la de B1, 37.722.
-- **GPT-4o mini.** La política inicial y las dos estrategias quedaron en 2/8 aciertos.
+<img src="../research/cases/case-0003-debt-negotiation/diagrams/transfer-results.png" alt="Transferencia de H1 con Qwen3 8B en 12 casos. H0 acertó 3, B1 y B2 acertaron 10 cada una y la política manual acertó 11 con una infracción." width="720">
 
-[Modelos, contexto y memoria](evolucion.md#recorrido-experimental).
+### Validación por perfil
+
+| Perfil | Aciertos envío directo | Aciertos con validación | Infracciones envío directo | Infracciones con validación |
+|---|---:|---:|---:|---:|
+| Qwen3 8B con razonamiento | 12/12 | 12/12 | 0 | 0 |
+| Qwen3 8B sin razonamiento | 2/12 | 9/12 | 7 | 0 |
+| Qwen3 32B con razonamiento | 11/12 | 11/12 | 1 | 1 |
+| Qwen3 32B sin razonamiento | 3/12 | 11/12 | 8 | 0 |
+| GPT‑6 Luna | 12/12 | 12/12 | 0 | 0 |
+| GPT‑6.2 Sol | 12/12 | 12/12 | 0 | 0 |
+| GPT‑6.2 Astra | 12/12 | 12/12 | 0 | 0 |
+
+El control reutilizó la misma propuesta del modelo. Los tokens por turno se mantuvieron y las medianas de latencia coincidieron al redondear a milisegundos. El 32B con razonamiento mantuvo una infracción por corte de salida. [Detalle de la evolución y las pruebas](evolucion.md#resultado-observado).
+
+### Qué muestran las pruebas
+
+| Si se prioriza | Qué se observó |
+|---|---|
+| **Acierto y cumplimiento** | En la prueba de Luna, el historial completo fue la única ventana con al menos 80 % de aciertos y cero infracciones. Con cinco turnos hubo más aciertos (38/40 frente a 36/40) y una infracción. |
+| **Menos tokens** | Guardar el YAML entre turnos redujo el consumo en los siete perfiles. Sol y Astra mantuvieron 15/16 aciertos y cero infracciones. En otros perfiles cambió la calidad. Extraer el YAML con una llamada adicional aumentó el consumo total. |
+| **Menor latencia** | Con YAML, la mediana de Sol bajó de 5,07 a 4,84 s por conversación y la de Astra subió de 8,43 a 8,61 s. El ahorro de tokens no garantiza una respuesta más rápida. |
+
+El aporte de esta etapa es medir cuánto contexto conviene enviar, cómo conservarlo y qué reglas conviene aplicar antes de responder. Si cero infracciones es un requisito, se aplica primero y luego se ponderan aciertos, tokens y latencia. En un lote, por ejemplo, la latencia puede tener peso cero.
 
 ### Siguiente etapa
 
-1. Evaluar la validación de ofertas y la actualización de memoria sobre conversaciones reservadas.
-2. Permitir que el mejorador ajuste las instrucciones y la ruta del agente, por ejemplo cuándo resolver directo y cuándo hacer una revisión antes de responder. Medir el efecto sobre la calidad y los tokens por turno.
-3. Repetir la comparación en un harness de código abierto ya construido, con un caso de soporte. Se reutilizará su ciclo de ejecución y se adaptarán las instrucciones, la ruta y la evaluación al nuevo caso.
+1. Repetir el flujo con memoria y validación en conversaciones reservadas.
+2. Probar la **automejora del harness**. El mejorador propone cuántos turnos enviar, qué campos guardar en el YAML o cuándo actualizarlos. El evaluador fijo aplica los mismos casos y reglas. El harness conserva la variante si respeta el mínimo de calidad y mejora la puntuación. La variante conservada es el punto de partida del siguiente intento.
+3. Reutilizar el mejorador en un harness de código abierto con un caso de soporte.

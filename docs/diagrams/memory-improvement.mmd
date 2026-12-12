@@ -1,0 +1,19 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+flowchart LR
+    P["Mejorador propone<br/>Turnos, campos del YAML<br/>y reglas de actualización"]
+    E["Harness ejecuta<br/>Evaluador mide aciertos,<br/>infracciones, tokens y latencia"]
+    D{"¿Cumple la calidad<br/>y mejora el puntaje?"}
+    S["Adoptar variante"]
+    R["Conservar la vigente"]
+    P --> E --> D
+    D -->|Sí| S
+    D -->|No| R
+    S --> N["Siguiente intento"]
+    R --> N
+    N --> P
+    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
+    class S,R,N state

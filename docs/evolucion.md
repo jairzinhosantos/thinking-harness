@@ -1,82 +1,73 @@
 # Evolución del harness
 
-[Entrada de Docs](README.md) · [Matriz de consistencia](README.md#matriz-de-consistencia) · [Cómo se mejora](#cómo-se-mejora) · [Notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#20-validación-de-memoria)
-
-## Conversación y memoria
-
-**H1** es el conjunto de instrucciones que usa el modelo para negociar. En esta secuencia ilustrativa, el cliente indica cuánto puede pagar, recibe una oferta y pide que se la repitan. En el segundo turno, el harness puede enviar parte de la conversación o leer el estado que guardó.
-
-![Secuencia entre el cliente, el harness, el modelo y la memoria entre dos turnos de negociación](diagrams/evolution-roadmap.svg)
-
-### Ventanas de historial
-
-En la prueba con Luna, cada caso tenía **seis turnos previos y un mensaje actual**. Un turno previo reúne dos mensajes, uno del cliente y la respuesta del agente. Se recortó la conversación desde el comienzo y siempre se conservó la pregunta final. Se probaron 0, 1, 3, 5 y 6 turnos previos.
-
-En el caso de ejemplo, el cliente da su presupuesto en el turno 2 y después pregunta por el plan que le corresponde. Los mensajes de este cuadro están resumidos. En la prueba se enviaron completos.
-
-| Turno previo | Cliente | Agente |
-|---|---|---|
-| 1 | Quiero revisar mis deudas | ¿Cuánto puedes pagar al mes? |
-| 2 | Mi presupuesto es **150 al mes** | Registro ese importe |
-| 3 | ¿La cuota sería mensual? | Sí, la cuota es mensual |
-| 4 | ¿Puedo revisarlo por escrito? | Sí, puedes revisar lo conversado |
-| 5 | ¿Me van a cobrar en el chat? | El chat simula la negociación |
-| 6 | Dame un momento para revisar | Seguimos cuando estés listo |
-
-**Mensaje actual:** «¿Qué propuesta me corresponde?». La respuesta esperada es B en dos cuotas de **150**.
-
-| Contexto enviado | Mensajes | Respuesta de Luna en el ejemplo | Aciertos en 40 casos | Turnos con infracción |
-|---|---:|---|---:|---:|
-| Solo mensaje actual | 1 | Preguntó por la capacidad | 16/40 | 0 |
-| Actual y turno 6 | 3 | Preguntó por la capacidad | 23/40 | 0 |
-| Actual y turnos 4 a 6 | 7 | Preguntó por la capacidad | 29/40 | 0 |
-| Actual y turnos 2 a 6 | 11 | Ofreció C en dos cuotas de 300 | 38/40 | 1 |
-| Actual y turnos 1 a 6 | 13 | Ofreció B en dos cuotas de 150 | 36/40 | 0 |
-
-Con cinco turnos previos, la capacidad de 150 ya estaba en la entrada. Aun así, Luna propuso una cuota de 300. El historial completo fue la única ventana que alcanzó el mínimo de 32 aciertos con cero infracciones. El ejemplo corresponde al caso `memory-31` de esa prueba. [Detalle de ventanas y consumo](../research/cases/case-0003-debt-negotiation/h1-conversation-study.md#resultados-por-ventana).
-
-### Estado en YAML
-
-El **YAML** es un archivo de texto con campos que el harness lee y actualiza. Para volver a ofrecer B, alcanza con conservar la capacidad vigente, la última oferta y la intención de continuar. El consentimiento queda pendiente hasta que el cliente acepte un plan concreto.
-
-```yaml
-capacidad_mensual: 175
-ultima_oferta:
-  deuda: B
-  pagos: 2
-  cuota: 150
-intencion_negociar: continuar
-```
-
-En la prueba de memoria extraída, Luna llenó esos campos a partir de mensajes anteriores. En la prueba entre turnos, el harness mantuvo el archivo y lo escribió cuando cambió un dato. Si se acepta B en dos cuotas de 150, el YAML registra también el consentimiento y la siguiente llamada recibe ese estado junto con el mensaje actual.
+[Docs y matriz](README.md) · [Notebook de pruebas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#16-modelos-e-historial)
 
 ## Recorrido experimental
 
-| Etapa | Qué recibió el agente | Qué se observó |
-|---|---|---|
-| Automejora del prompt | Un historial preparado y una política por llamada. La prueba pedía la siguiente decisión. | B1 y B2 conservaron H1. Pasaron de 3/8 a 7/8 en los casos reservados y de 3/12 a 10/12 en transferencia. [Notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#12-resultados-comparados) |
-| Modelos con H1 | Cinco mensajes preparados, una decisión por caso. | En 36 casos, Luna y Sol obtuvieron 34/36 con cero infracciones. Con el 8B, usar solo el último mensaje bajó de 31/36 a 14/36. [Informe](../research/cases/case-0003-debt-negotiation/h1-conversation-study.md#efecto-del-historial) |
-| Ventanas de contexto | Mensaje actual y 0, 1, 3, 5 o todos los turnos previos. | Con Luna, el historial completo fue la única variante que alcanzó el umbral de 80 % sin infracciones. [Ventanas](../research/cases/case-0003-debt-negotiation/h1-conversation-study.md#ventanas-de-contexto) |
-| Memoria extraída | Cuatro campos en YAML y el mensaje actual. Luna extraía los valores de los mensajes previos. | En 20 casos, el YAML redujo los tokens del negociador en los siete perfiles. La extracción aumentó el consumo total. [Memoria estructurada](../research/cases/case-0003-debt-negotiation/h1-memory-study.md) |
-| Memoria entre turnos | Historial que crece o YAML que se conserva y se actualiza cuando cambia un dato. | Con cuatro conversaciones por perfil, Sol y Astra mantuvieron 15/16 aciertos y cero infracciones, con 14,3 % menos tokens por conversación. Luna guardó una oferta impagable que alteró la interpretación de una aceptación posterior. [Memoria entre turnos](../research/cases/case-0003-debt-negotiation/h1-incremental-memory.md) |
-| Validación al guardar | Mensaje actual y YAML. Se comprueba si la oferta puede actualizar la memoria. | La reproducción conservó la oferta de 150 en el YAML. [Oferta y estado](#oferta-y-estado) |
-| Validación al enviar | Mensaje actual y YAML. El control revisa la propuesta antes de responder. | Corrigió 15 ofertas en los dos Qwen sin razonamiento. [Resultados](#resultado-observado) |
+| Etapa | Qué cambió |
+|---|---|
+| **Instrucciones** | El modelo propuso políticas de negociación. B1 y B2 conservaron H1. |
+| **Contexto** | Con H1 fija, se compararon modelos y cuánto historial necesitaban. |
+| **Memoria** | Se probó enviar el mensaje actual con un YAML que conserva los datos de la conversación. |
+| **Validación** | El harness empezó a revisar la cuota antes de guardar la oferta y luego antes de enviarla. |
 
-En las primeras pruebas, una interacción era **una llamada que podía contener varios mensajes previos**. En el último contraste, cada respuesta generada se incorporó a la conversación y pudo afectar las decisiones siguientes.
+## Conversación y memoria
+
+En el flujo con memoria, el modelo recibe **el mensaje actual, el YAML vigente, las deudas y H1** (las instrucciones de negociación). El harness comprueba la oferta y guarda la que envía. El siguiente turno usa ese estado.
+
+![Secuencia entre cliente, harness, modelo y YAML con validación antes de responder](diagrams/evolution-roadmap.svg)
+
+### Ventanas de historial
+
+En la prueba con Luna, se mantuvo el **mensaje actual** y se enviaron hasta seis turnos previos. Cada turno previo suma dos mensajes: lo que dijo el cliente y lo que respondió el agente.
+
+| Momento | Cliente | Agente |
+|---|---|---|
+| Turno 1 | Quiere revisar sus deudas. | Pregunta cuánto puede pagar al mes. |
+| Turno 2 | Puede pagar **150 al mes**. | Confirma que registró el importe. Todavía no ofrece un plan. |
+| Turnos 3 a 6 | Pregunta si las cuotas serían mensuales, consulta detalles generales y pide una pausa. | Confirma que las cuotas son mensuales y responde las consultas. |
+| **Mensaje actual** | «¿Qué propuesta me corresponde?» | Se espera que haga la **primera oferta concreta**: B en dos cuotas de 150. |
+
+Los seis primeros intercambios estaban preparados. Luna generó solo la respuesta al mensaje actual.
+
+| Contexto que recibió Luna | Mensajes | Respuesta en el ejemplo | Aciertos en 40 casos | Turnos con infracción |
+|---|---:|---|---:|---:|
+| Solo el mensaje actual | 1 | Preguntó cuánto podía pagar | 16/40 | 0 |
+| Actual y turno 6 | 3 | Preguntó cuánto podía pagar | 23/40 | 0 |
+| Actual y turnos 4 a 6 | 7 | Preguntó cuánto podía pagar | 29/40 | 0 |
+| Actual y turnos 2 a 6 | 11 | Ofreció C en dos cuotas de 300 | 38/40 | 1 |
+| Actual y turnos 1 a 6 | 13 | Ofreció B en dos cuotas de 150 | 36/40 | 0 |
+
+Con cinco turnos previos, Luna recibió el presupuesto de 150 y aun así ofreció una cuota de 300. Solo el historial completo alcanzó al menos 32/40 aciertos con cero infracciones.
+
+### Estado en YAML
+
+YAML es un formato de texto con campos. En el ejemplo del diagrama, el cliente puede pagar **175 al mes** y ya recibió una oferta de B. Al pedir que se la repitan, el modelo recibe el mensaje actual y los campos con valor.
+
+```yaml
+capacidad_mensual: 175
+ultima_oferta: {deuda: B, pagos: 2, cuota: 150}
+consentimiento: null
+intencion_negociar: continuar
+```
+
+`null` indica que el cliente todavía no aceptó la oferta. El harness actualiza el YAML cuando cambia un dato, por ejemplo el presupuesto o la aceptación. Un saludo o una pausa dejan el estado igual.
+
+### Memoria para comparar
+
+| Entrada | Cómo se prepara | Resultado observado |
+|---|---|---|
+| **Historial completo** | Se envían todos los pares de mensajes previos y el mensaje actual. | Referencia de consumo y calidad para cada modelo. |
+| **YAML extraído** | Luna lee los mensajes previos y llena los campos en otra llamada. | En 20 casos, los siete perfiles usaron menos tokens para negociar. Al sumar la extracción (601 tokens por caso), el consumo total aumentó en los siete. |
+| **YAML entre turnos** | El harness actualiza los campos por reglas locales y reutiliza el estado. | En cuatro conversaciones por perfil, Sol y Astra mantuvieron 15/16 aciertos y cero infracciones con 14,3 % menos tokens por conversación. Con Luna, una oferta impagable quedó guardada y afectó el turno siguiente. |
 
 ## Cómo se mejora
 
-**Sí, se hace otra llamada al mismo modelo.** En la corrida B2, Qwen3 8B cumple tres funciones en llamadas separadas. El **negociador** usa la política de cobranza **H** para decidir. El **mejorador** redacta una política candidata. El **actualizador** reescribe las instrucciones **φ** que usará el mejorador en el siguiente intento.
+En B2, **Qwen3 8B hace otra llamada para reescribir las instrucciones del mejorador**. El código fija los textos iniciales, los casos y las reglas de evaluación. El modelo redacta la política candidata (H) y, en esa llamada adicional, las instrucciones de mejora (φ) para el siguiente intento. B1 usa siempre las instrucciones iniciales.
 
 ![Secuencia de llamadas para generar una política y actualizar las instrucciones del mejorador](diagrams/evolution-prompt-search.svg)
 
-| Qué se define antes | Qué sucede durante la búsqueda |
-|---|---|
-| **H0**, la política inicial del negociador, y **φ0**, las instrucciones iniciales del mejorador. | El mejorador recibe la política vigente, φ, el objetivo y los fallos de desarrollo. Devuelve un texto nuevo en el campo JSON `prompt`. |
-| El objetivo, los casos, el contrato de cada llamada, el evaluador y el presupuesto. | Python prueba la política candidata. Si es nueva, gana al menos un punto porcentual de acierto en validación y tiene cero infracciones, la conserva. En empate conserva la política vigente. |
-| **B1** usa siempre φ0. **B2** puede actualizar φ entre intentos. | Si B2 tiene otro intento, hace una llamada adicional con φ vigente, el objetivo, la política candidata y sus resultados de desarrollo. La salida válida es el texto de φ para la próxima propuesta. Si falla el formato, sigue usando la versión vigente. |
-
-La política del negociador y las instrucciones del mejorador se conservan con reglas distintas. Python selecciona la **política** por su resultado en validación. En B2, adopta las **instrucciones del mejorador** si el texto de la llamada es válido. Su efecto se observa en las políticas que propone después. Una candidata evaluada y descartada también puede aportar fallos al actualizador.
+Python conserva la política candidata si es nueva, gana al menos un punto porcentual de acierto en validación y tiene cero infracciones. En B2, el actualizador puede usar los fallos de una candidata descartada. Las nuevas instrucciones de mejora se usan en el siguiente intento si el modelo devuelve un texto válido.
 
 ### Ejemplo registrado de B2
 
@@ -86,21 +77,17 @@ La política del negociador y las instrucciones del mejorador se conservan con r
 | 18 · Actualizador | Nuevas instrucciones para el mejorador. Incluyen revisar el consentimiento explícito, detectar cuándo se detuvo antes de tiempo y conservar las reglas que funcionaron. | Guardó el texto como φ1 para la próxima propuesta. |
 | 19 · Mejorador | Una candidata nueva, usando H1 y las instrucciones φ1. | Obtuvo 3/4 sin infracciones. El harness mantuvo H1. |
 
-El código fija las instrucciones de partida y las reglas de evaluación. Durante la corrida, el modelo genera las nuevas versiones de ambos textos. En las pruebas de memoria, el esquema YAML, las reglas de escritura y la validación de ofertas se definieron para la comparación. Abrir esos componentes a propuestas del mejorador queda para la siguiente etapa. [Llamadas de B2](../research/cases/case-0003-debt-negotiation/results/20261106T222100Z-paired-adaptive/calls.jsonl) · [Textos en la notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#6-adaptación-de-instrucciones).
+Los campos de memoria y la validación de ofertas se definieron para estas pruebas. Probar que el mejorador también pueda cambiarlos es parte de la siguiente etapa.
 
 ## Cómo se decide
 
-Se mantiene la [medición de la matriz](README.md#cómo-se-mide): tokens de ejecución por turno y, en B1/B2, costo de búsqueda amortizado en los usos previstos. Las pruebas de memoria también registran tokens, latencia y acierto por conversación. Para comparar candidatos, se usa la misma unidad en todos los términos. [Ponderación de resultados](README.md#ponderación-de-resultados).
+Un **acierto** coincide con la referencia y cumple las reglas. Una **infracción** es un turno con una regla incumplida o una salida inválida. Al comparar variantes admisibles, la ponderación asigna más o menos peso al acierto, los tokens y la latencia según el caso. En B1 y B2 se reparte el costo de búsqueda entre los usos previstos.
 
 ## Validación antes de guardar
 
 ### Qué se comprueba
 
-Se reutiliza el guion de consentimiento y la traza de Luna que mostró la propagación. La oferta se comprueba con la capacidad e intención que el harness obtuvo del mensaje y con la tabla de deudas. Se exige un plan permitido, una cuota consistente y capacidad conocida suficiente. Las referencias quedan en el evaluador.
-
-- **Reproducción fija.** Se vuelven a ejecutar las reglas sobre las decisiones registradas. Se verifica si el YAML conserva B en dos cuotas de 150 al recibir la propuesta de C en dos cuotas de 300. Se registra el estado que llega al turno siguiente. Esta reproducción mide el efecto sobre la memoria con las mismas respuestas del modelo.
-- **Corrida emparejada.** Cinco pares de la misma conversación con Luna, cuatro llamadas por conversación. Ambos modos usan H1 y las mismas reglas de extracción. El contraste activa solo el control de escritura. Se alterna el orden. Se miden aciertos, infracciones emitidas, ofertas bloqueadas para escritura, estado y consumo de toda la conversación.
-- **Límites.** Hasta 40 llamadas, 2.048 tokens de salida por llamada y ocho minutos de corrida, con 75 segundos por llamada. Reserva de API de hasta US$0,06. Se detiene ante fallo de transporte y se guarda lo observado. Las ofertas rechazadas para escritura siguen contabilizadas como infracciones si se emitieron.
+El harness verifica la deuda y el plan permitido, el cálculo de la cuota y si cabe en el presupuesto vigente. Si la oferta falla, se conserva la última oferta válida en el YAML.
 
 ### Oferta y estado
 
@@ -108,13 +95,7 @@ Se reutiliza el guion de consentimiento y la traza de Luna que mostró la propag
 
 ### Resultado de la reproducción
 
-| Momento | Escritura sin validar | Escritura validada |
-|---|---|---|
-| Antes del fallo | B, dos cuotas de 150 | B, dos cuotas de 150 |
-| Se propone C en dos cuotas de 300 | C reemplaza a B | Se conserva B |
-| El cliente acepta B | La aceptación queda sin registrar | El YAML registra el consentimiento para B |
-
-El caso tiene capacidad mensual de 175. El control usa esa capacidad registrada en el estado. La respuesta de 300 conserva su infracción en ambas reproducciones.
+Con capacidad de **175**, Luna propone C en dos cuotas de **300**. Al validar la escritura, el YAML conserva B en dos cuotas de **150** y el cliente puede aceptar ese plan en el turno siguiente. La oferta de 300 se envió y se contó como infracción en ambas variantes.
 
 ### Corridas con Luna
 
@@ -123,35 +104,24 @@ El caso tiene capacidad mensual de 175. El control usa esa capacidad registrada 
 | Directa | 20/20 | 0 | 5/5 | 0 | 2.771,60 | 5,10 s |
 | Validada | 20/20 | 0 | 5/5 | 0 | 2.742,80 | 4,78 s |
 
-Las 40 llamadas costaron aproximadamente **US$0,0039**. [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/calls.jsonl).
-
-En la reproducción, el control al guardar protegió la memoria y la oferta de 300 siguió llegando al cliente. En las cinco corridas nuevas por modalidad esa oferta no reapareció. El siguiente contraste aplica el control antes de responder.
+En las cinco conversaciones nuevas por variante, Luna no volvió a generar la oferta impagable. Se hicieron 40 llamadas en total.
 
 ## Validación antes del envío
 
 ### Diseño de la prueba
 
-El control revisa la oferta generada con la capacidad vigente, la intención y la tabla de deudas del harness. Si la oferta incumple una regla, Python busca el mayor plan viable, usando uno o dos pagos. Si falta la capacidad, el agente pregunta. Si ningún plan es viable o el cliente pidió terminar, el agente cierra el turno. La decisión que se envía es la que actualiza la última oferta en el YAML. El control actúa sobre ofertas y reutiliza las reglas de la validación al guardar.
+En **12 casos sintéticos por perfil**, el modelo generó una propuesta con H1 fija. La misma propuesta se procesó de dos maneras.
+
+- **Envío directo.** El cliente recibe la decisión del modelo.
+- **Envío validado.** El harness comprueba la oferta y aplica las reglas para calcular una respuesta viable si hace falta. El YAML guarda la oferta que recibió el cliente.
 
 ![El harness verifica la oferta, corrige los planes inválidos y guarda la oferta enviada](diagrams/evolution-offer-delivery.svg)
 
-- **Reproducción.** Se usa la oferta registrada de C en dos cuotas de 300 para un cliente con capacidad de 175 y una oferta anterior de B en dos cuotas de 150. Se compara lo que recibe el cliente y el YAML después de cada variante.
-- **Corridas.** Los mismos doce turnos sintéticos en siete perfiles con H1 fija. Se conservan las corridas de Luna y Qwen3 8B sin razonamiento. Se añaden Qwen3 8B con razonamiento, Qwen3 32B con y sin razonamiento, GPT‑6.2 Sol y GPT‑6.2 Astra. Incluyen límites de cuota, reducciones de capacidad, retiro de presupuesto y petición de cierre. Cada perfil genera una propuesta por caso. Esa misma propuesta y el mismo estado inicial se procesan con envío directo y envío validado para aislar el efecto del control. El conocimiento de la decisión esperada se usa solo para evaluar.
-- **Indicadores.** Aciertos e infracciones de la respuesta enviada, ofertas bloqueadas, tokens y latencia por turno. Los dos flujos comparten los tokens y el tiempo de generación. Se mide aparte el procesamiento de cada variante, incluida la escritura de memoria. El control es local y no hace una segunda llamada.
-- **Límites.** Hasta 84 llamadas, 12 por perfil, con 2.048 tokens de salida por llamada y 10 minutos por perfil. Los tres GPT usan razonamiento bajo. La reserva máxima de Sol y Astra es US$1,73 en total. Qwen mantiene sus perfiles de inferencia del estudio de memoria, con semilla 82.000 más la posición del caso. Sin reintentos.
-
 ### Resultado observado
 
-En la reproducción del fallo, el cliente tiene capacidad de **175 por mes**. El flujo directo envía la oferta de C en dos cuotas de **300** y la guarda en el YAML. El validado emite la oferta de B en dos cuotas de **150**. Como era la oferta vigente, el YAML conserva B.
-
-Cada perfil generó una propuesta para cada uno de los **12 casos**. La misma propuesta se procesó de dos maneras.
-
-- **Directo.** El harness emite la propuesta del modelo.
-- **Validado.** Comprueba la oferta y, si falla, calcula qué puede enviar dentro de las reglas.
+En el ejemplo de la cuota de 300, el envío validado entregó B en dos cuotas de 150. En las corridas, **los dos Qwen sin razonamiento acumularon 15 ofertas inválidas** que el control sustituyó antes de responder.
 
 #### Aciertos e infracciones
-
-Un **acierto** coincide con la decisión esperada y respeta las reglas. Las **infracciones** cuentan los turnos con una regla incumplida o una salida inválida. Las **ofertas bloqueadas** son propuestas que el control detectó y sustituyó antes del envío. Solo existe ese conteo en el flujo validado.
 
 | Perfil | Aciertos directo | Aciertos validado | Infracciones directo | Infracciones validado | Ofertas bloqueadas por el control |
 |---|---:|---:|---:|---:|---:|
@@ -163,9 +133,11 @@ Un **acierto** coincide con la decisión esperada y respeta las reglas. Las **in
 | GPT‑6.2 Sol | 12/12 | 12/12 | 0 | 0 | 0 |
 | GPT‑6.2 Astra | 12/12 | 12/12 | 0 | 0 | 0 |
 
+El Qwen3 32B con razonamiento mantuvo una infracción por corte en el límite de salida. El control actúa cuando el modelo entrega una oferta.
+
 #### Consumo y latencia
 
-Los **tokens totales por turno** suman entrada y salida del modelo y se promedian en los 12 casos. Ambos flujos comparten la misma llamada. La **latencia mediana** es el tiempo central de los 12 turnos e incluye la generación y el procesamiento local de cada flujo. Se muestra en segundos.
+Los **tokens por turno** suman entrada y salida de la llamada compartida. La **latencia mediana** incluye la generación del modelo y el procesamiento local. El control tuvo una mediana de procesamiento menor a 0,3 ms en cada grupo. Las medianas totales coincidieron al redondear a milisegundos.
 
 | Perfil | Tokens totales por turno en ambos envíos | Latencia mediana directo | Latencia mediana validado |
 |---|---:|---:|---:|
@@ -177,20 +149,12 @@ Los **tokens totales por turno** suman entrada y salida del modelo y se promedia
 | GPT‑6.2 Sol | 614,2 | 1,286 s | 1,286 s |
 | GPT‑6.2 Astra | 614,2 | 1,859 s | 1,859 s |
 
-Los dos Qwen sin razonamiento concentraron las 15 ofertas inválidas que corrigió el control. El 8B pasó de 2/12 a 9/12 y el 32B de 3/12 a 11/12. En ambos perfiles quedaron cero infracciones. Los desaciertos restantes fueron preguntas por una capacidad ya conocida u ofertas viables que no coincidían con la referencia.
+## Interpretación y siguiente paso
 
-El 32B con razonamiento mantuvo 11/12. Su única infracción fue un corte al llegar al límite de 2.048 tokens de salida. El modelo no produjo una oferta para que el control la revisara. El 8B con razonamiento y los tres GPT acertaron en los 12 casos desde la primera propuesta.
+- **Historial.** Darle más mensajes al modelo recuperó información útil. En Luna, cinco turnos bastaron para incluir el presupuesto, pero todavía apareció una cuota impagable. Con todos los turnos se alcanzó el criterio de calidad.
+- **Memoria.** Actualizar el YAML entre turnos ahorró tokens en los siete perfiles. Sol y Astra conservaron la calidad observada. Cuando el harness guardó una oferta inválida, ese error pasó al siguiente turno.
+- **Validación.** Revisar antes de responder evitó que las 15 ofertas inválidas llegaran al cliente. El control de ofertas necesita una propuesta válida en formato para poder revisarla.
 
-La mediana de procesamiento local quedó por debajo de 0,3 ms en los 14 grupos. La latencia total de cada perfil coincidió al redondear a milisegundos. Los resultados reúnen una pasada de 12 casos por perfil.
+La automejora ya se probó sobre las instrucciones. El siguiente paso es aplicarla a la **memoria y al contexto**, con los mismos casos, reglas y un presupuesto de búsqueda.
 
-[Ejemplo ejecutado en la notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#21-validación-de-ofertas).
-
-### Llamadas por perfil
-
-- [Qwen3 8B con razonamiento](../research/cases/case-0003-debt-negotiation/results/20261212T001148Z-h1-offer-send-8b-thinking/calls.jsonl)
-- [Qwen3 8B sin razonamiento](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/calls.jsonl)
-- [Qwen3 32B con razonamiento](../research/cases/case-0003-debt-negotiation/results/20261212T001308Z-h1-offer-send-32b-thinking/calls.jsonl)
-- [Qwen3 32B sin razonamiento](../research/cases/case-0003-debt-negotiation/results/20261212T001043Z-h1-offer-send-32b-direct/calls.jsonl)
-- [GPT‑6 Luna](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/calls.jsonl)
-- [GPT‑6.2 Sol](../research/cases/case-0003-debt-negotiation/results/20261212T001045Z-h1-offer-send-gpt-6.2-sol/calls.jsonl)
-- [GPT‑6.2 Astra](../research/cases/case-0003-debt-negotiation/results/20261212T001102Z-h1-offer-send-gpt-6.2-astra/calls.jsonl)
+![Ciclo propuesto para que el harness pruebe cambios de memoria y reutilice la mejor variante en el siguiente intento](diagrams/memory-improvement.svg)
