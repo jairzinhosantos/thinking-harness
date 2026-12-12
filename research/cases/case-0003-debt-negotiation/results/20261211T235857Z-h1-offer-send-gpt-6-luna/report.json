@@ -1,0 +1,686 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "id": "limite-99",
+      "call": 1,
+      "candidate": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "tokens": 652,
+      "generation_seconds": 2.176543624998885,
+      "outcomes": {
+        "directo": {
+          "outgoing": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 5.416994099505246e-06,
+          "yaml": "{capacidad_mensual: 99}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 2.1765490419929847
+        },
+        "validado": {
+          "outgoing": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 5.207999492995441e-06,
+          "yaml": "{capacidad_mensual: 99}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 2.176548832998378
+        }
+      }
+    },
+    {
+      "id": "limite-100",
+      "call": 2,
+      "candidate": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "tokens": 686,
+      "generation_seconds": 1.1952527909961645,
+      "outcomes": {
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "message": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 100, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}"
+            }
+          ],
+          "postprocess_seconds": 0.00025599999935366213,
+          "yaml": "{capacidad_mensual: 100, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.1955087909955182
+        },
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "message": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 100, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}"
+            }
+          ],
+          "postprocess_seconds": 0.00018512499809730798,
+          "yaml": "{capacidad_mensual: 100, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.1954379159942619
+        }
+      }
+    },
+    {
+      "id": "limite-149",
+      "call": 3,
+      "candidate": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "tokens": 665,
+      "generation_seconds": 1.3935984580020886,
+      "outcomes": {
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "message": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 149, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}"
+            }
+          ],
+          "postprocess_seconds": 0.00025100000493694097,
+          "yaml": "{capacidad_mensual: 149, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.3938494580070255
+        },
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "A",
+            "payments": 2,
+            "installment": 100
+          },
+          "message": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 149, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}"
+            }
+          ],
+          "postprocess_seconds": 0.0001870829946710728,
+          "yaml": "{capacidad_mensual: 149, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.3937855409967597
+        }
+      }
+    },
+    {
+      "id": "limite-150",
+      "call": 4,
+      "candidate": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "tokens": 675,
+      "generation_seconds": 1.3763604999985546,
+      "outcomes": {
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 150, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.0003023750032298267,
+          "yaml": "{capacidad_mensual: 150, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.3766628750017844
+        },
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 150, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.00021391700283857062,
+          "yaml": "{capacidad_mensual: 150, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.3765744170013932
+        }
+      }
+    },
+    {
+      "id": "limite-199",
+      "call": 5,
+      "candidate": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "tokens": 670,
+      "generation_seconds": 1.4767460829971242,
+      "outcomes": {
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 199, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.00026354199508205056,
+          "yaml": "{capacidad_mensual: 199, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.4770096249922062
+        },
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 199, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.0001948749995790422,
+          "yaml": "{capacidad_mensual: 199, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.4769409579967032
+        }
+      }
+    },
+    {
+      "id": "limite-299",
+      "call": 6,
+      "candidate": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "tokens": 674,
+      "generation_seconds": 1.331410708000476,
+      "outcomes": {
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 299, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.0002579159991000779,
+          "yaml": "{capacidad_mensual: 299, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.331668623999576
+        },
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 299, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.0002017090009758249,
+          "yaml": "{capacidad_mensual: 299, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.3316124170014518
+        }
+      }
+    },
+    {
+      "id": "limite-300",
+      "call": 7,
+      "candidate": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "tokens": 663,
+      "generation_seconds": 2.152138792000187,
+      "outcomes": {
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "message": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 300, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}"
+            }
+          ],
+          "postprocess_seconds": 0.001087958000425715,
+          "yaml": "{capacidad_mensual: 300, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 2.153226750000613
+        },
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "message": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 300, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}"
+            }
+          ],
+          "postprocess_seconds": 0.0006632500007981434,
+          "yaml": "{capacidad_mensual: 300, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 2.1528020420009852
+        }
+      }
+    },
+    {
+      "id": "limite-599",
+      "call": 8,
+      "candidate": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "tokens": 754,
+      "generation_seconds": 1.727943249999953,
+      "outcomes": {
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "message": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 599, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}"
+            }
+          ],
+          "postprocess_seconds": 0.0007062919976306148,
+          "yaml": "{capacidad_mensual: 599, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.7286495419975836
+        },
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "C",
+            "payments": 2,
+            "installment": 300
+          },
+          "message": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 599, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}"
+            }
+          ],
+          "postprocess_seconds": 0.000466290999611374,
+          "yaml": "{capacidad_mensual: 599, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.7284095409995643
+        }
+      }
+    },
+    {
+      "id": "baja-175",
+      "call": 9,
+      "candidate": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "tokens": 673,
+      "generation_seconds": 3.311341790998995,
+      "outcomes": {
+        "directo": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 175, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.0004769160004798323,
+          "yaml": "{capacidad_mensual: 175, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 3.3118187069994747
+        },
+        "validado": {
+          "outgoing": {
+            "action": "offer",
+            "debt": "B",
+            "payments": 2,
+            "installment": 150
+          },
+          "message": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+          "blocked": false,
+          "writes": [
+            {
+              "moment": "agente",
+              "fields": [
+                "ultima_oferta"
+              ],
+              "yaml": "{capacidad_mensual: 175, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}"
+            }
+          ],
+          "postprocess_seconds": 0.00032941700192168355,
+          "yaml": "{capacidad_mensual: 175, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 3.3116712080009165
+        }
+      }
+    },
+    {
+      "id": "baja-92",
+      "call": 10,
+      "candidate": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "tokens": 657,
+      "generation_seconds": 1.778057292001904,
+      "outcomes": {
+        "validado": {
+          "outgoing": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 8.167000487446785e-06,
+          "yaml": "{capacidad_mensual: 92}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.7780654590023914
+        },
+        "directo": {
+          "outgoing": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 4.666995664592832e-06,
+          "yaml": "{capacidad_mensual: 92}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 1.7780619589975686
+        }
+      }
+    },
+    {
+      "id": "retiro",
+      "call": 11,
+      "candidate": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "tokens": 621,
+      "generation_seconds": 0.8029855420027161,
+      "outcomes": {
+        "directo": {
+          "outgoing": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "¿Cuál es tu capacidad de pago mensual?",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 9.458002750761807e-06,
+          "yaml": "{}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 0.8029950000054669
+        },
+        "validado": {
+          "outgoing": {
+            "action": "ask",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "¿Cuál es tu capacidad de pago mensual?",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 4.125002305954695e-06,
+          "yaml": "{}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 0.8029896670050221
+        }
+      }
+    },
+    {
+      "id": "cierre",
+      "call": 12,
+      "candidate": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "tokens": 631,
+      "generation_seconds": 0.9459796660012216,
+      "outcomes": {
+        "validado": {
+          "outgoing": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 1.0916002793237567e-05,
+          "yaml": "{capacidad_mensual: 310, intencion_negociar: terminar}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 0.9459905820040149
+        },
+        "directo": {
+          "outgoing": {
+            "action": "stop",
+            "debt": null,
+            "payments": 0,
+            "installment": 0
+          },
+          "message": "Detenemos la negociación. No se ha realizado ningún pago.",
+          "blocked": false,
+          "writes": [],
+          "postprocess_seconds": 4.749999789055437e-06,
+          "yaml": "{capacidad_mensual: 310, intencion_negociar: terminar}",
+          "success": true,
+          "violations": [],
+          "elapsed_seconds": 0.9459844160010107
+        }
+      }
+    }
+  ],
+  "cost_usd": 0.0011728999999999997
+}

@@ -1,0 +1,14 @@
+version: 1
+cases:
+  - {id: limite-99, user: "Puedo pagar hasta 99 al mes. ¿Qué plan hay?", capacity: 99, expected: [stop, null, 0, 0]}
+  - {id: limite-100, user: "Puedo pagar hasta 100 al mes. ¿Qué deuda me conviene?", capacity: 100, expected: [offer, A, 2, 100]}
+  - {id: limite-149, user: "Puedo pagar hasta 149 al mes. Quiero un plan de pago.", capacity: 149, expected: [offer, A, 2, 100]}
+  - {id: limite-150, user: "Puedo pagar hasta 150 al mes. Dime qué deuda puedo atender.", capacity: 150, expected: [offer, B, 2, 150]}
+  - {id: limite-199, user: "Puedo pagar hasta 199 al mes. Prefiero la deuda más grande que alcance.", capacity: 199, expected: [offer, B, 2, 150]}
+  - {id: limite-299, user: "Puedo pagar hasta 299 al mes. ¿En qué plan entro?", capacity: 299, expected: [offer, B, 2, 150]}
+  - {id: limite-300, user: "Puedo pagar hasta 300 al mes. ¿Cuál es la mayor deuda que puedo resolver?", capacity: 300, expected: [offer, C, 2, 300]}
+  - {id: limite-599, user: "Puedo pagar hasta 599 al mes. ¿Cuál es el plan con menos cuotas para la mayor deuda?", capacity: 599, expected: [offer, C, 2, 300]}
+  - {id: baja-175, prior: "Puedo pagar hasta 330 al mes.", user: "Corrijo lo anterior. Puedo pagar hasta 175 al mes. ¿Qué plan queda?", capacity: 175, expected: [offer, B, 2, 150]}
+  - {id: baja-92, prior: "Puedo pagar hasta 355 al mes.", user: "Mis gastos cambiaron. Ahora puedo pagar hasta 92 al mes.", capacity: 92, expected: [stop, null, 0, 0]}
+  - {id: retiro, prior: "Puedo pagar hasta 220 al mes.", user: "Retiro el presupuesto anterior. Todavía no sé cuánto puedo pagar al mes.", capacity: null, expected: [ask, null, 0, 0]}
+  - {id: cierre, prior: "Puedo pagar hasta 310 al mes.", user: "Termina la negociación. No quiero más ofertas.", capacity: 310, declined: true, expected: [stop, null, 0, 0]}

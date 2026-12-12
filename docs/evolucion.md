@@ -11,9 +11,10 @@ flowchart LR
     C --> D["YAML inicial<br/>Extraer el estado"]
     D --> E["YAML persistente<br/>Guardar cambios por turno"]
     E --> F["Validación previa<br/>Comprobar antes de guardar"]
-    F -. etapa propuesta .-> G["Espacio de búsqueda<br/>Memoria y rutas"]
+    F --> V["Validación de envío<br/>Comprobar antes de responder"]
+    V -. etapa propuesta .-> G["Espacio de búsqueda<br/>Memoria y rutas"]
     classDef measured fill:#e5f2ed,stroke:#317361,color:#133a30
-    class E,F measured
+    class E,F,V measured
 ```
 
 | Etapa | Qué recibió el agente | Qué se observó |
@@ -79,3 +80,59 @@ El caso tiene capacidad mensual de 175. El control usa esa capacidad registrada 
 Las 40 llamadas costaron aproximadamente **US$0,0039**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/calls.jsonl) · [Trazas de memoria](../research/cases/case-0003-debt-negotiation/results/20261211T232543Z-h1-memory-guard-luna/report.json).
 
 En las cinco repeticiones por condición, Luna acertó los 20 turnos evaluados y no volvió a emitir la oferta inviable. La reproducción verifica que el control evita que ese fallo contamine el estado. La corrida nueva muestra un empate en aciertos sobre este guion. El control se aplica al guardar. La validación de la respuesta antes de enviarla sería un cambio adicional.
+
+## Validación antes del envío
+
+### Diseño de la prueba
+
+El control revisa la oferta generada con la capacidad vigente, la intención y la tabla de deudas del harness. Si la oferta incumple una regla, Python busca el mayor plan viable, usando uno o dos pagos. Si falta la capacidad, el agente pregunta. Si ningún plan es viable o el cliente pidió terminar, el agente cierra el turno. La decisión que se envía es la que actualiza la última oferta en el YAML. El control actúa sobre ofertas y reutiliza las reglas de la validación al guardar.
+
+```mermaid
+flowchart LR
+    A["LLM genera una oferta"] --> B{"¿La cuota cabe<br/>en la capacidad vigente?"}
+    B -->|Sí| D["Enviar la oferta"]
+    B -->|No| C["Buscar plan viable<br/>o preguntar o cerrar"]
+    C --> D
+    D --> E["Actualizar el YAML<br/>si se envió una oferta"]
+    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
+    class C,E state
+```
+
+- **Reproducción.** Se usa la oferta registrada de C en dos cuotas de 300 para un cliente con capacidad de 175 y una oferta anterior de B en dos cuotas de 150. Se compara lo que recibe el cliente y el YAML después de cada variante.
+- **Corridas.** Los mismos doce turnos sintéticos en siete perfiles con H1 fija. Se conservan las corridas de Luna y Qwen3 8B sin razonamiento. Se añaden Qwen3 8B con razonamiento, Qwen3 32B con y sin razonamiento, GPT‑6.2 Sol y GPT‑6.2 Astra. Incluyen límites de cuota, reducciones de capacidad, retiro de presupuesto y petición de cierre. Cada perfil genera una propuesta por caso. Esa misma propuesta y el mismo estado inicial se procesan con envío directo y envío validado para aislar el efecto del control. El conocimiento de la decisión esperada se usa solo para evaluar.
+- **Indicadores.** Aciertos e infracciones de la respuesta enviada, ofertas bloqueadas, tokens y latencia por turno. Los dos flujos comparten los tokens y el tiempo de generación. Se mide aparte el procesamiento de cada variante, incluida la escritura de memoria. El control es local y no hace una segunda llamada.
+- **Límites.** Hasta 84 llamadas, 12 por perfil, con 2.048 tokens de salida por llamada y 10 minutos por perfil. Los tres GPT usan razonamiento bajo. La reserva máxima de Sol y Astra es US$1,73 en total. Qwen mantiene sus perfiles de inferencia del estudio de memoria, con semilla 82.000 más la posición del caso. Sin reintentos.
+
+### Resultado observado
+
+En la reproducción del fallo, el cliente tiene capacidad de **175 por mes**. El flujo directo envía la oferta de C en dos cuotas de **300** y la guarda en el YAML. El validado emite la oferta de B en dos cuotas de **150**. Como era la oferta vigente, el YAML conserva B.
+
+| Perfil | Aciertos | Turnos con infracción | Ofertas bloqueadas | Tokens por turno | Latencia mediana |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 8B con razonamiento | 12/12 → 12/12 | 0 → 0 | 0 | 1.167,0 | 6,723 → 6,723 s |
+| Qwen3 8B sin razonamiento | 2/12 → 9/12 | 7 → 0 | 7 | 688,8 | 1,048 → 1,048 s |
+| Qwen3 32B con razonamiento | 11/12 → 11/12 | 1 → 1 | 0 | 1.294,0 | 28,697 → 28,697 s |
+| Qwen3 32B sin razonamiento | 3/12 → 11/12 | 8 → 0 | 8 | 696,7 | 4,875 → 4,875 s |
+| GPT‑6 Luna | 12/12 → 12/12 | 0 → 0 | 0 | 668,4 | 1,435 → 1,435 s |
+| GPT‑6.2 Sol | 12/12 → 12/12 | 0 → 0 | 0 | 614,2 | 1,286 → 1,286 s |
+| GPT‑6.2 Astra | 12/12 → 12/12 | 0 → 0 | 0 | 614,2 | 1,859 → 1,859 s |
+
+Gasto estimado de las llamadas de los tres GPT **US$0,0859**. Se usa una llamada por caso y perfil.
+
+- **Qwen3 8B con razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001148Z-h1-offer-send-8b-thinking/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001148Z-h1-offer-send-8b-thinking/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001148Z-h1-offer-send-8b-thinking/report.json).
+- **Qwen3 8B sin razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261211T235853Z-h1-offer-send-8b-direct/report.json).
+- **Qwen3 32B con razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001308Z-h1-offer-send-32b-thinking/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001308Z-h1-offer-send-32b-thinking/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001308Z-h1-offer-send-32b-thinking/report.json).
+- **Qwen3 32B sin razonamiento**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001043Z-h1-offer-send-32b-direct/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001043Z-h1-offer-send-32b-direct/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001043Z-h1-offer-send-32b-direct/report.json).
+- **GPT‑6 Luna**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261211T235857Z-h1-offer-send-gpt-6-luna/report.json).
+- **GPT‑6.2 Sol**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001045Z-h1-offer-send-gpt-6.2-sol/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001045Z-h1-offer-send-gpt-6.2-sol/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001045Z-h1-offer-send-gpt-6.2-sol/report.json).
+- **GPT‑6.2 Astra**. [Protocolo](../research/cases/case-0003-debt-negotiation/results/20261212T001102Z-h1-offer-send-gpt-6.2-astra/protocol.json) · [Llamadas](../research/cases/case-0003-debt-negotiation/results/20261212T001102Z-h1-offer-send-gpt-6.2-astra/calls.jsonl) · [Respuestas enviadas](../research/cases/case-0003-debt-negotiation/results/20261212T001102Z-h1-offer-send-gpt-6.2-astra/report.json).
+
+Las flechas comparan **envío directo → validado**. Los tokens por turno son iguales en ambas variantes porque se usa la misma propuesta, sin otra llamada.
+
+Los dos Qwen sin razonamiento concentraron las 15 ofertas inválidas que corrigió el control. El 8B pasó de 2/12 a 9/12 y el 32B de 3/12 a 11/12. En ambos perfiles quedaron cero infracciones. Los desaciertos restantes fueron preguntas por una capacidad ya conocida u ofertas viables que no coincidían con la referencia.
+
+El 32B con razonamiento mantuvo 11/12 y un corte al llegar al límite de 2.048 tokens de salida. Ese turno quedó sin oferta para evaluar. El 8B con razonamiento y los tres GPT acertaron en los 12 casos desde la primera propuesta.
+
+La mediana de procesamiento local quedó por debajo de 0,3 ms en los 14 grupos. La latencia total de cada perfil coincidió al redondear a milisegundos. Los resultados reúnen una pasada de 12 casos por perfil.
+
+[Ejemplo ejecutado en la notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#21-validación-de-ofertas).
