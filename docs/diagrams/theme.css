@@ -16,6 +16,12 @@
   #my-svg .taskTextOutsideRight {
     fill: #e6edf3;
   }
+  #my-svg text.actor-box > tspan {
+    fill: #24292f;
+  }
+  #my-svg .loopText > tspan {
+    fill: #e6edf3 !important;
+  }
   #my-svg .messageLine0,
   #my-svg .messageLine1 {
     stroke: #9eabb8;
