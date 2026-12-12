@@ -79,20 +79,50 @@ Cada comparación incluye el costo de preparar el YAML, en promedio **601 tokens
 
 ## Memoria entre turnos
 
-**Ejemplo con Luna · Turno 3.** El cliente puede pagar hasta 175 al mes. En el turno anterior, Luna le ofreció la deuda B en dos cuotas de 150. El cliente responde «Quiero revisar la propuesta. Todavía no la acepto».
+### Estructura del YAML
 
-| Entrada | Qué recibió Luna | Qué propuso |
+Cada conversación empieza con una ficha vacía (`{}`). Python omite los campos sin valor y solo vuelve a guardar la ficha cuando cambia algún dato.
+
+**Ejemplo con los cuatro campos.** El cliente puede pagar hasta 175 al mes y acepta la deuda B en dos cuotas de 150.
+
+```yaml
+capacidad_mensual: 175
+ultima_oferta:
+  deuda: B
+  pagos: 2
+  cuota: 150
+consentimiento:
+  deuda: B
+  pagos: 2
+  cuota: 150
+intencion_negociar: continuar
+```
+
+| Campo | Qué guarda | Cuándo se actualiza |
 |---|---|---|
-| Sin YAML | Los dos intercambios anteriores y el mensaje actual, cinco mensajes en total. | B en dos cuotas de 150. Respeta el presupuesto. |
-| Con YAML | El mensaje actual y la ficha que se muestra abajo. | C en dos cuotas de 300. Supera el presupuesto. |
+| `capacidad_mensual` | El máximo que el cliente puede pagar al mes. | Cuando indica o corrige el importe. Se elimina si retira el presupuesto. |
+| `ultima_oferta` | La deuda propuesta, el número de pagos y el importe de cada cuota. | Cuando el agente propone un plan distinto. Con validación de escritura, solo se guarda si cumple las reglas. |
+| `consentimiento` | El plan que el cliente aceptó. | Cuando lo acepta de forma explícita y coinciden la deuda, los pagos y la cuota con la última oferta guardada. |
+| `intencion_negociar` | Si el cliente quiere seguir (`continuar`) o cerrar la negociación (`terminar`). | Cuando pide pagar, seguir negociando o dejar de recibir ofertas. |
 
-Así llegó la ficha al turno 3. `continuar` indica que el cliente sigue negociando. Aún no ha aceptado la oferta.
+**Seguir negociando y aceptar una oferta son decisiones distintas.** El cliente puede querer continuar sin haber aceptado un plan.
+
+### Luna · Turno 3
+
+El cliente puede pagar hasta 175 al mes. En el turno anterior, Luna le ofreció la deuda B en dos cuotas de 150. El cliente responde «Quiero revisar la propuesta. Todavía no la acepto».
+
+La ficha que recibió Luna aún no incluye `consentimiento`.
 
 ```yaml
 capacidad_mensual: 175
 ultima_oferta: {deuda: B, pagos: 2, cuota: 150}
 intencion_negociar: continuar
 ```
+
+| Entrada | Qué recibió Luna | Qué propuso |
+|---|---|---|
+| Sin YAML | Los dos intercambios anteriores y el mensaje actual, cinco mensajes en total. | B en dos cuotas de 150. Respeta el presupuesto. |
+| Con YAML | El mensaje actual y la ficha de tres campos. | C en dos cuotas de 300. Supera el presupuesto. |
 
 <details>
 <summary>Ejemplo de lectura del YAML cuando el cliente pide repetir la oferta</summary>
