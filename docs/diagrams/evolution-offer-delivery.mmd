@@ -1,0 +1,12 @@
+---
+config:
+  htmlLabels: false
+---
+flowchart LR
+    A["LLM genera una oferta"] --> B{"¿La cuota cabe<br/>en la capacidad vigente?"}
+    B -->|Sí| D["Enviar la oferta"]
+    B -->|No| C["Buscar plan viable<br/>o preguntar o cerrar"]
+    C --> D
+    D --> E["Actualizar el YAML<br/>si se envió una oferta"]
+    classDef state fill:#e5f2ed,stroke:#317361,color:#133a30
+    class C,E state

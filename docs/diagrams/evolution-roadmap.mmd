@@ -1,0 +1,26 @@
+---
+config:
+  htmlLabels: false
+  flowchart:
+    nodeSpacing: 20
+    rankSpacing: 30
+---
+flowchart TB
+    subgraph initial[" "]
+        direction LR
+        A["H0 y H1<br/>Mejorar instrucciones"] --> B["H1 fija<br/>Comparar modelos"]
+        B --> C["Ventanas<br/>Elegir cuánto historial enviar"]
+        C --> D["YAML inicial<br/>Extraer el estado"]
+    end
+    subgraph extension[" "]
+        direction LR
+        E["YAML persistente<br/>Guardar cambios por turno"]
+        E --> F["Validación previa<br/>Comprobar antes de guardar"]
+        F --> V["Validación de envío<br/>Comprobar antes de responder"]
+        V -. etapa propuesta .-> G["Espacio de búsqueda<br/>Memoria y rutas"]
+    end
+    initial --> extension
+    style initial fill:transparent,stroke:transparent
+    style extension fill:transparent,stroke:transparent
+    classDef measured fill:#e5f2ed,stroke:#317361,color:#133a30
+    class E,F,V measured
