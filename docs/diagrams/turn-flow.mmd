@@ -2,8 +2,8 @@
 config:
   sequence:
     mirrorActors: false
-    actorMargin: 50
-    messageMargin: 17
+    actorMargin: 56
+    messageMargin: 20
     noteMargin: 6
     boxMargin: 5
     wrap: true
@@ -11,25 +11,24 @@ config:
 ---
 sequenceDiagram
     actor C as Cliente
-    participant H as Harness
-    participant L as Luna · Extracción
-    participant P as Python · Memoria
-    participant M as Negociador con H1
-    C->>H: Consulta actual
+    participant P as Harness · Python
+    participant E as Luna · Extracción
+    participant N as Negociador con H1
+    C->>P: Mensaje actual
     rect rgba(112,136,163,0.08)
-        Note over H,M: Opción 1 · Historial completo o recortado
-        H->>M: Mensajes previos seleccionados + consulta actual
+        Note over P,N: Opción 1 · Historial sin YAML
+        P->>N: Historial completo o recortado + mensaje actual
     end
     rect rgba(6,119,101,0.09)
-        Note over H,M: Opción 2 · Luna prepara un YAML por caso
-        H->>L: Historial filtrado
-        L-->>H: Datos para el YAML
-        H->>M: Mismo YAML para los siete perfiles + consulta actual
+        Note over P,N: Opción 2 · YAML extraído una vez por caso
+        P->>E: Historial previo filtrado
+        E-->>P: Datos en JSON
+        P->>N: YAML compartido + mensaje actual
     end
     rect rgba(112,136,163,0.08)
-        Note over H,M: Opción 3 · Python actualiza el YAML de cada conversación
-        H->>P: Actualizar solo si cambia un dato
-        P->>M: YAML + consulta actual
+        Note over P,N: Opción 3 · YAML actualizado por Python entre turnos
+        P->>P: Registrar cambios
+        P->>N: YAML de la conversación + mensaje actual
     end
-    M-->>H: Decisión de negociación
-    H-->>C: Respuesta al cliente
+    N-->>P: Una decisión en JSON por consulta
+    P-->>C: Mensaje redactado por Python
