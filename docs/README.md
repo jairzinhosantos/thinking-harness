@@ -171,6 +171,8 @@ $$
 
 El criterio se cumple si $Q_{\mathrm{val}}(\widetilde H_{t+1})-Q_{\mathrm{val}}(H_t)\geq 0{,}01$ y $V_{\mathrm{val}}(\widetilde H_{t+1})=0$. Las proporciones se expresan entre 0 y 1.
 
+**Llamada al actualizador.** En B2, el mismo modelo genera un nuevo texto para las instrucciones del mejorador en una llamada separada. [Secuencia y ejemplo de B2](evolucion.md#cómo-se-mejora).
+
 **Siguiente intento.** En B1, $\phi_{t+1}=\phi_0$. En B2, si queda otro intento y el actualizador devuelve instrucciones válidas, se usan $\phi_{t+1}=U_L(\phi_t,O,\widetilde H_{t+1},F_{\mathrm{dev}}(\widetilde H_{t+1}))$. Si no se actualizan, se conserva $\phi_t$. Una propuesta descartada después de evaluarse puede aportar fallos para esa revisión. El ciclo sigue con $(H_{t+1},\phi_{t+1})$ hasta el límite de intentos o presupuesto.
 
 **Ejemplo de búsqueda.** La política inicial acertó 0/4 casos de validación.

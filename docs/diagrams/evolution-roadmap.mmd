@@ -1,26 +1,36 @@
 ---
 config:
-  htmlLabels: false
-  flowchart:
-    nodeSpacing: 20
-    rankSpacing: 30
+  sequence:
+    mirrorActors: false
+    actorMargin: 58
+    messageMargin: 22
+    noteMargin: 12
+    wrap: true
+    wrapPadding: 12
 ---
-flowchart TB
-    subgraph initial[" "]
-        direction LR
-        A["H0 y H1<br/>Mejorar instrucciones"] --> B["H1 fija<br/>Comparar modelos"]
-        B --> C["Ventanas<br/>Elegir cuánto historial enviar"]
-        C --> D["YAML inicial<br/>Extraer el estado"]
+sequenceDiagram
+    actor C as Cliente
+    participant H as Harness
+    participant M as Modelo
+    participant Y as Memoria YAML
+    C->>H: Puedo pagar 175 al mes
+    H->>M: H1 + deudas + mensaje actual
+    M-->>H: Ofrecer B en dos cuotas de 150
+    H-->>C: Te ofrezco B en dos cuotas de 150
+    opt Con memoria YAML
+        H->>Y: Guardar capacidad y oferta
     end
-    subgraph extension[" "]
-        direction LR
-        E["YAML persistente<br/>Guardar cambios por turno"]
-        E --> F["Validación previa<br/>Comprobar antes de guardar"]
-        F --> V["Validación de envío<br/>Comprobar antes de responder"]
-        V -. etapa propuesta .-> G["Espacio de búsqueda<br/>Memoria y rutas"]
+    C->>H: ¿Me repites la propuesta?
+    alt Contexto con historial
+        H->>M: H1 + deudas + mensajes previos seleccionados + mensaje actual
+    else Contexto con memoria
+        H->>Y: Leer capacidad, última oferta y consentimiento
+        Y-->>H: Capacidad de 175 y oferta B en dos cuotas de 150
+        H->>M: H1 + deudas + estado YAML + mensaje actual
     end
-    initial --> extension
-    style initial fill:transparent,stroke:transparent
-    style extension fill:transparent,stroke:transparent
-    classDef measured fill:#e5f2ed,stroke:#317361,color:#133a30
-    class E,F,V measured
+    M-->>H: Propuesta de pago
+    Note over H: Valida deuda, cuotas y capacidad
+    H-->>C: Envía el plan viable
+    opt Con memoria YAML
+        H->>Y: Actualizar la oferta si cambió
+    end
