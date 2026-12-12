@@ -13,13 +13,13 @@ import yaml
 import models
 import task
 import h1_incremental_memory as replay
-from h1_conversation_study import ResponsesClient, SOURCE_RUN
+from h1_conversation_study import API_RATES, ResponsesClient, SOURCE_RUN
+from h1_memory_study import LOCAL, MODELS
 from h1_memory_guard import REFERENCE, offer_is_valid
 
 CASE = task.CASE_DIR
 FIXTURE = CASE / 'h1-offer-send-cases.yaml'
 DOC = CASE.parents[2] / 'docs/evolucion.md'
-CONFIGURATIONS = ('gpt-6-luna', '8b-direct')
 SECONDS = 600
 
 
@@ -110,8 +110,12 @@ def run(configuration):
     ])
     if check_output(['git', 'show', f'{source["base_commit"]}:docs/evolucion.md'], cwd=CASE) != DOC.read_bytes():
         raise ValueError('Commit the registered protocol before running')
-    api = configuration == 'gpt-6-luna'
-    sampling = {**prior['sampling'], 'enable_thinking': False}
+    api = configuration in API_RATES
+    sampling = dict(prior['sampling'])
+    model, revision = configuration, None
+    if not api:
+        key, sampling['enable_thinking'] = LOCAL[configuration]
+        model, revision = models.MODELS[key]
     limits = dict(prior['limits'], calls=len(rows), total_tokens=len(rows)*6144, seconds=SECONDS)
     started = time.monotonic()
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
@@ -119,7 +123,6 @@ def run(configuration):
     folder.mkdir()
     (folder / 'calls.jsonl').touch()
     budget = replay.reserve(configuration, len(rows)) if api else None
-    model, revision = (configuration, None) if api else models.MODELS['qwen3-8b']
     task.write_json(folder / 'protocol.json', {
         **source, 'registration_sha256': task.digest(DOC), 'configuration': configuration,
         'model': model, 'revision': revision, 'cases': rows,
@@ -134,7 +137,7 @@ def run(configuration):
         else:
             cache = Path.home() / '.cache/huggingface/hub'
             snapshot = cache / ('models--' + model.replace('/', '--')) / 'snapshots' / revision
-            client = models.LocalClient('qwen3-8b', folder, snapshot, started, sampling=sampling, limits=limits)
+            client = models.LocalClient(key, folder, snapshot, started, sampling=sampling, limits=limits)
         instructions = replay.instructions_for(prior['policy'])
         with tempfile.TemporaryDirectory(prefix='offer-send-paired-') as temporary:
             for index, row in enumerate(rows):
@@ -170,10 +173,10 @@ def run(configuration):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('configuration', choices=CONFIGURATIONS)
+    parser.add_argument('configuration', choices=MODELS)
     parser.add_argument('--env-file', type=Path, default=CASE / '.env')
     args = parser.parse_args()
-    if args.configuration == 'gpt-6-luna':
+    if args.configuration in API_RATES:
         load_dotenv(args.env_file)
         if not os.environ.get('OPENAI_API_KEY'):
             parser.error('OPENAI_API_KEY is missing')

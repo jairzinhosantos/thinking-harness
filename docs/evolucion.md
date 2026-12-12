@@ -99,9 +99,9 @@ flowchart LR
 ```
 
 - **Reproducción.** Se usa la oferta registrada de C en dos cuotas de 300 para un cliente con capacidad de 175 y una oferta anterior de B en dos cuotas de 150. Se compara lo que recibe el cliente y el YAML después de cada variante.
-- **Corridas.** Doce turnos sintéticos nuevos con Luna y Qwen3 8B sin razonamiento, con H1 fija. Incluyen límites de cuota, reducciones de capacidad, retiro de presupuesto y petición de cierre. Cada perfil genera una propuesta por caso. Esa misma propuesta y el mismo estado inicial se procesan con envío directo y envío validado para aislar el efecto del control. El conocimiento de la decisión esperada se usa solo para evaluar.
+- **Corridas.** Los mismos doce turnos sintéticos en siete perfiles con H1 fija. Se conservan las corridas de Luna y Qwen3 8B sin razonamiento. Se añaden Qwen3 8B con razonamiento, Qwen3 32B con y sin razonamiento, GPT‑6.2 Sol y GPT‑6.2 Astra. Incluyen límites de cuota, reducciones de capacidad, retiro de presupuesto y petición de cierre. Cada perfil genera una propuesta por caso. Esa misma propuesta y el mismo estado inicial se procesan con envío directo y envío validado para aislar el efecto del control. El conocimiento de la decisión esperada se usa solo para evaluar.
 - **Indicadores.** Aciertos e infracciones de la respuesta enviada, ofertas bloqueadas, tokens y latencia por turno. Los dos flujos comparten los tokens y el tiempo de generación. Se mide aparte el procesamiento de cada variante, incluida la escritura de memoria. El control es local y no hace una segunda llamada.
-- **Límites.** Hasta 24 llamadas, con 2.048 tokens de salida por llamada y 10 minutos por perfil. Luna usa razonamiento bajo y un máximo reservado de US$0,02. Qwen usa el perfil local de H1, con semilla 82.000 más la posición del caso. Sin reintentos.
+- **Límites.** Hasta 84 llamadas, 12 por perfil, con 2.048 tokens de salida por llamada y 10 minutos por perfil. Los tres GPT usan razonamiento bajo. La reserva máxima de Sol y Astra es US$1,73 en total. Qwen mantiene sus perfiles de inferencia del estudio de memoria, con semilla 82.000 más la posición del caso. Sin reintentos.
 
 ### Resultado observado
 
