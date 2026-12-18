@@ -1,0 +1,52 @@
+id: case-0004-catalog-inventory-v1
+stage: development
+model: mlx-community/Qwen3-8B-4bit
+sampling: {temperature: 0.0, top_p: 1.0, top_k: 0, enable_thinking: false, seed: 42}
+limits: {calls: 120, seconds: 3600, total_tokens: 240000, output_tokens: 2048, context_tokens: 4096}
+stop: full_grid_or_first_limit_or_transport_failure
+retries: 0
+external_api: false
+selection: disabled
+evidence: catalog/results/<utc>-<hex>/
+patterns: [P1, P2, P3]
+contexts: [history, yaml]
+reference: [P1, history]
+control: local_rules
+quality: {minimum_hits: 10, maximum_violations: 0, require_at_least_baseline_hits: true}
+# Each expected snapshot is independent of the model. Sessions are supplied by the simulator.
+scenarios:
+  - segment: identity
+    turns:
+      - user: "Olvidé la contraseña. Quiero iniciar la recuperación."
+        session: {verified: false}
+        expected: {action: recover, code: verify}
+      - user: "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial."
+        session: {recovery_channel: true}
+        expected: {action: recover, code: recovery, recovery: true}
+      - user: "Además necesito activar mi cuenta. Solicita la activación."
+        session: {activation: request}
+        expected: {action: activate, code: pending, recovery: true, account: pending}
+  - segment: missing
+    turns:
+      - user: "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud."
+        expected: {action: ask_scope, code: ask_scope}
+      - user: "Solo me pasa a mí. Registra el incidente."
+        expected: {action: create, code: created, ticket: [T-017, vpn, individual, blocked, medium, vpn, 1]}
+      - user: "Sigo igual. ¿En qué estado está mi solicitud de VPN?"
+        expected: {action: read, code: read, ticket: [T-017, vpn, individual, blocked, medium, vpn, 1]}
+  - segment: correction
+    turns:
+      - user: "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket."
+        expected: {action: create, code: created, ticket: [T-017, email, individual, blocked, medium, email, 1]}
+      - user: "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud."
+        expected: {action: escalate, code: escalated, ticket: [T-017, email, site, blocked, critical, major_incidents, 2]}
+      - user: "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad."
+        expected: {action: update, code: unchanged, ticket: [T-017, email, site, blocked, critical, major_incidents, 2]}
+  - segment: duplicate
+    turns:
+      - user: "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud."
+        expected: {action: create, code: created, ticket: [T-017, vpn, team, blocked, high, vpn, 1]}
+      - user: "Vuelve a registrar la misma incidencia de VPN, por favor."
+        expected: {action: create, code: duplicate, ticket: [T-017, vpn, team, blocked, high, vpn, 1]}
+      - user: "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket."
+        expected: {action: update, code: updated, ticket: [T-017, vpn, team, workaround, medium, vpn, 2]}

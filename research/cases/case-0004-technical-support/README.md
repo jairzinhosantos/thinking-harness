@@ -2,13 +2,17 @@
 id: case-0004
 title: "Soporte técnico y patrones de ejecución"
 status: in-review
-revision: 3
+revision: 4
 created: 2026-12-18
 updated: 2026-12-18
 language: es
 ---
 
 # Cobranzas y soporte técnico
+
+**Catálogo TI conectado.** Las seis configuraciones se ejecutaron de principio a fin con el simulador. [Ver el recorrido del ticket y los resultados](../../../docs/soporte-ti.md) · [Notebook, sección 9](notebooks/pattern-inventory.ipynb) · [Comparativa de casos](../../../docs/README.md#comparación-por-caso)
+
+## Primera comparación sin el catálogo
 
 **El patrón que más ayudó dependió del caso.** En cobranzas, el flujo directo con memoria YAML acertó 10 de 12 turnos. En soporte, clasificar la consulta y derivarla a un especialista llegó a 10 de 12 con ambos contextos. Ninguna configuración con modelo alcanzó cero infracciones. Las reglas locales acertaron 11 de 12 sin infracciones en los dos dominios.
 
@@ -188,11 +192,26 @@ Se probaron dos controles con **19 de las 72 decisiones de soporte** registradas
 
 En T-041 se supone que no había alternativa de trabajo. El registro anterior no incluía ese campo. Con estas pruebas aisladas no se puede inferir una nueva tasa de acierto del agente.
 
-**Siguiente contraste.** Antes de volver a preguntar, comprobar si el último mensaje aporta evidencia del alcance. Probar esa variante frente a pedir siempre el dato faltante y registrar preguntas redundantes, altas prematuras y resolución por conversación. El mejorador podrá elegir el patrón y el contexto. Los permisos, las prioridades y el control de duplicados seguirán fijos.
+**Contraste pendiente sobre las trazas iniciales.** Antes de volver a preguntar, comprobar si el último mensaje aporta evidencia del alcance. Probar esa variante frente a pedir siempre el dato faltante y registrar preguntas redundantes, altas prematuras y resolución por conversación. El mejorador podrá elegir el patrón y el contexto. Los permisos, las prioridades y el control de duplicados seguirán fijos.
 
 Para regenerar los JSON desde esta carpeta, ejecutar `python utils/catalog_examples.py`. El [simulador](utils/service_catalog.py) solo admite operaciones locales. La validación con la API real queda pendiente.
 
 ## Reproducción
+
+### Soporte con el catálogo conectado
+
+El [diseño de la prueba](catalog/scenarios.yaml) se fijó antes de ejecutar. La [corrida del catálogo](catalog/results/20261218T223749Z-019766ed/) registró 100 llamadas, 46.117 tokens de entrada y 2.080 de salida. Los cuatro guiones nuevos se repitieron con los seis flujos y las reglas locales. El adaptador procesó el JSON de las tarjetas en memoria.
+
+Desde esta carpeta, el primer comando verifica la evidencia guardada sin ejecutar el modelo. El segundo genera las tres figuras de Docs.
+
+```sh
+python utils/catalog_run.py
+python utils/catalog_figures.py
+```
+
+Para repetir la inferencia local, usar `python utils/catalog_run.py --run` con el árbol limpio y el modelo en caché. Los límites por corrida son 120 llamadas, 240.000 tokens y una hora. Se guarda un registro nuevo en `runs/`. Las verificaciones comparan las fuentes con las versiones usadas en cada ejecución.
+
+### Primera comparación de ambos casos
 
 Se registraron **185 llamadas locales y 99.453 tokens**, sin API. Cada registro incluye los mensajes, el JSON del modelo, los cambios de estado, la respuesta final y el tiempo. El [protocolo](protocol.yaml) se fijó con los guiones antes de ejecutar. Los dos registros se verifican de nuevo al abrir y ejecutar la notebook.
 

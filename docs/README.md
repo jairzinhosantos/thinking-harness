@@ -10,15 +10,37 @@ La idea es reducir el tiempo de construcción de agentes. El estudio comprueba s
 
 ![Ciclo de construcción y mejora del harness](diagrams/harness-improvement.svg)
 
-| Revisar | Contenido |
-|---|---|
-| Matriz de consistencia | Preguntas, objetivos, hipótesis e indicadores. [Ver cuadro](#matriz-de-consistencia) |
-| Modelado | Harness evaluado y extensión propuesta. [Ver modelo](#modelo-del-harness) |
-| Segundo harness | Opciones de código abierto para repetir la prueba en otro caso. [Ver opciones](#segundo-harness) |
-| Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
-| Evolución del harness | [Historial, memoria y validación de ofertas · Pruebas y resultados](evolucion.md) |
-| Cobranzas y soporte técnico | [Seis configuraciones con Qwen3 8B y un control por reglas](../research/cases/case-0004-technical-support/README.md) · [Simulador de tickets y JSON para Trello](../research/cases/case-0004-technical-support/README.md#simulador-del-catálogo-ti) |
-| Notebooks | [Cobranzas y soporte técnico](../research/cases/case-0004-technical-support/notebooks/pattern-inventory.ipynb) · [Historial de cobranzas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
+| Revisar | Detalle | Notebook |
+|---|---|---|
+| **Cobranzas** | [Ofertas, historial y memoria](evolucion.md) | [Pruebas de cobranzas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
+| **Soporte TI** | [Catálogo de solicitudes y tickets](soporte-ti.md) | [Cobranzas y soporte · sección 9](../research/cases/case-0004-technical-support/notebooks/pattern-inventory.ipynb) |
+| **Comparativa** | [Resultados de los dos casos](#comparación-por-caso) | [Seis configuraciones · secciones 1 a 6 y 9](../research/cases/case-0004-technical-support/notebooks/pattern-inventory.ipynb) |
+
+[Matriz de consistencia](#matriz-de-consistencia) · [Modelo del harness](#modelo-del-harness) · [Segundo harness](#segundo-harness) · [Cronograma](#cronograma) · [Elección del caso](academic/doc-0010-case-options.md)
+
+## Comparación por caso
+
+**¿Conviene responder directamente, revisar la propuesta o derivar la consulta?** Se probaron los tres flujos con Qwen3 8B sin razonamiento. Cada flujo recibió el historial completo o una ficha YAML con los datos conocidos y el mensaje actual. Python también resolvió los mismos guiones por reglas, sin llamar al modelo.
+
+![Aciertos e infracciones en cobranzas, soporte inicial y soporte con catálogo. Cada configuración se evalúa en 12 turnos.](../research/cases/case-0004-technical-support/diagrams/pattern-comparison.svg)
+
+Cada barra muestra **aciertos en 12 turnos**. La cifra a su derecha indica cuántos turnos tuvieron alguna infracción. Cada prueba usa cuatro conversaciones de tres turnos.
+
+| Prueba | Qué decide el sistema | Qué se observó |
+|---|---|---|
+| **Cobranzas** | Con la política H1, propone una cuota, pide información o confirma un acuerdo. | El flujo directo con YAML acertó 10/12. Todos los flujos con modelo registraron una infracción. |
+| **Soporte inicial** | Registra incidentes y propone la prioridad y la cola de atención. | La derivación alcanzó 10/12 con ambos contextos. Con historial hubo una infracción y con YAML, dos. |
+| **Soporte con catálogo** | El modelo propone la operación. Python controla permisos, calcula la prioridad y actualiza el ticket. | Con YAML, el flujo directo y la revisión acertaron 11/12. La derivación y las reglas locales acertaron 12/12. Los cuatro cumplieron el criterio de calidad. |
+
+**Qué se mantiene.** Para cada configuración se cuentan los aciertos $a$ y los turnos con infracción $i$. Se suman los tokens de entrada y salida $E$ y el tiempo de cada turno $t_j$, incluidas las llamadas adicionales. Aquí $m=12$.
+
+| Acierto | Infracciones | Tokens por turno | Latencia media |
+|---|---|---|---|
+| $Q=100a/m$ | $V=100i/m$ | $R=E/m$ | $\bar{t}=\sum_{j=1}^m t_j/m$ en segundos |
+
+Se requieren al menos **10 de 12 aciertos**, igualar o superar al flujo directo con historial del mismo caso y registrar **cero infracciones**. Un acierto puede incluir una corrección de Python. En el catálogo, el control pidió el alcance de una falla de VPN que los seis flujos dieron por supuesto.
+
+**Qué cambia.** En cobranzas se validan capacidad, cuota y consentimiento. En soporte se validan servicio, alcance e impacto, además del estado y los permisos del usuario. El catálogo incorpora otros guiones y reglas. Comparar sus cifras con las de soporte inicial sirve para ubicar los errores de cada prueba. Para aislar el efecto del catálogo habría que repetir los mismos guiones con y sin él.
 
 ## Problema y alcance
 
@@ -259,7 +281,7 @@ $\mathcal H_t$ representa la **configuración completa del harness**. La políti
 
 **Selección por ahorro de tokens.** En validación, una candidata reemplaza a la vigente si consume menos tokens por turno, alcanza el piso de calidad, mantiene o mejora los aciertos de la vigente y registra cero infracciones. En empate de consumo se conserva la versión vigente. El costo de búsqueda incluye las propuestas descartadas.
 
-Para aislar el efecto de la memoria, se propone mantener fija la política seleccionada (H1) y variar primero el contexto ($C_t$) y la memoria ($K_t$). Después se podrán combinar con cambios en las instrucciones y la ruta.
+**Qué se probó.** En cobranzas se fijó H1 y se cambió el contexto. Después se compararon tres formas de organizar las llamadas ($W_t$) con dos entradas ($C_t$) en ambos casos. La ficha de memoria ($K_t$) la definimos en Python. P1, P2 y P3 identifican esos flujos. B1 y B2 son métodos para buscar mejoras. La elección automática entre los seis flujos sigue pendiente.
 
 ## Segundo harness
 
@@ -279,7 +301,7 @@ LangGraph es el motor de orquestación sobre el que corre Deep Agents. Deep Agen
 - Permite cambiar el prompt y seleccionar la ruta desde una configuración editable.
 - Registra los tokens de entrada y salida por llamada, con el mismo criterio de conteo que cobranzas.
 
-**Caso candidato.** Derivar solicitudes de soporte con datos sintéticos. El agente elige la cola y la prioridad, o pide información faltante. Se plantea una respuesta directa y una revisión opcional para casos ambiguos. Enviar una solicitud crítica a la cola equivocada cuenta como infracción.
+**Caso elegido.** Repetir el catálogo de soporte TI en otro harness. El agente propone una operación. El simulador mantiene las reglas de acceso, prioridad y duplicados. Las pruebas publicadas usan el motor propio.
 
 **Prueba de réplica.** Se conserva el mismo modelo y la misma versión del mejorador que en cobranzas. B1 y B2 se comparan sobre los mismos casos reservados de soporte, con referencias y reglas propias del caso. Se verifica si la mejora adaptable usa menos tokens por turno y cumple el criterio de calidad.
 

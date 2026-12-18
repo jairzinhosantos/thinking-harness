@@ -1,0 +1,14 @@
+---
+config:
+  htmlLabels: false
+  flowchart:
+    curve: linear
+    nodeSpacing: 32
+    rankSpacing: 45
+---
+flowchart LR
+    A["01 · Cobranzas<br/>Harness actual"]:::base -->|"Cambia el caso"| B["02 · Soporte<br/>Harness actual"]:::test
+    B -->|"Cambia el harness"| C["03 · Soporte<br/>Segundo harness"]:::replica
+    classDef base fill:#e8eff7,stroke:#6783a3,color:#162e4a,stroke-width:1.5px
+    classDef test fill:#d7f5e9,stroke:#098369,color:#0b453e,stroke-width:2px
+    classDef replica fill:#fff2db,stroke:#ad7228,color:#603909,stroke-width:1.5px

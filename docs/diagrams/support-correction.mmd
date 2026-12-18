@@ -1,0 +1,31 @@
+---
+config:
+  sequence:
+    mirrorActors: false
+    actorMargin: 70
+    messageMargin: 21
+    boxMargin: 5
+    wrap: true
+    wrapPadding: 4
+---
+sequenceDiagram
+    actor U as Usuario
+    participant H as Harness
+    participant N as Agente de soporte
+    participant R as Revisor
+    U->>H: No puedo entrar al correo
+    H->>N: Correo · alcance desconocido
+    N-->>H: Falta saber a quién afecta
+    H-->>U: ¿Solo te ocurre a ti?
+    U->>H: Sí, solo a mí
+    H->>N: Correo · una persona
+    N-->>H: Prioridad normal
+    H-->>U: Registré el incidente individual
+    rect rgba(6,119,101,0.11)
+        U->>H: Corrijo, nadie en la sede puede entrar
+        H->>N: Correo · sede completa
+        N-->>H: Proponer escalamiento
+        H->>R: Revisar el cambio de alcance
+        R-->>H: Incidente crítico · misma solicitud
+    end
+    H-->>U: Actualicé la prioridad y escalé tu caso
