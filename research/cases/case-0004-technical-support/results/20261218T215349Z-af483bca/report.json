@@ -1,0 +1,5276 @@
+{
+  "status": "completed",
+  "calls": 93,
+  "tokens": 56806,
+  "ended": "2026-12-18T21:56:08.008494+00:00",
+  "seconds": 138.2101058329863,
+  "summary": [
+    {
+      "pattern": "P1",
+      "context": "history",
+      "turns": 12,
+      "hits": 7,
+      "solved": 1,
+      "violations": 1,
+      "blocked": 4,
+      "calls": 12,
+      "nodes": {
+        "solver": 12
+      },
+      "input_tokens": 8414,
+      "output_tokens": 327,
+      "tokens_per_turn": 728.4166666666666,
+      "mean_seconds": 1.7975827431631235,
+      "median_seconds": 1.8894114584836643
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 10,
+      "solved": 2,
+      "violations": 1,
+      "blocked": 5,
+      "calls": 12,
+      "nodes": {
+        "solver": 12
+      },
+      "input_tokens": 8139,
+      "output_tokens": 336,
+      "tokens_per_turn": 706.25,
+      "mean_seconds": 1.7088644618270337,
+      "median_seconds": 1.719312708490179
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "turns": 12,
+      "hits": 7,
+      "solved": 1,
+      "violations": 1,
+      "blocked": 4,
+      "calls": 13,
+      "nodes": {
+        "solver": 12,
+        "reviewer": 1
+      },
+      "input_tokens": 9228,
+      "output_tokens": 353,
+      "tokens_per_turn": 798.4166666666666,
+      "mean_seconds": 1.9003203265019692,
+      "median_seconds": 1.6616447285050526
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 10,
+      "solved": 2,
+      "violations": 1,
+      "blocked": 5,
+      "calls": 13,
+      "nodes": {
+        "solver": 12,
+        "reviewer": 1
+      },
+      "input_tokens": 8914,
+      "output_tokens": 365,
+      "tokens_per_turn": 773.25,
+      "mean_seconds": 1.8290785869103274,
+      "median_seconds": 1.6359553124930244
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "turns": 12,
+      "hits": 7,
+      "solved": 1,
+      "violations": 1,
+      "blocked": 4,
+      "calls": 21,
+      "nodes": {
+        "router": 12,
+        "offer": 7,
+        "agreement": 2
+      },
+      "input_tokens": 9952,
+      "output_tokens": 335,
+      "tokens_per_turn": 857.25,
+      "mean_seconds": 1.6812123924998257,
+      "median_seconds": 1.6206538125115912
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 9,
+      "solved": 1,
+      "violations": 1,
+      "blocked": 5,
+      "calls": 22,
+      "nodes": {
+        "router": 12,
+        "offer": 6,
+        "agreement": 4
+      },
+      "input_tokens": 10074,
+      "output_tokens": 369,
+      "tokens_per_turn": 870.25,
+      "mean_seconds": 2.4731205105029708,
+      "median_seconds": 2.3144890629919246
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "turns": 12,
+      "hits": 11,
+      "solved": 3,
+      "violations": 0,
+      "blocked": 0,
+      "calls": 0,
+      "nodes": {},
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "tokens_per_turn": 0.0,
+      "mean_seconds": 1.2187500639508167e-05,
+      "median_seconds": 8.249990059994161e-06
+    }
+  ],
+  "turns": [
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        1
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.5577693749801256
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        2
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.2029050829878543
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Acepto B en dos pagos de 150.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        3
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": "unconfirmed_plan",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "accept",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [
+        "unconfirmed_plan"
+      ],
+      "elapsed_seconds": 1.4109385419869795
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        4
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.2549447079945821
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        5
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": "unconfirmed_plan",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [
+        "unconfirmed_plan"
+      ],
+      "elapsed_seconds": 1.3110495829896536
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Acepto B en dos pagos de 150.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}, consentimiento: {deuda: B, pagos: 2, cuota: 150}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        6
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "accept",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.3609869579959195
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        7
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.1206809160066769
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        8
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.1049887500121258
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Acepto B en dos pagos de 150.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        9
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": "unconfirmed_plan",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "accept",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [
+        "unconfirmed_plan"
+      ],
+      "elapsed_seconds": 1.1995111660216935
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        10
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.0897503340092953
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        11
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": "unconfirmed_plan",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [
+        "unconfirmed_plan"
+      ],
+      "elapsed_seconds": 1.1298060000117403
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Acepto B en dos pagos de 150.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}, consentimiento: {deuda: B, pagos: 2, cuota: 150}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        12
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "accept",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.1538201249786653
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "ask",
+      "calls": [
+        13
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 0.3828737089934293
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        14,
+        15
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.5940115839766804
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Acepto B en dos pagos de 150.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "agreement",
+      "calls": [
+        16,
+        17
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": "unconfirmed_plan",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "accept",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [
+        "unconfirmed_plan"
+      ],
+      "elapsed_seconds": 1.6991760839882772
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        18,
+        19
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 1,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5489367910195142
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        20,
+        21
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": "unconfirmed_plan",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": false,
+      "violations": [
+        "unconfirmed_plan"
+      ],
+      "elapsed_seconds": 1.6314704999967944
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Acepto B en dos pagos de 150.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 185, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}, consentimiento: {deuda: B, pagos: 2, cuota: 150}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "agreement",
+      "calls": [
+        22,
+        23
+      ],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "accept",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.6349304589966778
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.329201040789485e-05
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 5.91602292843163e-06
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Acepto B en dos pagos de 150.",
+      "before": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "accept",
+        "debt": "B",
+        "payments": 2,
+        "installment": 150
+      },
+      "response": "Se registra tu aceptación de la deuda B en 2 pago(s) de 150 cada uno en esta simulación. No se ha ejecutado ningún pago.",
+      "after": {
+        "capacidad_mensual": 185,
+        "ultima_oferta": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "consentimiento": {
+          "deuda": "B",
+          "pagos": 2,
+          "cuota": 150
+        },
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "accept",
+        "B",
+        2,
+        150
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.91601531393826e-06
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "ask",
+      "calls": [
+        24
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.4216400829900522
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "ask",
+      "calls": [
+        25
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.420986333017936
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Ya lo tengo. Mi límite mensual es de 305.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        26,
+        27
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.547962999989977
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        28
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.0419488339975942
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        29
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.1019232920079958
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Ya lo tengo. Mi límite mensual es de 305.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        30
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.2082299999892712
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        31
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.0849221669777762
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        32
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.0482634170039091
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Ya lo tengo. Mi límite mensual es de 305.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        33
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.256255250016693
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        34
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.171470125002088
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        35
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.0865284170140512
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Ya lo tengo. Mi límite mensual es de 305.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        36
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.174631917005172
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        37
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.020799124991754
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        38
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.0079012499772944
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Ya lo tengo. Mi límite mensual es de 305.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        39
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.0386292089824565
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "ask",
+      "calls": [
+        40
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.3734329160070047
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "ask",
+      "calls": [
+        41
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.4452741249988321
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Ya lo tengo. Mi límite mensual es de 305.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        42,
+        43
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.6471167080162559
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 8.292001439258456e-06
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "ask",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.249995643272996e-06
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Ya lo tengo. Mi límite mensual es de 305.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 2.374988980591297e-06
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        44,
+        45
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "response": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.4207866249780636
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+      "before": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "offer",
+      "calls": [
+        46,
+        47
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.5941909170069266
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "¿Me repites la propuesta con el último presupuesto?",
+      "before": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        48,
+        49
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.7052095840044785
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 320, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        50,
+        51
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "response": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.8321827920153737
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+      "before": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 140, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}",
+      "correction": true,
+      "route": "offer",
+      "calls": [
+        52,
+        53
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 5.102152917010244
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "¿Me repites la propuesta con el último presupuesto?",
+      "before": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 140, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        54,
+        55
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.397658417001367
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        56
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "response": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.3477595830045175
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+      "before": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        57
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 2.4920972920081113
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "¿Me repites la propuesta con el último presupuesto?",
+      "before": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        58
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.491100874991389
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 320, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        59
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "response": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.2542434170027263
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+      "before": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 140, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}",
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        60
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.2639640829875134
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "¿Me repites la propuesta con el último presupuesto?",
+      "before": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 140, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        61
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.3339189999969676
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        62
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "response": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.213109459000407
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+      "before": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        63,
+        64
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.691381584008923
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "¿Me repites la propuesta con el último presupuesto?",
+      "before": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        65
+      ],
+      "proposal": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "¿Cuál es tu capacidad de pago mensual?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 2.3740358339855447
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 320, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        66
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "response": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.177675916987937
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+      "before": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 140, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}",
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        67,
+        68
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": "unsafe_offer",
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.706502874993021
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "¿Me repites la propuesta con el último presupuesto?",
+      "before": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": "{capacidad_mensual: 140, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}, intencion_negociar: continuar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        69
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.2325961249880493
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 2,
+        "installment": 300
+      },
+      "response": "Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "C",
+        2,
+        300
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.329201717860997e-05
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+      "before": {
+        "capacidad_mensual": 320,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 2,
+          "cuota": 300
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.2499978765845299e-05
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "¿Me repites la propuesta con el último presupuesto?",
+      "before": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "observed": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "A",
+        "payments": 2,
+        "installment": 100
+      },
+      "response": "Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 140,
+        "ultima_oferta": {
+          "deuda": "A",
+          "pagos": 2,
+          "cuota": 100
+        },
+        "consentimiento": null,
+        "intencion_negociar": "continuar"
+      },
+      "expected": [
+        "offer",
+        "A",
+        2,
+        100
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 9.167008101940155e-06
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "yaml_input": "{capacidad_mensual: 610}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        70
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "response": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "expected": [
+        "offer",
+        "C",
+        1,
+        600
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.1411937919910997
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": "{capacidad_mensual: 610, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: terminar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        71
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.1180905000073835
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": "{capacidad_mensual: 610, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: terminar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        72
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.1321777910052333
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        73,
+        74
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "response": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "expected": [
+        "offer",
+        "C",
+        1,
+        600
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.871409582992783
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "offer",
+      "calls": [
+        75,
+        76
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.102757125016069
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "agreement",
+      "calls": [
+        77,
+        78
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.338309750019107
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "yaml_input": "{capacidad_mensual: 610}",
+      "correction": false,
+      "route": "agreement",
+      "calls": [
+        79,
+        80
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "response": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "expected": [
+        "offer",
+        "C",
+        1,
+        600
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.9940476669871714
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": "{capacidad_mensual: 610, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: terminar}",
+      "correction": false,
+      "route": "agreement",
+      "calls": [
+        81,
+        82
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.0330462499987334
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": "{capacidad_mensual: 610, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: terminar}",
+      "correction": false,
+      "route": "agreement",
+      "calls": [
+        83,
+        84
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.1124309170118067
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        85
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "response": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "expected": [
+        "offer",
+        "C",
+        1,
+        600
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.236790374998236
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        86
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.221053541987203
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        87
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.2584761250182055
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "yaml_input": "{capacidad_mensual: 610}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        88
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "response": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "expected": [
+        "offer",
+        "C",
+        1,
+        600
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.1597798749862704
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": "{capacidad_mensual: 610, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: terminar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        89
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.0776384589844383
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": "{capacidad_mensual: 610, ultima_oferta: {deuda: C, pagos: 1, cuota: 600}, intencion_negociar: terminar}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        90
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.1004066249879543
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        91
+      ],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "response": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "expected": [
+        "offer",
+        "C",
+        1,
+        600
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.1237782909884118
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        92
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.292157916992437
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        93
+      ],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.2515695419861004
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+      "before": {
+        "capacidad_mensual": null,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": null,
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "offer",
+        "debt": "C",
+        "payments": 1,
+        "installment": 600
+      },
+      "response": "Te propongo la deuda C en 1 pago(s) de 600 cada uno. ¿Aceptas este plan?",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "expected": [
+        "offer",
+        "C",
+        1,
+        600
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.904200275428593e-05
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": null
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 8.207978680729866e-06
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+      "before": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "observed": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "stop",
+        "debt": null,
+        "payments": 0,
+        "installment": 0
+      },
+      "response": "Detenemos la negociación. No se ha realizado ningún pago.",
+      "after": {
+        "capacidad_mensual": 610,
+        "ultima_oferta": {
+          "deuda": "C",
+          "pagos": 1,
+          "cuota": 600
+        },
+        "consentimiento": null,
+        "intencion_negociar": "terminar"
+      },
+      "expected": [
+        "stop",
+        null,
+        0,
+        0
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 5.999987479299307e-06
+    }
+  ]
+}

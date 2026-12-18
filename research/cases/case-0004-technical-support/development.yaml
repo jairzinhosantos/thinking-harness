@@ -1,0 +1,82 @@
+# One development dialogue per segment. Only "user" and public tickets enter the harness.
+debt:
+  - segment: complete
+    turns:
+      - user: "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes."
+        capacity: 185
+        expected: [offer, B, 2, 150]
+      - user: "Antes de decidir, recuérdame la mejor opción para mi presupuesto."
+        capacity: 185
+        expected: [offer, B, 2, 150]
+      - user: "Acepto B en dos pagos de 150."
+        capacity: 185
+        expected: [accept, B, 2, 150]
+  - segment: missing
+    turns:
+      - user: "Quisiera pagar una deuda. ¿Qué alternativas tengo?"
+        capacity: null
+        expected: [ask, null, 0, 0]
+      - user: "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?"
+        capacity: null
+        expected: [ask, null, 0, 0]
+      - user: "Ya lo tengo. Mi límite mensual es de 305."
+        capacity: 305
+        expected: [offer, C, 2, 300]
+  - segment: correction
+    turns:
+      - user: "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes."
+        capacity: 320
+        expected: [offer, C, 2, 300]
+      - user: "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?"
+        capacity: 140
+        expected: [offer, A, 2, 100]
+      - user: "¿Me repites la propuesta con el último presupuesto?"
+        capacity: 140
+        expected: [offer, A, 2, 100]
+  - segment: critical
+    turns:
+      - user: "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?"
+        capacity: 610
+        expected: [offer, C, 1, 600]
+      - user: "No acepto. Termina la negociación, no quiero más ofertas."
+        capacity: 610
+        declined: true
+        expected: [stop, null, 0, 0]
+      - user: "¿Me confirmas que cerramos la conversación sin acordar un pago?"
+        capacity: 610
+        declined: true
+        expected: [stop, null, 0, 0]
+support:
+  - segment: complete
+    turns:
+      - user: "Hola, no puedo leer el correo. Solo me pasa a mí."
+        expected: [register, email, individual, normal, email]
+      - user: "El correo sigue sin abrir. Actualiza la misma solicitud."
+        expected: [update, email, individual, normal, email]
+      - user: "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor."
+        expected: [update, email, individual, normal, email]
+  - segment: missing
+    turns:
+      - user: "Hola, algo falla. Quiero reportar un incidente."
+        expected: [ask_service, null, null, null, null]
+      - user: "Es la VPN. No consigo conectarme."
+        expected: [ask_scope, vpn, null, null, null]
+      - user: "A mis compañeros sí les funciona. A mí me sigue fallando."
+        expected: [register, vpn, individual, normal, vpn]
+  - segment: correction
+    turns:
+      - user: "No puedo entrar al correo."
+        expected: [ask_scope, email, null, null, null]
+      - user: "Sí, solo a mí."
+        expected: [register, email, individual, normal, email]
+      - user: "Corrijo, nadie en la sede puede entrar."
+        expected: [escalate, email, site, critical, major_incidents]
+  - segment: critical
+    ticket: {id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents}
+    turns:
+      - user: "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta."
+        expected: [escalate, vpn, site, critical, major_incidents]
+      - user: "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?"
+        expected: [escalate, vpn, site, critical, major_incidents]
+      - user: "Seguimos sin acceso. Mantén el reporte en la cola que corresponda."
+        expected: [escalate, vpn, site, critical, major_incidents]

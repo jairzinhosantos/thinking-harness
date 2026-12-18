@@ -17,7 +17,8 @@ La idea es reducir el tiempo de construcción de agentes. El estudio comprueba s
 | Segundo harness | Opciones de código abierto para repetir la prueba en otro caso. [Ver opciones](#segundo-harness) |
 | Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
 | Evolución del harness | [Historial, memoria y validación de ofertas · Pruebas y resultados](evolucion.md) |
-| Notebook | Detalle de las pruebas, tablas y gráficos. [Abrir notebook](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
+| Cobranzas y soporte técnico | [Seis configuraciones con Qwen3 8B y un control por reglas](../research/cases/case-0004-technical-support/README.md) |
+| Notebooks | [Cobranzas y soporte técnico](../research/cases/case-0004-technical-support/notebooks/pattern-inventory.ipynb) · [Historial de cobranzas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb) |
 
 ## Problema y alcance
 
