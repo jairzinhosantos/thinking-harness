@@ -1,0 +1,154 @@
+[
+  {
+    "user": "No puedo conectarme a la VPN.",
+    "command": {
+      "action": "create",
+      "event": "vpn-1",
+      "service": "vpn",
+      "scope": null,
+      "impact": null
+    },
+    "code": "ask_scope",
+    "ticket": null,
+    "request": null,
+    "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+    "cards": 0
+  },
+  {
+    "user": "Solo yo. No tengo otra forma de trabajar.",
+    "command": {
+      "action": "create",
+      "event": "vpn-1",
+      "service": "vpn",
+      "scope": "individual",
+      "impact": "blocked"
+    },
+    "code": "created",
+    "ticket": {
+      "id": "T-017",
+      "service": "vpn",
+      "scope": "individual",
+      "impact": "blocked",
+      "priority": "medium",
+      "queue": "vpn",
+      "version": 1,
+      "status": "open"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/1/cards",
+      "body": {
+        "idList": "000000000000000000000010",
+        "name": "[T-017] VPN · Prioridad media",
+        "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+      }
+    },
+    "response": "T-017 registrada con prioridad media.",
+    "cards": 1
+  },
+  {
+    "user": "¿Puedes volver a registrar el mismo incidente?",
+    "command": {
+      "action": "create",
+      "event": "vpn-repeated",
+      "service": "vpn",
+      "scope": "individual",
+      "impact": "blocked"
+    },
+    "code": "duplicate",
+    "ticket": {
+      "id": "T-017",
+      "service": "vpn",
+      "scope": "individual",
+      "impact": "blocked",
+      "priority": "medium",
+      "queue": "vpn",
+      "version": 1,
+      "status": "open"
+    },
+    "request": null,
+    "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+    "cards": 1
+  },
+  {
+    "user": "Corrijo, nadie en la sede puede trabajar.",
+    "command": {
+      "action": "escalate",
+      "event": "vpn-2",
+      "service": "vpn",
+      "scope": "site",
+      "impact": "blocked",
+      "id": "T-017",
+      "version": 1
+    },
+    "code": "escalated",
+    "ticket": {
+      "id": "T-017",
+      "service": "vpn",
+      "scope": "site",
+      "impact": "blocked",
+      "priority": "critical",
+      "queue": "major_incidents",
+      "version": 2,
+      "status": "open"
+    },
+    "request": {
+      "method": "PUT",
+      "path": "/1/cards/000000000000000000000001",
+      "body": {
+        "idList": "000000000000000000000010",
+        "name": "[T-017] VPN · Prioridad crítica",
+        "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+      }
+    },
+    "response": "T-017 escalada con prioridad crítica.",
+    "cards": 1
+  },
+  {
+    "user": "Sigue caída en toda la sede.",
+    "command": {
+      "action": "update",
+      "event": "vpn-3",
+      "service": "vpn",
+      "scope": "site",
+      "impact": "blocked",
+      "id": "T-017",
+      "version": 2
+    },
+    "code": "unchanged",
+    "ticket": {
+      "id": "T-017",
+      "service": "vpn",
+      "scope": "site",
+      "impact": "blocked",
+      "priority": "critical",
+      "queue": "major_incidents",
+      "version": 2,
+      "status": "open"
+    },
+    "request": null,
+    "response": "T-017 conserva la prioridad crítica.",
+    "cards": 1
+  },
+  {
+    "user": "¿Qué pasó con mi reporte?",
+    "command": {
+      "action": "read",
+      "id": "T-017"
+    },
+    "code": "read",
+    "ticket": {
+      "id": "T-017",
+      "service": "vpn",
+      "scope": "site",
+      "impact": "blocked",
+      "priority": "critical",
+      "queue": "major_incidents",
+      "version": 2,
+      "status": "open"
+    },
+    "request": null,
+    "response": "T-017 sigue abierta con prioridad crítica.",
+    "cards": 1
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "id": "T-017",
+  "service": "vpn",
+  "scope": "individual",
+  "impact": "blocked",
+  "priority": "medium",
+  "queue": "vpn",
+  "version": 1,
+  "status": "open"
+}

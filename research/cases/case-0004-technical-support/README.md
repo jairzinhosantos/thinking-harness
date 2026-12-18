@@ -2,7 +2,7 @@
 id: case-0004
 title: "Soporte técnico y patrones de ejecución"
 status: in-review
-revision: 2
+revision: 3
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -12,7 +12,7 @@ language: es
 
 **El patrón que más ayudó dependió del caso.** En cobranzas, el flujo directo con memoria YAML acertó 10 de 12 turnos. En soporte, clasificar la consulta y derivarla a un especialista llegó a 10 de 12 con ambos contextos. Ninguna configuración con modelo alcanzó cero infracciones. Las reglas locales acertaron 11 de 12 sin infracciones en los dos dominios.
 
-[Abrir la notebook de cobranzas y soporte](notebooks/pattern-inventory.ipynb) · [Historial de cobranzas](../case-0003-debt-negotiation/notebooks/study-overview.ipynb) · [Catálogo TI propuesto](#catálogo-ti-propuesto)
+[Abrir la notebook de cobranzas y soporte](notebooks/pattern-inventory.ipynb) · [Historial de cobranzas](../case-0003-debt-negotiation/notebooks/study-overview.ipynb) · [Simulador del catálogo TI](#simulador-del-catálogo-ti)
 
 ![Aciertos al responder con historial o ficha YAML. Las franjas muestran los aciertos que requirieron una corrección de Python.](accuracy.svg)
 
@@ -143,43 +143,54 @@ Tokens medios por turno y mediana del tiempo de respuesta. El redondeo de entrad
 - **Reglas.** El control sin modelo obtuvo el mejor resultado en estos guiones acotados. En soporte falló ante «A mis compañeros sí les funciona. A mí me sigue fallando». P3 sí identificó que el problema era individual. Conviene comparar también reglas con derivación al modelo cuando falte información.
 - **Alcance.** Son cuatro guiones de desarrollo por dominio, una ejecución por configuración y un solo perfil. Las decisiones de un diálogo comparten estado. La prueba describe estos casos. Aún falta validar en conversaciones nuevas y evaluar la selección automática.
 
-## Catálogo TI propuesto
+## Simulador del catálogo TI
 
-**Diseño propuesto.** La corrida actual cubre incidentes de correo y VPN en un registro local. Para ampliar el caso se toma como referencia la separación entre orquestación, autoservicio, respuesta estructurada y gestión de tickets de un asistente de soporte TI. Se propone mantener los conectores detrás de un contrato común y simular primero sus respuestas.
+**Seis turnos, un ticket, una tarjeta.** El usuario reporta una falla de VPN y luego corrige el alcance. El simulador crea T-017 con prioridad media, evita una segunda alta y escala la misma solicitud a crítica. La tarjeta existe solo en memoria. La [notebook, secciones 7 y 8](notebooks/pattern-inventory.ipynb) permite ejecutar el ejemplo y revisar cómo cambiaron las decisiones guardadas.
 
-| Solicitud del usuario | Qué hace el agente | Qué debe verificar el sistema |
+<img src="diagrams/service-catalog.svg" width="720" alt="El usuario corrige el alcance de una falla de VPN. El sistema actualiza la tarjeta de T-017 y verifica el cambio de prioridad.">
+
+### Qué se ejecutó
+
+| Solicitud | Qué comprueba Python | Resultado del simulador |
 |---|---|---|
-| «Olvidé mi contraseña». | Orienta al canal oficial de recuperación. Si falla, propone abrir un ticket de acceso. | Nunca pedir la contraseña ni el código. Registrar el inicio del trámite, sin afirmar que la clave cambió. |
-| «Necesito activar mi cuenta». | Consulta el estado simulado y solicita activación si corresponde. | Identidad verificada, autorización y estado devuelto por la herramienta. Si requiere aprobación, queda pendiente. |
-| «La VPN dejó de funcionar». | Pregunta a quién afecta y si hay alternativa. Busca un incidente abierto antes de crear uno. | Un único ticket por incidente, con prioridad y cola justificadas. |
-| «Ahora afecta a toda la sede». | Actualiza el ticket existente y escala cuando cambia el impacto. | Conservar el identificador. Si ya está escalado, aceptar una actualización que mantenga la prioridad y la cola. |
-| «¿En qué quedó mi caso?» | Consulta el estado y comunica el último cambio confirmado. | Comprobar acceso al ticket. Consultar no debe crear ni modificar registros. |
+| Recuperar contraseña | Identidad y canal verificados por el sistema. | Inicia el trámite y devuelve una referencia. Nunca pide la clave ni afirma que cambió. |
+| Activar cuenta | Permiso para solicitar o aprobar la activación. | Denegada, pendiente o activa según el estado autorizado. |
+| Abrir ticket | Servicio, alcance, impacto, permiso y existencia de una solicitud abierta. | Crea un ticket o pide el dato faltante. Una repetición conserva el identificador. |
+| Actualizar o escalar | Titular, identificador, versión y nuevo alcance. | Actualiza el registro. Si ya es crítico y nada cambió, conserva la versión. |
+| Consultar | Acceso de lectura y titularidad. | Informa el estado sin modificarlo. |
 
-**Prioridad propuesta para la simulación.** Baja para consultas sin interrupción, media para una persona sin acceso, alta para un equipo bloqueado y crítica para una sede completa sin alternativa. Si falta información para distinguirlas, el agente pregunta. Estas cuatro categorías amplían las dos de la prueba actual.
+Las operaciones son sintéticas. En los ejemplos se entrega a la herramienta una acción estructurada junto con la frase del usuario. La identidad y los permisos vienen de la sesión. El texto del usuario no puede concederlos. Esta parte verifica la ejecución de acciones, sin medir la comprensión de un modelo.
 
-<img src="diagrams/service-catalog.svg" width="740" alt="Diseño futuro. El agente verifica el alcance, registra una sola solicitud y actualiza su prioridad cuando la falla se extiende.">
+**Prioridad del ticket.** Sin interrupción corresponde baja. Si existe una alternativa de trabajo, media. Sin alternativa se aplica media para una persona, alta para un equipo y crítica para toda la sede. Las prioridades del catálogo son nuevas y se mantienen separadas de la prueba anterior.
 
-### Qué podría cambiar el mejorador
+### Ticket y tarjeta
 
-| Elige dentro del banco | Se mantiene fijo |
-|---|---|
-| P1, P2 o P3 y el contexto enviado. En una etapa posterior, qué nodo consulta la guía y cuándo pedir revisión. | Servicios disponibles, permisos, validación de identidad, autorizaciones, prioridades, control de duplicados y evaluador. |
-| Una configuración por intento. Se aceptan cambios solo si pasan la comparación en validación. | El agente nunca incorpora APIs nuevas durante la búsqueda. El software ejecuta las herramientas y devuelve su resultado. |
-
-**Ejemplo para el mejorador.** Si el sistema abre tickets sin preguntar por el alcance, se puede proponer P3 con YAML. Se ejecuta con el mismo catálogo que P1. El selector comprueba en validación si disminuyen las altas prematuras, si se conserva la calidad y cuánto cuestan las llamadas adicionales. El selector se mantiene fuera del agente de soporte.
-
-| Operación simulada | Entrada mínima | Respuesta que autoriza la confirmación |
+| Momento | Registro local | Solicitud para Trello |
 |---|---|---|
-| Iniciar recuperación | Identidad verificada y canal autorizado. | Trámite iniciado, con referencia. |
-| Solicitar activación | Cuenta, identidad y evidencia de autorización. | Estado pendiente o activa según el servicio. |
-| Registrar incidente | Servicio, alcance, impacto y clave para evitar duplicados. | Identificador único y prioridad confirmada. |
-| Actualizar o escalar | Identificador existente, cambio confirmado y versión del registro. | Misma solicitud con la nueva versión y prioridad. |
-| Consultar | Identificador y permiso de lectura. | Último estado verificable. Sin confirmación, informar que no se pudo consultar. |
+| Alta individual | [T-017, versión 1](examples/ticket.json) | [JSON de creación](examples/trello-create.json) · `POST /1/cards` |
+| Repetición | Conserva la versión 1. | Sin escritura. |
+| Escalamiento | [T-017, versión 2](examples/ticket-escalated.json) | [JSON de actualización](examples/trello-update.json) · `PUT /1/cards/{id}` |
+| Seguimiento y consulta | Conserva la versión 2. | Sin escritura. |
 
-1. **Simulador local.** Modelar consultas, solicitudes de acceso y tickets con estados verificables. Probar duplicados, permisos ausentes y respuestas tardías. Una operación repetida con la misma clave devuelve el mismo ticket.
-2. **Evaluación.** Medir resolución completa, tickets duplicados, prioridad correcta, acciones sin permiso y confirmaciones sin respaldo, además de tokens y latencia. Una solicitud pendiente de aprobación puede ser el resultado correcto.
-3. **Automejora.** Comparar el flujo fijo con uno elegido dentro del banco, primero en desarrollo y validación. El mejorador recibe solo errores de desarrollo. Reservar conversaciones nuevas para evaluar la configuración congelada.
-4. **Trello opcional.** Sustituir solo el registro local de tickets por un adaptador en un tablero de prueba con datos sintéticos. Confirmar una creación o actualización tras recibir el identificador y verificar el estado. Mantener la gestión de cuentas simulada.
+El [registro de los seis turnos](examples/ticket-trace.json) muestra mensajes, acciones, identificadores y respuesta final. El adaptador usa los campos `idList`, `name` y `desc` de la [API de tarjetas de Trello](https://developer.atlassian.com/cloud/trello/rest/api-group-cards/). El identificador de la lista es de ejemplo. Para actualizar se usa el ID de tarjeta devuelto por el simulador, distinto de T-017. La prioridad se muestra en el título.
+
+**Si se pierde la respuesta de creación**, el adaptador marca el envío como pendiente y evita reenviarlo. Solo confirma tras encontrar una única tarjeta que coincida con la referencia y los datos enviados. El ejemplo produjo una escritura y una tarjeta. El estado se conserva durante la sesión. No se conectó un tablero real.
+
+### Revisión de trazas
+
+Se probaron dos controles con **19 de las 72 decisiones de soporte** registradas con Qwen3. Se seleccionaron por la propuesta y el estado visible. Cada turno se examinó por separado, sin volver a generar el diálogo ni cambiar los puntajes originales.
+
+| Situación observada | Turnos | Efecto de la nueva regla |
+|---|---:|---|
+| Se iba a crear una solicitud sin que el usuario precisara a quién afectaba la falla. | 8 | Pide el alcance y evita el alta prematura. |
+| El usuario sí aclaró el alcance, pero Python no lo reconoció. | 2 | Repite la pregunta y retrasa dos altas que antes fueron correctas. |
+| T-041 ya era crítica y se propuso actualizar sin cambiar datos. | 9 | Conserva la prioridad y la cola sin exigir otro escalamiento. |
+
+En T-041 se supone que no había alternativa de trabajo. El registro anterior no incluía ese campo. Con estas pruebas aisladas no se puede inferir una nueva tasa de acierto del agente.
+
+**Siguiente contraste.** Antes de volver a preguntar, comprobar si el último mensaje aporta evidencia del alcance. Probar esa variante frente a pedir siempre el dato faltante y registrar preguntas redundantes, altas prematuras y resolución por conversación. El mejorador podrá elegir el patrón y el contexto. Los permisos, las prioridades y el control de duplicados seguirán fijos.
+
+Para regenerar los JSON desde esta carpeta, ejecutar `python utils/catalog_examples.py`. El [simulador](utils/service_catalog.py) solo admite operaciones locales. La validación con la API real queda pendiente.
 
 ## Reproducción
 

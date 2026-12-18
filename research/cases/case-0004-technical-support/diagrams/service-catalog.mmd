@@ -1,18 +1,20 @@
-%%{init: {"theme": "base", "themeVariables": {"background":"transparent","primaryColor":"#E5F4EF","primaryTextColor":"#163A38","primaryBorderColor":"#47847A","lineColor":"#48728B","fontFamily":"Arial","fontSize":"15px","actorBkg":"#EAF2FA","actorBorder":"#6D879C","actorTextColor":"#183950","signalColor":"#48728B","signalTextColor":"#183950","noteBkgColor":"#E2F2EB","noteTextColor":"#12453E","noteBorderColor":"#75A79B"}, "sequence":{"mirrorActors":false,"actorMargin":27,"width":120,"height":72,"messageMargin":27}}}%%
+%%{init: {"theme": "base", "themeVariables": {"background":"transparent","fontFamily":"Arial","fontSize":"15px","actorBkg":"#EAF2FA","actorBorder":"#6D879C","actorTextColor":"#183950","signalColor":"#48728B","signalTextColor":"#183950","noteBkgColor":"#E2F2EB","noteTextColor":"#12453E","noteBorderColor":"#75A79B"}, "sequence":{"mirrorActors":false,"actorMargin":38,"width":138,"height":74,"messageMargin":24}}}%%
 sequenceDiagram
     actor U as Usuario
-    participant A as Agente
-    participant G as Control fijo
-    participant T as Mesa de ayuda
-    U->>A: No puedo acceder a la VPN
-    A-->>U: ¿Te ocurre solo a ti?
-    U->>A: Sí, solo a mí
-    A->>G: Propone registrar una falla individual
-    G->>T: Crear si aún no existe
-    T-->>G: T-017 · Prioridad media
-    G-->>U: Solicitud T-017 registrada
-    U->>A: Corrijo, afecta a toda la sede
-    A->>G: Propone escalar la misma solicitud
-    G->>T: Actualizar T-017
-    T-->>G: Prioridad crítica confirmada
-    G-->>U: T-017 escalada a incidentes mayores
+    participant A as Agente simulado
+    participant G as Control local
+    participant T as Trello simulado
+    U->>A: No puedo usar la VPN
+    A->>G: Solicita un ticket
+    G-->>U: ¿A quién afecta?
+    U->>A: Solo a mí, sin alternativa
+    A->>G: Registrar falla individual
+    G->>T: POST · Crear tarjeta
+    T-->>G: Identificador de tarjeta
+    G-->>U: T-017 · Prioridad media
+    U->>A: Afecta a toda la sede
+    A->>G: Escalar T-017
+    G->>T: PUT · Misma tarjeta
+    T-->>G: Cambio verificado
+    G-->>U: T-017 · Prioridad crítica
+    Note over G,T: Una tarjeta, dos versiones

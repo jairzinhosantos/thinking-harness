@@ -1,0 +1,10 @@
+{
+  "id": "T-017",
+  "service": "vpn",
+  "scope": "site",
+  "impact": "blocked",
+  "priority": "critical",
+  "queue": "major_incidents",
+  "version": 2,
+  "status": "open"
+}
