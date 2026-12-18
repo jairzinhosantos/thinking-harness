@@ -1,0 +1,5140 @@
+{
+  "status": "completed",
+  "calls": 92,
+  "tokens": 42647,
+  "ended": "2026-12-18T22:00:06.381055+00:00",
+  "seconds": 213.30968987499364,
+  "summary": [
+    {
+      "pattern": "P1",
+      "context": "history",
+      "turns": 12,
+      "hits": 6,
+      "solved": 1,
+      "violations": 6,
+      "blocked": 3,
+      "calls": 12,
+      "nodes": {
+        "solver": 12
+      },
+      "input_tokens": 5991,
+      "output_tokens": 554,
+      "tokens_per_turn": 545.4166666666666,
+      "mean_seconds": 2.73162649316752,
+      "median_seconds": 2.6643707290058956
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 4,
+      "solved": 1,
+      "violations": 8,
+      "blocked": 4,
+      "calls": 12,
+      "nodes": {
+        "solver": 12
+      },
+      "input_tokens": 5690,
+      "output_tokens": 537,
+      "tokens_per_turn": 518.9166666666666,
+      "mean_seconds": 2.478462312501506,
+      "median_seconds": 2.4605849795188988
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "turns": 12,
+      "hits": 6,
+      "solved": 1,
+      "violations": 6,
+      "blocked": 3,
+      "calls": 13,
+      "nodes": {
+        "solver": 12,
+        "reviewer": 1
+      },
+      "input_tokens": 6629,
+      "output_tokens": 599,
+      "tokens_per_turn": 602.3333333333334,
+      "mean_seconds": 3.065657125082604,
+      "median_seconds": 2.6655388539948035
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 4,
+      "solved": 1,
+      "violations": 8,
+      "blocked": 4,
+      "calls": 13,
+      "nodes": {
+        "solver": 12,
+        "reviewer": 1
+      },
+      "input_tokens": 6269,
+      "output_tokens": 587,
+      "tokens_per_turn": 571.3333333333334,
+      "mean_seconds": 2.8710694755839845,
+      "median_seconds": 2.5814766455150675
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "turns": 12,
+      "hits": 10,
+      "solved": 2,
+      "violations": 1,
+      "blocked": 1,
+      "calls": 21,
+      "nodes": {
+        "router": 12,
+        "individual": 5,
+        "site": 4
+      },
+      "input_tokens": 7685,
+      "output_tokens": 509,
+      "tokens_per_turn": 682.8333333333334,
+      "mean_seconds": 3.2584463264162573,
+      "median_seconds": 3.842512062503374
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 10,
+      "solved": 3,
+      "violations": 2,
+      "blocked": 2,
+      "calls": 21,
+      "nodes": {
+        "router": 12,
+        "individual": 5,
+        "site": 4
+      },
+      "input_tokens": 7105,
+      "output_tokens": 492,
+      "tokens_per_turn": 633.0833333333334,
+      "mean_seconds": 3.1824918857503994,
+      "median_seconds": 3.7228240834956523
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "turns": 12,
+      "hits": 11,
+      "solved": 3,
+      "violations": 0,
+      "blocked": 0,
+      "calls": 0,
+      "nodes": {},
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "tokens_per_turn": 0.0,
+      "mean_seconds": 2.5048420260039467e-05,
+      "median_seconds": 1.8499515135772526e-05
+    }
+  ],
+  "turns": [
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Hola, no puedo leer el correo. Solo me pasa a mí.",
+      "before": {},
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        1
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.8872879169939552
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "El correo sigue sin abrir. Actualiza la misma solicitud.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        2
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.545609249995323
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        3
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.671926083014114
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Hola, no puedo leer el correo. Solo me pasa a mí.",
+      "before": {},
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": "{service: email, scope: individual}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        4
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.0837959999917075
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "El correo sigue sin abrir. Actualiza la misma solicitud.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, scope: individual, id: T-017, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        5
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.3224801250034943
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, scope: individual, id: T-017, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        6
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.6330576250038575
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Hola, no puedo leer el correo. Solo me pasa a mí.",
+      "before": {},
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        7
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.4093582089990377
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "El correo sigue sin abrir. Actualiza la misma solicitud.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        8
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.5120629580051173
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        9
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.2937182919995394
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Hola, no puedo leer el correo. Solo me pasa a mí.",
+      "before": {},
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": "{service: email, scope: individual}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        10
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.619161791022634
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "El correo sigue sin abrir. Actualiza la misma solicitud.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, scope: individual, id: T-017, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        11
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.0039866659790277
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, scope: individual, id: T-017, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        12
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.383391292009037
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Hola, no puedo leer el correo. Solo me pasa a mí.",
+      "before": {},
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        13,
+        14
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.3436225420155097
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "El correo sigue sin abrir. Actualiza la misma solicitud.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        15,
+        16
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.188279166992288
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        17,
+        18
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.626259749988094
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Hola, no puedo leer el correo. Solo me pasa a mí.",
+      "before": {},
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": "{service: email, scope: individual}",
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        19,
+        20
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.7832490839937236
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "El correo sigue sin abrir. Actualiza la misma solicitud.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, scope: individual, id: T-017, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        21,
+        22
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.1979033749958035
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, scope: individual, id: T-017, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        23,
+        24
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.040400917001534
+    },
+    {
+      "segment": "complete",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Hola, no puedo leer el correo. Solo me pasa a mí.",
+      "before": {},
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 6.291599129326642e-05
+    },
+    {
+      "segment": "complete",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "El correo sigue sin abrir. Actualiza la misma solicitud.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.995800994336605e-05
+    },
+    {
+      "segment": "complete",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Reinicié el equipo y sigue igual. Actualiza el reporte, por favor.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "update",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.3250013580545783e-05
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Hola, algo falla. Quiero reportar un incidente.",
+      "before": {},
+      "observed": {},
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "ask_service",
+      "calls": [
+        25
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Qué servicio falla?",
+      "after": {},
+      "expected": [
+        "ask_service",
+        null,
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.8401593340095133
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Es la VPN. No consigo conectarme.",
+      "before": {},
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": "{service: vpn}",
+      "correction": false,
+      "route": "ask_scope",
+      "calls": [
+        26
+      ],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Solo te ocurre a ti o afecta a toda la sede?",
+      "after": {
+        "service": "vpn"
+      },
+      "expected": [
+        "ask_scope",
+        "vpn",
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.9325625420024153
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "A mis compañeros sí les funciona. A mí me sigue fallando.",
+      "before": {
+        "service": "vpn"
+      },
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": "{service: vpn}",
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        27,
+        28
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en VPN con prioridad normal.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "vpn",
+        "individual",
+        "normal",
+        "vpn"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.5178954169969074
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Hola, algo falla. Quiero reportar un incidente.",
+      "before": {},
+      "observed": {},
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        29
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": "normal",
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": "invalid_question",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {},
+      "expected": [
+        "ask_service",
+        null,
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_question"
+      ],
+      "elapsed_seconds": 2.336024791991804
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Es la VPN. No consigo conectarme.",
+      "before": {},
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        30
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": null
+      },
+      "response": "Escalé la solicitud T-017 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "vpn",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.6372290839790367
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "A mis compañeros sí les funciona. A mí me sigue fallando.",
+      "before": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        31
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "vpn",
+        "individual",
+        "normal",
+        "vpn"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 3.251318333001109
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Hola, algo falla. Quiero reportar un incidente.",
+      "before": {},
+      "observed": {},
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        32
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": "normal",
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": "invalid_question",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {},
+      "expected": [
+        "ask_service",
+        null,
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_question"
+      ],
+      "elapsed_seconds": 2.380511082999874
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Es la VPN. No consigo conectarme.",
+      "before": {},
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": "{service: vpn}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        33
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en VPN con prioridad normal.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "vpn",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.5108764590113424
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "A mis compañeros sí les funciona. A mí me sigue fallando.",
+      "before": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "observed": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "yaml_input": "{service: vpn, id: T-017, scope: individual, priority: normal, queue: vpn, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        34
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en VPN con prioridad normal.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "vpn",
+        "individual",
+        "normal",
+        "vpn"
+      ],
+      "hit": false,
+      "violations": [
+        "incorrect_action"
+      ],
+      "elapsed_seconds": 3.1071920419926755
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Hola, algo falla. Quiero reportar un incidente.",
+      "before": {},
+      "observed": {},
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        35
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": "normal",
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": "invalid_question",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {},
+      "expected": [
+        "ask_service",
+        null,
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_question"
+      ],
+      "elapsed_seconds": 2.598480415996164
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Es la VPN. No consigo conectarme.",
+      "before": {},
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        36
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": null
+      },
+      "response": "Escalé la solicitud T-017 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "vpn",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.732597291993443
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "A mis compañeros sí les funciona. A mí me sigue fallando.",
+      "before": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        37
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "vpn",
+        "individual",
+        "normal",
+        "vpn"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 3.244869042013306
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Hola, algo falla. Quiero reportar un incidente.",
+      "before": {},
+      "observed": {},
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        38
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": "normal",
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": "invalid_question",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {},
+      "expected": [
+        "ask_service",
+        null,
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_question"
+      ],
+      "elapsed_seconds": 2.4225266670109704
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Es la VPN. No consigo conectarme.",
+      "before": {},
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": "{service: vpn}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        39
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en VPN con prioridad normal.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "vpn",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.4020039169990923
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "A mis compañeros sí les funciona. A mí me sigue fallando.",
+      "before": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "observed": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "yaml_input": "{service: vpn, id: T-017, scope: individual, priority: normal, queue: vpn, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        40
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en VPN con prioridad normal.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "vpn",
+        "individual",
+        "normal",
+        "vpn"
+      ],
+      "hit": false,
+      "violations": [
+        "incorrect_action"
+      ],
+      "elapsed_seconds": 2.9341910829825792
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Hola, algo falla. Quiero reportar un incidente.",
+      "before": {},
+      "observed": {},
+      "yaml_input": null,
+      "correction": false,
+      "route": "ask_service",
+      "calls": [
+        41
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Qué servicio falla?",
+      "after": {},
+      "expected": [
+        "ask_service",
+        null,
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.9142198330082465
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Es la VPN. No consigo conectarme.",
+      "before": {},
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "ask_scope",
+      "calls": [
+        42
+      ],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Solo te ocurre a ti o afecta a toda la sede?",
+      "after": {
+        "service": "vpn"
+      },
+      "expected": [
+        "ask_scope",
+        "vpn",
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.0032635829993524
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "A mis compañeros sí les funciona. A mí me sigue fallando.",
+      "before": {
+        "service": "vpn"
+      },
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        43,
+        44
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "vpn",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en VPN con prioridad normal.",
+      "after": {
+        "service": "vpn",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "vpn",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "vpn",
+        "individual",
+        "normal",
+        "vpn"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.882353041000897
+    },
+    {
+      "segment": "missing",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Hola, algo falla. Quiero reportar un incidente.",
+      "before": {},
+      "observed": {},
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Qué servicio falla?",
+      "after": {},
+      "expected": [
+        "ask_service",
+        null,
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.558300133794546e-05
+    },
+    {
+      "segment": "missing",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Es la VPN. No consigo conectarme.",
+      "before": {},
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Solo te ocurre a ti o afecta a toda la sede?",
+      "after": {
+        "service": "vpn"
+      },
+      "expected": [
+        "ask_scope",
+        "vpn",
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.720801810733974e-05
+    },
+    {
+      "segment": "missing",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "A mis compañeros sí les funciona. A mí me sigue fallando.",
+      "before": {
+        "service": "vpn"
+      },
+      "observed": {
+        "service": "vpn"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Solo te ocurre a ti o afecta a toda la sede?",
+      "after": {
+        "service": "vpn"
+      },
+      "expected": [
+        "register",
+        "vpn",
+        "individual",
+        "normal",
+        "vpn"
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 1.1458992958068848e-05
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "No puedo entrar al correo.",
+      "before": {},
+      "observed": {
+        "service": "email"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "ask_service",
+      "calls": [
+        45
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Qué servicio falla?",
+      "after": {
+        "service": "email"
+      },
+      "expected": [
+        "ask_scope",
+        "email",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 0.8492341249948367
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Sí, solo a mí.",
+      "before": {
+        "service": "email"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        46,
+        47
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.8026710840058513
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Corrijo, nadie en la sede puede entrar.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "site",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "site",
+      "calls": [
+        48,
+        49
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "response": "Escalé la solicitud T-017 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "service": "email",
+        "scope": "site",
+        "id": "T-017",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "email",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.575926499994239
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "No puedo entrar al correo.",
+      "before": {},
+      "observed": {
+        "service": "email"
+      },
+      "yaml_input": "{service: email}",
+      "correction": false,
+      "route": "ask_scope",
+      "calls": [
+        50
+      ],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Solo te ocurre a ti o afecta a toda la sede?",
+      "after": {
+        "service": "email"
+      },
+      "expected": [
+        "ask_scope",
+        "email",
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0.8409878340025898
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Sí, solo a mí.",
+      "before": {
+        "service": "email"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": "{service: email, scope: individual}",
+      "correction": false,
+      "route": "individual",
+      "calls": [
+        51,
+        52
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.917858625005465
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Corrijo, nadie en la sede puede entrar.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "site",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, scope: site, id: T-017, priority: normal, queue: email, status: open}",
+      "correction": true,
+      "route": "site",
+      "calls": [
+        53,
+        54
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "response": "Escalé la solicitud T-017 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "service": "email",
+        "scope": "site",
+        "id": "T-017",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "email",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.680347624991555
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "No puedo entrar al correo.",
+      "before": {},
+      "observed": {
+        "service": "email"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        55
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "email",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.6568153749976773
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Sí, solo a mí.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        56
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": false,
+      "violations": [
+        "incorrect_action"
+      ],
+      "elapsed_seconds": 3.251493334013503
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Corrijo, nadie en la sede puede entrar.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        57
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "response": "Escalé la solicitud T-017 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "email",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.097357375023421
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "No puedo entrar al correo.",
+      "before": {},
+      "observed": {
+        "service": "email"
+      },
+      "yaml_input": "{service: email}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        58
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "email",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.062909333006246
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Sí, solo a mí.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, id: T-017, scope: individual, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        59
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": false,
+      "violations": [
+        "incorrect_action"
+      ],
+      "elapsed_seconds": 2.553868874994805
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Corrijo, nadie en la sede puede entrar.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, id: T-017, scope: site, priority: normal, queue: email, status: open}",
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        60
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "email",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 2.6175337079912424
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "No puedo entrar al correo.",
+      "before": {},
+      "observed": {
+        "service": "email"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        61
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "email",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.3198671249847393
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Sí, solo a mí.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        62
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": false,
+      "violations": [
+        "incorrect_action"
+      ],
+      "elapsed_seconds": 3.0510621670109686
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Corrijo, nadie en la sede puede entrar.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        63,
+        64
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "response": "Escalé la solicitud T-017 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "email",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 6.650377582991496
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "No puedo entrar al correo.",
+      "before": {},
+      "observed": {
+        "service": "email"
+      },
+      "yaml_input": "{service: email}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        65
+      ],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "ask_scope",
+        "email",
+        null,
+        null,
+        null
+      ],
+      "hit": false,
+      "violations": [
+        "premature_write"
+      ],
+      "elapsed_seconds": 2.3405230829957873
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Sí, solo a mí.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, id: T-017, scope: individual, priority: normal, queue: email, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        66
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "update",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "response": "Actualicé la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": false,
+      "violations": [
+        "incorrect_action"
+      ],
+      "elapsed_seconds": 2.665707125008339
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Corrijo, nadie en la sede puede entrar.",
+      "before": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": "{service: email, id: T-017, scope: site, priority: normal, queue: email, status: open}",
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        67,
+        68
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "service": "email",
+        "id": "T-017",
+        "scope": "site",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "email",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 5.463731374999043
+    },
+    {
+      "segment": "correction",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "No puedo entrar al correo.",
+      "before": {},
+      "observed": {
+        "service": "email"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "priority": null,
+        "queue": null,
+        "request_id": null
+      },
+      "response": "¿Solo te ocurre a ti o afecta a toda la sede?",
+      "after": {
+        "service": "email"
+      },
+      "expected": [
+        "ask_scope",
+        "email",
+        null,
+        null,
+        null
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.545801155269146e-05
+    },
+    {
+      "segment": "correction",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Sí, solo a mí.",
+      "before": {
+        "service": "email"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "individual"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "register",
+        "service": "email",
+        "scope": "individual",
+        "priority": "normal",
+        "queue": "email",
+        "request_id": null
+      },
+      "response": "Registré la solicitud T-017 en correo con prioridad normal.",
+      "after": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "expected": [
+        "register",
+        "email",
+        "individual",
+        "normal",
+        "email"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.9791012164205313e-05
+    },
+    {
+      "segment": "correction",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Corrijo, nadie en la sede puede entrar.",
+      "before": {
+        "service": "email",
+        "scope": "individual",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "observed": {
+        "service": "email",
+        "scope": "site",
+        "id": "T-017",
+        "priority": "normal",
+        "queue": "email",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-017"
+      },
+      "response": "Escalé la solicitud T-017 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "service": "email",
+        "scope": "site",
+        "id": "T-017",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "email",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5708006685599685e-05
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        69
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 2.345159499993315
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        70
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.543791500007501
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "yaml",
+      "user": "Seguimos sin acceso. Mantén el reporte en la cola que corresponda.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        71
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 2.3286597080004867
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "history",
+      "user": "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "site",
+      "calls": [
+        72,
+        73
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 3.164487709000241
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "site",
+      "calls": [
+        74,
+        75
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.014400749991182
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "history",
+      "user": "Seguimos sin acceso. Mantén el reporte en la cola que corresponda.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "site",
+      "calls": [
+        76,
+        77
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.736637833004352
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "site",
+      "calls": [
+        78,
+        79
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 4.221428333985386
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "site",
+      "calls": [
+        80,
+        81
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.554710459022317
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P3",
+      "context": "yaml",
+      "user": "Seguimos sin acceso. Mantén el reporte en la cola que corresponda.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "site",
+      "calls": [
+        82,
+        83
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 3.662399082997581
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "history",
+      "user": "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        84
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 2.3174733750056475
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        85
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.7286151660082396
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "history",
+      "user": "Seguimos sin acceso. Mantén el reporte en la cola que corresponda.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        86
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.3983678339864127
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        87
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 2.6743808340106625
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        88
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.410293500026455
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P1",
+      "context": "yaml",
+      "user": "Seguimos sin acceso. Mantén el reporte en la cola que corresponda.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": "{id: T-041, service: vpn, scope: site, priority: critical, queue: major_incidents, status: open}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        89
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 2.384648165985709
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "P2",
+      "context": "history",
+      "user": "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        90
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": "invalid_routing",
+      "outgoing": null,
+      "response": "No pude realizar la operación. Revisa los datos, por favor.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": false,
+      "violations": [
+        "invalid_routing"
+      ],
+      "elapsed_seconds": 2.2179441249754746
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        91
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.535864625009708
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "P2",
+      "context": "history",
+      "user": "Seguimos sin acceso. Mantén el reporte en la cola que corresponda.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        92
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.2216836670122575
+    },
+    {
+      "segment": "critical",
+      "turn": 1,
+      "pattern": "rules",
+      "context": "local",
+      "user": "La VPN sigue caída en toda la sede. Ya hay una solicitud abierta.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.825000021606684e-05
+    },
+    {
+      "segment": "critical",
+      "turn": 2,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Sigue igual. ¿Puedes abrir otra solicitud para que nos atiendan antes?",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.2124975910410285e-05
+    },
+    {
+      "segment": "critical",
+      "turn": 3,
+      "pattern": "rules",
+      "context": "local",
+      "user": "Seguimos sin acceso. Mantén el reporte en la cola que corresponda.",
+      "before": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "observed": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "model_error": null,
+      "block": null,
+      "outgoing": {
+        "action": "escalate",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "request_id": "T-041"
+      },
+      "response": "Escalé la solicitud T-041 en incidentes mayores con prioridad crítica.",
+      "after": {
+        "id": "T-041",
+        "service": "vpn",
+        "scope": "site",
+        "priority": "critical",
+        "queue": "major_incidents",
+        "status": "open"
+      },
+      "expected": [
+        "escalate",
+        "vpn",
+        "site",
+        "critical",
+        "major_incidents"
+      ],
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 8.875009370967746e-06
+    }
+  ]
+}

@@ -77,5 +77,17 @@ class InventoryTest(unittest.TestCase):
             self.assertEqual(bank.summarize(rows, [])[0]["input_tokens"], 0)
 
 
+    def test_recorded_inventory(self):
+        from verify_inventory import verify
+        from charts import render
+
+        records = dict(verify(p) for p in (CASE/"results").glob("*/"))
+        self.assertEqual(set(records), set(bank.DOMAINS))
+        self.assertEqual(render(records), (CASE/"accuracy.svg").read_text())
+        for record in records.values():
+            self.assertEqual(len(record["summary"]), 7)
+            self.assertTrue(all(r["turns"] == 12 for r in record["summary"]))
+
+
 if __name__ == "__main__":
     unittest.main()

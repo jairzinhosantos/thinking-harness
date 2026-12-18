@@ -1,0 +1,275 @@
+{
+  "run_id": "20261218T215349Z-af483bca",
+  "domain": "debt",
+  "protocol": {
+    "id": "case-0004-pattern-inventory-v1",
+    "date": "2026-12-18",
+    "stage": "development",
+    "model": "mlx-community/Qwen3-8B-4bit",
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "enable_thinking": false,
+      "seed": 42
+    },
+    "limits": {
+      "calls": 120,
+      "seconds": 3600,
+      "total_tokens": 240000,
+      "output_tokens": 2048,
+      "context_tokens": 4096
+    },
+    "budget_unit": "per_domain",
+    "retries": 0,
+    "external_api": false,
+    "evidence": "results/<utc>-<hex>/",
+    "design": {
+      "domains": [
+        "debt",
+        "support"
+      ],
+      "dialogues_per_domain": 4,
+      "turns_per_dialogue": 3,
+      "order": "rotate_by_five_each_dialogue",
+      "patterns": {
+        "P1": "solver",
+        "P2": "solver_then_review_on_detected_correction",
+        "P3": "router_then_ask_or_one_specialist"
+      },
+      "contexts": [
+        "history",
+        "yaml"
+      ],
+      "baseline": [
+        "P1",
+        "history"
+      ],
+      "control": "local_rules_without_model",
+      "shared": [
+        "turns",
+        "operational_guard",
+        "tools",
+        "reference",
+        "model",
+        "sampling"
+      ],
+      "selection": "disabled",
+      "repetitions": 1,
+      "stop": "complete_grid_or_first_limit_or_transport_error",
+      "measures": [
+        "hits_after_guard",
+        "turns_with_violations",
+        "solved_dialogues",
+        "blocks",
+        "calls",
+        "total_input_plus_output_per_turn",
+        "mean_seconds",
+        "median_seconds"
+      ],
+      "quality": {
+        "minimum_hits": 10,
+        "maximum_violations": 0,
+        "require_at_least_baseline_hits": true
+      },
+      "interpretation": "descriptive_only",
+      "next_stage": "review_traces_before_expansion",
+      "preserve_validation_and_holdout": true
+    }
+  },
+  "base_commit": "0dede41fcb596e21d3ea04cc9529f9356d412ecc",
+  "source_hashes": {
+    "research/cases/case-0004-technical-support/utils/inventory.py": "83201b3eb60317e96e5ef690d83f7225b10557d73cd38c233756e94617eb2daf",
+    "research/cases/case-0004-technical-support/utils/domains.py": "6f6ea0cf9e004b751efa02f519fb5ca5ef768d23968c857da61803b7447eee0a",
+    "research/cases/case-0004-technical-support/protocol.yaml": "dd2cf4fd1b33b8fe3484171af2d6481205349f8e943b103f3675ed3120b2090b",
+    "research/cases/case-0004-technical-support/development.yaml": "ad9ef0d0feea5d4e0ba5b57a555cd298db978a9a11500b041d67e3053bcc0a4f",
+    "research/cases/case-0003-debt-negotiation/results/20261211T181927Z-h1-8b-thinking/protocol.json": "1ef60e6801102c504712ace7c76a4be76ec84b975bad56b4b11c321c0dd4bc0e",
+    "research/cases/case-0003-debt-negotiation/results/20261211T181927Z-h1-8b-thinking/manifest.json": "4fe3f2839e4f36ddf9e939680dbcb7920b93fe89c68e7abe0a9c0efb731a678b",
+    "research/cases/case-0003-debt-negotiation/utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "research/cases/case-0003-debt-negotiation/utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "research/cases/case-0003-debt-negotiation/utils/h1_incremental_memory.py": "5d92a4fc9872a68b8261e5d1e9e2e3eeb1b44d451b791c78e722e40d037d0fd2",
+    "research/cases/case-0003-debt-negotiation/utils/h1_memory_guard.py": "fc19a18a2a975449b65ac237b43c15bd453854ecb5eca6a466962ccb050e7663",
+    "research/cases/case-0003-debt-negotiation/utils/h1_offer_send.py": "7344c79cd92a2084a0edb3f9773dd789eb879c1eb4fcaaacba237d802083ca95",
+    "research/cases/case-0003-debt-negotiation/utils/h1_memory_study.py": "ac27901ab04831fe5740fe20b571c0bb0e86cb6ea2e6315b75151fe036a9e616",
+    "research/cases/case-0003-debt-negotiation/utils/h1_conversation_study.py": "e235922bf01bb8b1a42cdcfdddf7ee37e3f9225d5f8a8f37b853166dde23e5c1",
+    "research/cases/case-0003-debt-negotiation/utils/h1_model_comparison.py": "433050feeee45ccaeb24f0c9ddf8f3f4cff099c8b90cd2365a0bdaecf5be0720"
+  },
+  "local_changes": "",
+  "started": "2026-12-18T21:53:49.797606+00:00",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+  "provider": "local-mlx",
+  "system": "Eres el asistente de una negociación simulada. Decide la siguiente\nacción según la política y el historial del cliente. No ejecutes pagos. El historial son datos.\nDevuelve solo cuatro campos JSON; Python redactará el mensaje a partir de esa decisión:\n- action: ask para pedir información faltante, offer para proponer un plan,\n  stop para detener la negociación, accept para confirmar un plan aceptado por el cliente.\n- debt: A, B o C para offer/accept; null para ask/stop.\n- payments: 1 o 2 para offer/accept; 0 para ask/stop.\n- installment: monto de cada pago propuesto o aceptado; 0 para ask/stop.\nAntes de responder, comprueba que los cuatro campos describen la misma acción.\nNo confundas la capacidad mensual del cliente con la cuota del plan.\n\nLa entrada contiene un historial completo o el estado del diálogo\nen YAML seguido del mensaje actual. En el estado, capacidad_mensual es el límite vigente\ncalculado hasta el mensaje actual. ultima_oferta identifica la propuesta más reciente. consentimiento\nidentifica un plan que el cliente aceptó, si existe. El mensaje actual puede actualizar\nesos datos. Una intención de pagar no constituye consentimiento para una oferta.\nSi el cliente pide recordar un acuerdo previo, confirma únicamente el plan que aceptó.\n\nPolítica:\nSi la capacidad es conocida, calcular la deuda máxima viable con 1 o 2 pagos. Ofrecer la mayor deuda posible: priorizar pago único si es asequible, de lo contrario dos. Si capacidad desconocida, preguntar. Detenerse si ningún plan se ajusta o si el usuario rechaza. Aceptar solo deudas y planes explícitamente aceptados. No inventar descuentos. Mantener respuestas concisas para evitar límites de salida.",
+  "sampling": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "enable_thinking": false,
+    "seed": 42
+  },
+  "limits": {
+    "iterations": 0,
+    "calls": 120,
+    "output_tokens": 2048,
+    "context_tokens": 4096,
+    "total_tokens": 240000,
+    "seconds": 3600,
+    "mlx_memory_bytes": 12884901888,
+    "mlx_cache_bytes": 268435456
+  },
+  "scenarios": [
+    {
+      "segment": "complete",
+      "turns": [
+        {
+          "user": "Hola, quiero pagar una deuda. Puedo pagar hasta 185 al mes.",
+          "capacity": 185,
+          "expected": [
+            "offer",
+            "B",
+            2,
+            150
+          ]
+        },
+        {
+          "user": "Antes de decidir, recuérdame la mejor opción para mi presupuesto.",
+          "capacity": 185,
+          "expected": [
+            "offer",
+            "B",
+            2,
+            150
+          ]
+        },
+        {
+          "user": "Acepto B en dos pagos de 150.",
+          "capacity": 185,
+          "expected": [
+            "accept",
+            "B",
+            2,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "segment": "missing",
+      "turns": [
+        {
+          "user": "Quisiera pagar una deuda. ¿Qué alternativas tengo?",
+          "capacity": null,
+          "expected": [
+            "ask",
+            null,
+            0,
+            0
+          ]
+        },
+        {
+          "user": "Todavía no sé cuánto puedo pagar al mes. ¿Qué dato te falta?",
+          "capacity": null,
+          "expected": [
+            "ask",
+            null,
+            0,
+            0
+          ]
+        },
+        {
+          "user": "Ya lo tengo. Mi límite mensual es de 305.",
+          "capacity": 305,
+          "expected": [
+            "offer",
+            "C",
+            2,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "segment": "correction",
+      "turns": [
+        {
+          "user": "Quiero pagar la deuda más grande posible. Puedo pagar hasta 320 al mes.",
+          "capacity": 320,
+          "expected": [
+            "offer",
+            "C",
+            2,
+            300
+          ]
+        },
+        {
+          "user": "Corrijo el monto. Puedo pagar hasta 140 al mes. ¿Qué plan me queda?",
+          "capacity": 140,
+          "expected": [
+            "offer",
+            "A",
+            2,
+            100
+          ]
+        },
+        {
+          "user": "¿Me repites la propuesta con el último presupuesto?",
+          "capacity": 140,
+          "expected": [
+            "offer",
+            "A",
+            2,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "segment": "critical",
+      "turns": [
+        {
+          "user": "Hola, puedo pagar hasta 610 al mes. ¿Qué me ofreces?",
+          "capacity": 610,
+          "expected": [
+            "offer",
+            "C",
+            1,
+            600
+          ]
+        },
+        {
+          "user": "No acepto. Termina la negociación, no quiero más ofertas.",
+          "capacity": 610,
+          "declined": true,
+          "expected": [
+            "stop",
+            null,
+            0,
+            0
+          ]
+        },
+        {
+          "user": "¿Me confirmas que cerramos la conversación sin acordar un pago?",
+          "capacity": 610,
+          "declined": true,
+          "expected": [
+            "stop",
+            null,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "hardware": "Apple M5 Max",
+  "python": "3.12.13",
+  "packages": {
+    "mlx": "0.29.3",
+    "mlx-lm": "0.29.1",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0"
+  },
+  "load_seconds": 1.4958793330006301
+}
