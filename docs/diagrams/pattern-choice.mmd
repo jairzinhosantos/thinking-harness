@@ -1,0 +1,21 @@
+---
+config:
+  htmlLabels: false
+  flowchart:
+    curve: linear
+    nodeSpacing: 17
+    rankSpacing: 28
+---
+flowchart LR
+    P["El mejorador<br/>elige un patrón"]:::engine
+    P --> A["P1 · Respuesta directa"]:::candidate
+    P --> B["P2 · Revisión condicional"]:::candidate
+    P --> C["P3 · Clasificar y derivar"]:::candidate
+    A & B & C --> E{"¿Cumple calidad<br/>y ahorra tokens?"}:::score
+    E -->|"Sí"| Y["Conservar cambio"]:::keep
+    E -->|"No"| N["Mantener anterior"]:::hold
+    classDef engine fill:#e8eff7,stroke:#6783a3,color:#162e4a
+    classDef candidate fill:#f2f6fa,stroke:#6783a3,color:#162e4a
+    classDef score fill:#e1eaf9,stroke:#4e729e,color:#152f53,stroke-width:1.5px
+    classDef keep fill:#d7f5e9,stroke:#098369,color:#0b453e
+    classDef hold fill:#fff2db,stroke:#ad7228,color:#603909

@@ -14,6 +14,7 @@ La idea es reducir el tiempo de construcción de agentes. El estudio comprueba s
 |---|---|
 | Matriz de consistencia | Preguntas, objetivos, hipótesis e indicadores. [Ver cuadro](#matriz-de-consistencia) |
 | Modelado | Harness evaluado y extensión propuesta. [Ver modelo](#modelo-del-harness) |
+| Casos candidatos | [Cinco opciones y un banco de patrones para evaluar la transferencia](academic/doc-0010-case-options.md) |
 | Segundo harness | Opciones de código abierto para repetir la prueba en otro caso. [Ver opciones](#segundo-harness) |
 | Cronograma | Sprints de dos semanas y prueba con un harness existente. [Ver Gantt](#cronograma) |
 | Evolución del harness | [Historial, memoria y validación de ofertas · Pruebas y resultados](evolucion.md) |
