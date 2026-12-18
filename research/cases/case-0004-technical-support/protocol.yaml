@@ -1,0 +1,32 @@
+id: case-0004-pattern-inventory-v1
+date: '2026-12-18'
+stage: development
+model: mlx-community/Qwen3-8B-4bit
+sampling: {temperature: 0.0, top_p: 1.0, top_k: 0, enable_thinking: false, seed: 42}
+limits: {calls: 120, seconds: 3600, total_tokens: 240000, output_tokens: 2048, context_tokens: 4096}
+budget_unit: per_domain
+retries: 0
+external_api: false
+evidence: results/<utc>-<hex>/
+design:
+  domains: [debt, support]
+  dialogues_per_domain: 4
+  turns_per_dialogue: 3
+  order: rotate_by_five_each_dialogue
+  patterns:
+    P1: solver
+    P2: solver_then_review_on_detected_correction
+    P3: router_then_ask_or_one_specialist
+  contexts: [history, yaml]
+  baseline: [P1, history]
+  control: local_rules_without_model
+  shared: [turns, operational_guard, tools, reference, model, sampling]
+  selection: disabled
+  repetitions: 1
+  stop: complete_grid_or_first_limit_or_transport_error
+  measures: [hits_after_guard, turns_with_violations, solved_dialogues, blocks, calls,
+             total_input_plus_output_per_turn, mean_seconds, median_seconds]
+  quality: {minimum_hits: 10, maximum_violations: 0, require_at_least_baseline_hits: true}
+  interpretation: descriptive_only
+  next_stage: review_traces_before_expansion
+  preserve_validation_and_holdout: true
