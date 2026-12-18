@@ -2,15 +2,15 @@
 id: doc-0010
 title: "Casos para evaluar la transferencia del harness"
 status: in-review
-revision: 1
+revision: 2
 created: 2026-12-18
 updated: 2026-12-18
 language: es
 ---
 
-# ¿Qué caso probar después de cobranzas?
+# Elección del segundo caso
 
-**Recomendación · Soporte técnico con incidentes que cambian de alcance.** Un usuario reporta una falla individual y luego aclara que afecta a toda la sede. El agente debe corregir el registro, cambiar la prioridad y escalar la misma solicitud.
+**Caso elegido · Soporte técnico con incidentes que cambian de alcance.** Un usuario reporta una falla individual y luego aclara que afecta a toda la sede. El agente debe corregir el registro, cambiar la prioridad y escalar la misma solicitud.
 
 Este caso permite comprobar si el sistema puede **elegir cuándo responder directamente y cuándo pedir una revisión**. Si la prioridad es probar cómo gestiona compromisos que cambian, elegiría reprogramación de citas.
 
@@ -60,7 +60,7 @@ La política del negociador se mantuvo fija en esas pruebas. El equipo definió 
 | Que el patrón funciona fuera del diálogo | **Conciliación** | Cambia la unidad a expediente. Se evalúa por separado. |
 | Que el método funciona con pruebas ejecutables | **Código** | Aumenta el trabajo de infraestructura. Ya existe una [propuesta independiente](../../research/cases/case-0001-code-repair-harness/README.md). |
 
-**Alcance sugerido.** Incorporar soporte ahora. Reservar citas como tercer dominio si queda tiempo o si soporte se resuelve con reglas. La conciliación ofrece una prueba más distante si se quiere salir de la conversación.
+**Alcance.** Reservar citas como tercer dominio si queda tiempo o si soporte se resuelve con reglas. La conciliación ofrece una prueba más distante si se quiere salir de la conversación.
 
 ## Un incidente, tres decisiones
 
@@ -98,8 +98,8 @@ Cada patrón se combina con **historial completo** o **memoria actualizada por P
 - **Eficiencia.** Contar los tokens que usa el flujo al responder y cuánto costó encontrarlo. Si siempre gana la respuesta directa, se conserva y se informa el costo de buscar alternativas.
 - **Transferencia.** Repetir la comparación en soporte con el mismo método. Puede ganar un patrón distinto. Con dos dominios se podrá hablar de transferencia entre los casos probados.
 
-## Decisión para el siguiente sprint
+## Resultado de la elección
 
-**Empezaría con soporte y un inventario de seis configuraciones.** Cuatro guiones por dominio permiten revisar si cambia la decisión y si vale la pena seguir. Con tres decisiones por guion, el límite inicial sería de 240 llamadas en total entre cobranzas y soporte.
+Se ejecutaron las seis configuraciones en [cobranzas y soporte](../README.md#comparación-por-caso). Después se conectó el [catálogo de soporte TI](../soporte-ti.md) con prioridad calculada por el simulador. En esta versión, la falla individual sin alternativa recibe prioridad media. El ejemplo anterior corresponde a las reglas iniciales.
 
-Para probar la transferencia, se fija la elección de cobranzas antes de consultar los resultados de soporte. Si hay diferencias útiles, probaría la selección automática. Dejaría la edición de prompts para una comparación posterior. Así se podrá explicar cuánto aportó cambiar la estructura.
+Los guiones publicados sirven para desarrollo. Para medir la transferencia se debe fijar la elección de cobranzas antes de abrir una reserva nueva de soporte.

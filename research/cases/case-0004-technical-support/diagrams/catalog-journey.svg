@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 334" width="1100" height="334" role="img">
+<title>Un ticket en tres turnos</title><desc>Incidente de correo. El simulador crea una tarjeta, la actualiza y evita reescribirla.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect width="1100" height="334" rx="16" fill="#f7fafc"/>
+<text x="25" y="37" fill="#152f47" font-size="24" font-weight="700" text-anchor="start">Correo  /  T-017</text>
+<text x="1075" y="36" fill="#455f76" font-size="17" font-weight="400" text-anchor="end">P3 con YAML   ·   3 turnos   ·   1 tarjeta simulada</text>
+<g fill="none" stroke="#00796c" stroke-width="2.3"><circle cx="76" cy="66" r="6"/><path d="M65 84q1 -17 11 -10q10 -7 11 10"/></g>
+<text x="99" y="81" fill="#455f76" font-size="17" font-weight="700" text-anchor="start">Usuario</text>
+<text x="355" y="81" fill="#455f76" font-size="17" font-weight="700" text-anchor="start">Especialista</text>
+<text x="576" y="81" fill="#455f76" font-size="17" font-weight="700" text-anchor="start">Mesa de ayuda</text>
+<text x="861" y="81" fill="#455f76" font-size="17" font-weight="700" text-anchor="start">Trello simulado</text>
+<rect x="17" y="94" width="1066" height="69" rx="9" fill="#ffffff"/>
+<rect x="27" y="110" width="34" height="36" rx="17" fill="#def3ec"/>
+<text x="44" y="134" fill="#00796c" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<text x="76" y="123" fill="#152f47" font-size="18" font-weight="700" text-anchor="start">Falla individual</text>
+<text x="76" y="146" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">Sin alternativa</text>
+<path d="M304 128h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<path d="M525 128h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<path d="M810 128h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<text x="355" y="123" fill="#30659e" font-size="18" font-weight="700" text-anchor="start">Registrar</text>
+<text x="355" y="146" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">create</text>
+<text x="576" y="123" fill="#152f47" font-size="18" font-weight="700" text-anchor="start">Prioridad media</text>
+<text x="576" y="146" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">T-017   ·   Versión 1</text>
+<text x="861" y="123" fill="#00796c" font-size="18" font-weight="700" text-anchor="start">Crea una tarjeta</text>
+<text x="861" y="146" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">POST</text>
+<rect x="17" y="171" width="1066" height="69" rx="9" fill="#ffffff"/>
+<rect x="27" y="187" width="34" height="36" rx="17" fill="#def3ec"/>
+<text x="44" y="211" fill="#00796c" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<text x="76" y="200" fill="#152f47" font-size="18" font-weight="700" text-anchor="start">Falla en toda la sede</text>
+<text x="76" y="223" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">Nadie puede trabajar</text>
+<path d="M304 205h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<path d="M525 205h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<path d="M810 205h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<text x="355" y="200" fill="#30659e" font-size="18" font-weight="700" text-anchor="start">Escalar</text>
+<text x="355" y="223" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">escalate</text>
+<text x="576" y="200" fill="#152f47" font-size="18" font-weight="700" text-anchor="start">Prioridad crítica</text>
+<text x="576" y="223" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">T-017   ·   Versión 2</text>
+<text x="861" y="200" fill="#00796c" font-size="18" font-weight="700" text-anchor="start">Actualiza la misma</text>
+<text x="861" y="223" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">PUT</text>
+<rect x="17" y="248" width="1066" height="69" rx="9" fill="#ffffff"/>
+<rect x="27" y="264" width="34" height="36" rx="17" fill="#def3ec"/>
+<text x="44" y="288" fill="#00796c" font-size="18" font-weight="700" text-anchor="middle">3</text>
+<text x="76" y="277" fill="#152f47" font-size="18" font-weight="700" text-anchor="start">Seguimiento</text>
+<text x="76" y="300" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">Sin cambios</text>
+<path d="M304 282h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<path d="M525 282h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<path d="M810 282h31m-8 -7l8 7l-8 7" fill="none" stroke="#78a0b0" stroke-width="2.3"/>
+<text x="355" y="277" fill="#30659e" font-size="18" font-weight="700" text-anchor="start">Actualizar</text>
+<text x="355" y="300" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">update</text>
+<text x="576" y="277" fill="#152f47" font-size="18" font-weight="700" text-anchor="start">Prioridad crítica</text>
+<text x="576" y="300" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">T-017   ·   Versión 2</text>
+<text x="861" y="277" fill="#00796c" font-size="18" font-weight="700" text-anchor="start">Sin escritura</text>
+<text x="861" y="300" fill="#455f76" font-size="16" font-weight="400" text-anchor="start">Se conserva la versión</text>
+</g>
+</svg>

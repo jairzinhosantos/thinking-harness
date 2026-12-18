@@ -2,7 +2,7 @@
 id: doc-0011
 title: "Banco de patrones y prueba de transferencia"
 status: in-review
-revision: 1
+revision: 2
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -13,6 +13,8 @@ language: es
 **Propuesta para revisión.** Se busca comprobar si un mejorador reutilizable puede elegir la organización de las llamadas y el contexto de un agente. Se comparan configuraciones permitidas con el mismo modelo, un evaluador fijo y un presupuesto conocido.
 
 [Decisión de caso](../academic/doc-0010-case-options.md) · [Matriz vigente](../README.md#matriz-de-consistencia) · [Evidencia de cobranzas](../evolucion.md)
+
+**Avance.** Se ejecutó el [inventario de desarrollo](../README.md#comparación-por-caso) y se conectó el [catálogo de soporte](../soporte-ti.md). Las trazas de ambos casos ya se revisaron. La selección automática y la prueba de transferencia requieren ejemplos nuevos.
 
 ## 1. Qué se transfiere
 
@@ -262,8 +264,8 @@ Publicar la diferencia B2 menos B1 por semilla y dominio, la mediana y cuántas 
 
 | Etapa | Trabajo | Condición para avanzar |
 |---|---|---|
-| **1 · Viabilidad** | Fijar el criterio de selección. Probar cuatro guiones de desarrollo por dominio, uno por segmento. Comparar el banco completo y las reglas locales. Guardar por separado las trazas de soporte y mantenerlas ocultas hasta fijar la elección de cobranzas. | Las trazas de cobranzas explican al menos una diferencia en calidad, consumo o necesidad de revisión. Aplicar el mismo criterio al abrir las trazas de soporte. |
-| **2 · Banco completo** | Completar el inventario de cobranzas en desarrollo y validación. Elegir y registrar la configuración por validación de cobranzas. Revisar la viabilidad de soporte y, si procede, completar su inventario sin modificar la elección original. | Se reproduce la selección en cada dominio y el mejorador solo recibe ejemplos de desarrollo de su propio caso. |
+| **1 · Viabilidad** | Se compararon los seis flujos y las reglas locales en cuatro guiones de cada caso. Después se repitió el inventario con el catálogo TI. | Las reglas resolvieron los cuatro guiones del catálogo. Ampliar las formas de preguntar y comprobar cuándo hace falta el modelo. |
+| **2 · Banco completo** | Preparar casos nuevos de desarrollo, validación y reserva. Fijar la elección con la validación de cobranzas antes de consultar el nuevo inventario de soporte. | Separar los casos por dominio y etapa. El mejorador solo recibe ejemplos de desarrollo de su caso. |
 | **3 · Método** | Ejecutar B1, B2 y azar desde B0. Reiniciar cada búsqueda. Probar la estructura congelada de cobranzas en soporte. | Configuraciones guardadas con su procedencia y presupuesto. |
 | **4 · Segundo harness** | Repetir soporte en un único harness abierto. Probar primero si reproduce las entradas, salidas y costos del flujo base. | Mismo modelo y parámetros, patrones ejecutables, llamadas internas visibles y conteo comparable. |
 | **5 · Reserva** | Cerrar los tres bloques antes de abrir la reserva. Evaluar y presentar resultados por segmento, dominio y motor. | Publicar también los resultados negativos, el consumo de búsqueda y las limitaciones. |

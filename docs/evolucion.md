@@ -1,6 +1,6 @@
-# Evolución del harness
+# Evolución del harness de cobranzas
 
-[Docs y matriz](README.md) · [Notebook de pruebas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#16-modelos-e-historial)
+[Comparar con soporte TI](README.md#comparación-por-caso) · [Notebook de pruebas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#16-modelos-e-historial)
 
 ## Flujo con memoria
 
