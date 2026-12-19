@@ -24,9 +24,9 @@ config:
 ---
 sequenceDiagram
     actor U as Usuario
-    participant A as Agente de soporte
-    participant L as Modelo · Luna
-    participant C as Catálogo TI
+    participant A as Agente · Python
+    participant L as LLM · Luna
+    participant C as Catálogo simulado
     U->>A: La VPN falla. No puedo trabajar
     A->>C: Consultar ticket vigente
     C-->>A: Sin ticket
@@ -37,7 +37,7 @@ sequenceDiagram
     U->>A: Solo a mí. Registra el incidente
     Note over A,L: La ficha incorpora el alcance individual
     A->>L: Mensaje y ficha actualizada
-    L-->>A: Proponer el alta
+    L-->>A: Crear ticket · create
     A->>C: Validar datos, permisos y duplicados
     Note over A,C: El catálogo calcula la prioridad y crea una sola tarjeta
     C-->>A: T-017 · Prioridad media

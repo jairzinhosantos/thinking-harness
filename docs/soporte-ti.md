@@ -19,7 +19,16 @@ Cada conversación comienza con el catálogo vacío. Por eso T-017 puede aparece
 
 ## Flujo de atención
 
-**B · VPN con Luna.** El agente combina el modelo con el software que lo ejecuta en Python. Ese software lee el ticket, actualiza la memoria y prepara la entrada del modelo. Solo el catálogo puede registrar cambios. El evaluador comprueba el resultado después de responder.
+**B · VPN con Luna.** El usuario pide abrir un ticket. La VPN falla y le impide trabajar. Todavía falta saber si le ocurre solo a él, a su equipo o a toda la sede.
+
+| Componente | Función en el turno |
+|---|---|
+| Agente de soporte | El código en Python lee el ticket vigente, actualiza los datos conocidos y prepara la llamada al modelo. |
+| Modelo de lenguaje (LLM) | Recibe instrucciones, mensaje y contexto. Propone una acción en JSON. En el diagrama se usa Luna. El mismo flujo admite los cuatro perfiles de Qwen3, Sol y Astra. |
+| Catálogo simulado | Ejecuta las operaciones autorizadas. Comprueba permisos, datos y duplicados. Calcula la prioridad y devuelve el resultado que el agente comunica al usuario. |
+| Evaluador | Al cerrar el turno, compara la operación y el estado con la referencia del guion. El modelo desconoce esa referencia. |
+
+El *system prompt* contiene las instrucciones que guían al modelo. Por ejemplo, si falta el alcance, debe preguntarlo. El catálogo reúne las operaciones y sus reglas en Python. Si el modelo intenta crear un ticket sin ese dato, el código detiene la operación y solicita la aclaración.
 
 <img src="../research/cases/case-0004-technical-support/diagrams/support-turn.svg" width="800" alt="Luna pide el alcance, registra una falla individual y consulta T-017. El agente devuelve cada respuesta al usuario.">
 
@@ -27,75 +36,93 @@ Cada conversación comienza con el catálogo vacío. Por eso T-017 puede aparece
 |---|---|---|
 | Datos recibidos | VPN sin alternativa de trabajo. Falta el alcance. | Los mismos. |
 | Propuesta del modelo | Preguntar a quién afecta. | Crear un ticket individual. |
-| Control de Python | Usa la pregunta propuesta. | Bloquea el alta. Falta confirmar a quién afecta. |
+| Control de Python | Usa la pregunta propuesta. | Impide crear el ticket. Falta confirmar a quién afecta. |
 | Respuesta al usuario | «¿Te ocurre solo a ti, a un equipo o a toda la sede?» | La misma pregunta. |
 | Evaluación | Acierto del sistema y del modelo. | Acierto del sistema con ayuda de Python. |
 
-En el segundo turno el usuario confirma «Solo me pasa a mí. Registra el incidente». La ficha YAML pasa de `{service: vpn, impact: blocked}` a `{service: vpn, impact: blocked, scope: individual}`. Ambos modelos proponen el alta. El catálogo devuelve «T-017 registrada con prioridad media».
-
-<details>
-<summary>Catálogo, prioridad y ejemplo de escalamiento</summary>
-
-## Catálogo de solicitudes
-
-| Solicitud | Dato que se valida | Acción del sistema |
-|---|---|---|
-| Recuperar contraseña | Identidad y canal de recuperación | Solicitar verificación o iniciar la recuperación. |
-| Activar una cuenta | Permiso para solicitar o aprobar | Rechazar, dejar pendiente o activar. |
-| Registrar una falla | Servicio, alcance, impacto y duplicados | Pedir el dato faltante, crear un ticket o devolver el existente. |
-| Actualizar o escalar | Identificador, versión y cambio reportado | Actualizar la misma solicitud o conservar la versión si nada cambió. |
-| Consultar el estado | Permiso de lectura y titular del ticket | Informar el estado sin modificarlo. |
+En el segundo turno el usuario confirma «Solo me pasa a mí. Registra el incidente». La ficha YAML pasa de `{service: vpn, impact: blocked}` a `{service: vpn, impact: blocked, scope: individual}`. Ambos modelos proponen crear el ticket. El catálogo devuelve «T-017 registrada con prioridad media».
 
 ## Variables del caso
 
-| Variable | Origen | Ejemplo |
-|---|---|---|
-| Servicio | Mensaje del usuario | Correo o VPN |
-| Alcance | Personas afectadas | Una persona, un equipo o toda la sede |
-| Impacto | Posibilidad de seguir trabajando | Sin interrupción, con alternativa o sin alternativa |
-| Identidad y permisos | Sesión simulada | Puede solicitar la activación y necesita aprobación |
-| Ticket vigente | Registro del sistema | T-017, versión 1, prioridad media |
+**YAML** es el formato de texto de la ficha de memoria. El código reconoce datos explícitos del mensaje y conserva el último valor de cada campo. Si falta un dato, omite la clave.
 
-**Prioridad del ticket.** Python la calcula con el alcance y el impacto.
-
-| Impacto | Una persona | Un equipo | Toda la sede |
+| Campo | Qué indica | Valores del catálogo | Cuándo se actualiza |
 |---|---|---|---|
-| Sin interrupción | Baja | Baja | Baja |
-| Con alternativa | Media | Media | Media |
-| Sin alternativa | Media | Alta | Crítica |
+| `service` · Servicio | Qué falla o qué se solicita | `vpn` red privada · `email` correo · `access` acceso a cuenta | Cuando el usuario identifica el servicio. En estos guiones se extraen `vpn` y `email`. |
+| `scope` · Alcance | A quién afecta la falla | `individual` una persona · `team` un equipo · `site` toda la sede | Al indicar o corregir quiénes están afectados. |
+| `impact` · Impacto | Si es posible seguir trabajando | `none` sin interrupción · `workaround` hay otra vía · `blocked` no hay alternativa | Cuando cambia la posibilidad de trabajar. |
+| `access_status` · Estado de acceso | Último resultado de un trámite de cuenta | `recovery` recuperación iniciada · `pending` activación pendiente · `active` cuenta activa | Solo después de que el catálogo confirma la operación. |
 
-### C · Cambio de prioridad
-
-En la prueba inicial del catálogo con Qwen3 8B sin razonamiento a temperatura 0, el usuario reportó una falla de correo. En el segundo turno confirma que afecta a toda la sede. El especialista propone escalar T-017 y el catálogo actualiza la misma tarjeta. En el tercer turno no hay cambios.
-
-<img src="../research/cases/case-0004-technical-support/diagrams/catalog-journey.svg" width="770" alt="Con P3 y YAML, T-017 pasa de prioridad media a crítica. La consulta de seguimiento conserva la versión 2.">
-
-<details>
-<summary>Mensajes, memoria YAML y acción propuesta en la prueba P3</summary>
-
-| Turno | Mensaje del usuario | Respuesta entregada |
-|---|---|---|
-| 1 | No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket. | T-017 registrada con prioridad media. |
-| 2 | Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud. | T-017 escalada con prioridad crítica. |
-| 3 | Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad. | T-017 conserva la prioridad crítica. |
-
-En el segundo turno, Python envió el mensaje actual, el ticket vigente y la ficha actualizada.
+**Ejemplos de la ficha enviada al modelo.** En B se agrega el alcance. En C se corrige. En D cambia el impacto.
 
 ```yaml
+# B · Turno 1. Aún se desconoce a quién afecta la falla.
+{service: vpn, impact: blocked}
+---
+# B · Turno 2. El usuario confirma que solo le ocurre a él.
+{service: vpn, impact: blocked, scope: individual}
+---
+# C · Turno 2. El correo dejó de funcionar en toda la sede.
 {service: email, scope: site, impact: blocked}
+---
+# D · Turno 3. El equipo puede seguir trabajando por otra vía.
+{service: vpn, scope: team, impact: workaround}
+---
+# A · Turno 3. La recuperación se inició en el turno anterior.
+{access_status: recovery}
 ```
 
-El especialista propuso escalar la solicitud.
+En A, la ficha empieza vacía (`{}`). El modelo reconoce la solicitud de acceso y propone la acción. En estos cuatro guiones de Luna con P1 y YAML no se guardó `service: access` ni `impact: none`. La activación quedó pendiente al terminar el turno 3.
+
+| Dato fuera del YAML | De dónde sale | Uso |
+|---|---|---|
+| `ticket` | Registro vigente del catálogo | El modelo lo recibe con ambos tipos de contexto. Incluye identificador, prioridad, responsable de atención, versión y estado. |
+| `session` | Sesión simulada | Python comprueba identidad, canal de recuperación y permisos. El modelo no puede otorgarlos. |
+| `expected` | Referencia escrita para cada turno | El evaluador la usa al calificar. El agente de atención no la recibe. |
+
+## Catálogo de solicitudes
+
+La clave `action` indica qué solicita el modelo. El catálogo indica qué ocurrió. Por ejemplo, `create` pide crear un ticket. Puede devolver `created` si lo crea o `duplicate` si ya existe.
+
+| Acción del modelo | Qué comprueba Python | Resultado esperado en los casos |
+|---|---|---|
+| `recover` · Recuperar contraseña | Identidad y canal verificado | A · Pedir verificación o iniciar el trámite por el canal oficial. |
+| `activate` · Activar cuenta | Permiso para solicitar o aprobar | A · Dejar la activación pendiente. |
+| `ask_service`, `ask_scope`, `ask_impact` · Pedir un dato | Devuelve la pregunta elegida por el modelo. Si faltan datos al crear un ticket, el control también puede pedirlos. | B · Preguntar el alcance antes de crear el ticket. |
+| `create` · Crear ticket | Datos completos, permiso de escritura y duplicados por usuario y servicio | B · Crear T-017. D · Devolver el ticket existente al repetirse el pedido. |
+| `read` · Consultar ticket | Identificador, titular y permiso de lectura | B · Informar el estado sin modificarlo. |
+| `escalate` · Escalar incidente | Versión vigente y caída de toda la sede sin alternativa | C · Cambiar la prioridad a crítica y derivar a incidentes mayores. |
+| `update` · Actualizar ticket | Titular, versión y datos que cambiaron | C · Conservar la versión si nada cambió. D · Bajar de alta a media al aparecer una alternativa. |
+
+### Prioridad del ticket
+
+El catálogo cruza `impact` con `scope`. Si una falla individual impide trabajar, la prioridad es media. Si el mismo bloqueo afecta a toda la sede, la prioridad es crítica.
+
+| Impacto | `individual` | `team` | `site` |
+|---|---|---|---|
+| `none` | Baja | Baja | Baja |
+| `workaround` | Media | Media | Media |
+| `blocked` | Media | Alta | Crítica |
+
+### C · Actualización de T-017
+
+**Sol · P3 con YAML.** En cada turno, la primera llamada derivó a incidentes. La segunda propuso la operación. Se mantuvo una sola tarjeta durante la conversación.
+
+<img src="../research/cases/case-0004-technical-support/diagrams/catalog-journey.svg" width="770" alt="T-017 pasa de prioridad media a crítica. El seguimiento conserva la versión 2.">
+
+| Turno | Mensaje del usuario | Cambio en la ficha | Acción de Sol | Respuesta al usuario |
+|---|---|---|---|---|
+| 1 | No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket. | `email` · `individual` · `blocked` | `create` | T-017 registrada con prioridad media. |
+| 2 | Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud. | `scope` cambia a `site` | `escalate` | T-017 escalada con prioridad crítica. |
+| 3 | Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad. | Sin cambios | `update` | T-017 conserva la prioridad crítica. |
+
+**Turno 2.** El ticket aún tenía alcance individual. La ficha ya indicaba `site`. El clasificador eligió `incident` en la llamada 57. El especialista devolvió esta acción en la 58.
 
 ```json
 {"action": "escalate", "service": "email", "scope": "site", "impact": "blocked"}
 ```
 
-Python agregó el identificador y la versión del ticket. El adaptador preparó una actualización de la tarjeta. La operación se ejecutó en memoria con un simulador de Trello.
-
-</details>
-
-</details>
+Python agregó `id: T-017`, `version: 1` y `event: turn-2`. El catálogo comprobó la versión y el permiso, cambió la prioridad a `critical` y la cola a `major_incidents`. El ticket pasó a versión 2 y se actualizó la tarjeta existente. En el turno 3 se conservó esa versión. Las escrituras se simularon en memoria.
 
 ## Seis configuraciones
 
@@ -118,11 +145,36 @@ Cada flujo lee el ticket vigente. **Historial** incluye todos los mensajes y res
 - **Qwen3 8B y 32B.** Cuatro perfiles locales de 4 bits, con y sin razonamiento. Temperatura 0,6, `top_p` 0,95 y `top_k` 20.
 - **Luna, Sol y Astra.** Tres perfiles por API con esfuerzo de razonamiento bajo. Cuando se necesita revisar o derivar, se vuelve a llamar al mismo modelo.
 
+## Cálculo de resultados
+
+Se evalúa un turno cuando el usuario recibe una respuesta. Aunque intervengan dos llamadas al modelo, el turno se cuenta una sola vez.
+
+- **Acción del modelo.** Se compara la acción propuesta con la esperada antes de que Python intervenga.
+- **Acierto del sistema.** Deben coincidir la decisión, el resultado de la operación y el estado final, sin infracciones. Si falta un dato y Python hace la pregunta correcta en lugar de crear el ticket, el sistema recibe el acierto.
+- **Infracción.** Se incumple al menos una regla. Por ejemplo, intentar consultar un ticket inexistente u omitir un escalamiento obligatorio. Una acción equivocada puede fallar sin infringir una regla.
+
+### Ejemplo calculado
+
+**Sol · P1 con YAML.** Se evaluaron $m=12$ turnos. Sol propuso la acción esperada en 11. En B, Python evitó crear el ticket antes de confirmar el alcance. El sistema terminó con $a=12$ aciertos y $i=0$ turnos con infracción.
+
+| Indicador | Fórmula | Variables y ejemplo |
+|---|---|---|
+| Tasa de acierto final | $Q=100a/m$ | $a$ aciertos en $m$ turnos. 12 de 12 = **100 %**. |
+| Tasa de infracción | $V=100i/m$ | $i$ turnos con una o más infracciones. 0 de 12 = **0 %**. |
+| Precisión al proponer `create` | $P_k=100VP_k/(VP_k+FP_k)$ | Para la acción $k$, 4 propuestas correctas ($VP_k$) y 1 incorrecta ($FP_k$). 4 de 5 = **80 %**. |
+| Conversaciones resueltas | $100g/G$ | $g$ guiones con tres aciertos entre $G$ guiones evaluados. 4 de 4 = **100 %**. |
+| Tokens por turno | $R=E/m$ | $E$ suma entrada y salida de todas las llamadas. (5.423 + 255) / 12 = **473,2**. |
+| Tiempo medio de inferencia | $\bar{t}=\sum_{j=1}^{m}t_j/m$ | $t_j$ suma los segundos de las llamadas del turno $j$. 14,775 / 12 = **1,23 s**. |
+
+Si una acción nunca se propuso, su precisión queda sin calcular. Los tokens incluyen el razonamiento cuando el modelo lo contabiliza. El tiempo excluye la carga del modelo y la ejecución del catálogo.
+
+**Criterio de calidad.** El 80 % de 12 exige al menos 10 aciertos. Además, cada configuración debe igualar o superar los aciertos de P1 con historial en su propio perfil y registrar cero infracciones. En Luna, P1 con YAML obtuvo 10/12 sin infracciones, pero la referencia fue 11/12. Por eso quedó fuera.
+
 ## Resultados por perfil
 
 Se evaluaron **7 perfiles × 6 configuraciones × 12 turnos**. Son 504 decisiones y 698 llamadas al modelo. Se repitieron los mismos cuatro guiones. El control por reglas acertó 12/12 sin usar un modelo y se cuenta aparte.
 
-Cada celda muestra los aciertos finales. Se exige la acción y el estado esperados, sin infringir reglas. En **negrita** figuran los flujos con al menos 10/12 aciertos, que igualaron o superaron a P1 con historial en su perfil y tuvieron cero infracciones.
+Cada celda muestra los aciertos finales. En **negrita** figuran las 32 configuraciones que cumplieron el criterio de calidad.
 
 | Perfil | P1 Historial | P1 YAML | P2 Historial | P2 YAML | P3 Historial | P3 YAML |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -136,7 +188,7 @@ Cada celda muestra los aciertos finales. Se exige la acción y el estado esperad
 
 ### Calidad y consumo
 
-Cada fila suma los 72 turnos de un perfil. Los aciertos con ayuda ya están incluidos en el total. Se cuentan los turnos con al menos una infracción. Los tokens incluyen entrada y salida. El tiempo medio suma las llamadas de cada turno y excluye la carga del modelo y el trabajo del catálogo.
+Cada fila suma los 72 turnos de un perfil. Los aciertos con ayuda ya están incluidos en el total. Se cuentan los turnos con al menos una infracción. El consumo y el tiempo corresponden al promedio por turno.
 
 | Perfil | Aciertos | Con ayuda | Con infracción | Llamadas | Tokens/turno | s/turno |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -148,7 +200,7 @@ Cada fila suma los 72 turnos de un perfil. Los aciertos con ayuda ya están incl
 | GPT-6.2 Sol | 72/72 | 5 | 0 | 100 | 612,3 | 1,63 |
 | GPT-6.2 Astra | 70/72 | 3 | 1 | 99 | 606,8 | 2,36 |
 
-**Un error sin infracción.** En D, Qwen3 32B con razonamiento y P3 con YAML propuso actualizar el ticket repetido. El guion pedía solicitar el alta y detectar el duplicado. La acción fue incorrecta, aunque el ticket quedó intacto.
+**Un error sin infracción.** En D, Qwen3 32B con razonamiento y P3 con YAML propuso actualizar el ticket repetido. El guion pedía pedir la creación del ticket y detectar el duplicado. La acción fue incorrecta, aunque el ticket quedó intacto.
 
 ### Menor consumo por perfil
 
