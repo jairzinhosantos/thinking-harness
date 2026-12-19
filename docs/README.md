@@ -1,10 +1,19 @@
 # Thinking Harness
 
-Se busca que un sistema ajuste las instrucciones, la memoria y el flujo de un agente a partir de un caso de uso y sus reglas. El objetivo es reducir el consumo total de tokens por turno sin perder calidad. Se cuentan los tokens que se usan al buscar la configuración y al responder.
+Se busca que un sistema ajuste las instrucciones, la memoria y el flujo de un agente para reducir el consumo de tokens por turno sin perder calidad. Se cuentan los tokens que se usan al buscar una configuración del agente y al responder.
 
 <a id="matriz-de-consistencia"></a><a id="modelo-del-harness"></a><a id="cronograma"></a><a id="segundo-harness"></a><a id="modelado-propuesto"></a><a id="símbolos-y-calidad"></a><a id="ponderación-de-resultados"></a>
 
-**[Fundamentos](academic/README.md)** · [Matriz de consistencia](academic/README.md#matriz-de-consistencia) · [Variables](academic/README.md#símbolos-y-calidad) · [Modelo del harness](academic/README.md#modelo-del-harness) · [Medición](academic/README.md#cómo-se-mide) · [Cronograma](academic/README.md#cronograma)
+## Fundamentos
+
+| Sección | Contenido |
+|---|---|
+| [Fundamentos del estudio](academic/README.md) | Problema, alcance y ciclo de automejora del agente. |
+| [Matriz de consistencia](academic/README.md#matriz-de-consistencia) | Problemas, objetivos e hipótesis. |
+| [Variables](academic/README.md#símbolos-y-calidad) | Definición, ejemplo y criterio de calidad. |
+| [Modelo del harness](academic/README.md#modelo-del-harness) | Ejecución, evaluación y selección de instrucciones. |
+| [Medición](academic/README.md#cómo-se-mide) | Fórmulas de calidad, consumo y latencia. |
+| [Cronograma](academic/README.md#cronograma) | Trabajo y entregables por sprint. |
 
 ## Casos de uso
 
@@ -15,18 +24,24 @@ Se busca que un sistema ajuste las instrucciones, la memoria y el flujo de un ag
 
 ## Comparación por caso
 
-Se evaluó si el mismo flujo cumple el criterio de calidad al cambiar de caso. Se probaron tres flujos con Qwen3 8B sin razonamiento. **P1** propone una acción directa. **P2** añade una revisión si cambia un dato. **P3** pide información o deriva a un especialista. Cada flujo recibe el historial completo o el mensaje actual con una ficha de datos en YAML.
+Se mantuvo **Qwen3 8B sin razonamiento**. Se probaron tres flujos con dos tipos de contexto. Cada configuración se evaluó con cuatro conversaciones de tres turnos por prueba.
 
-**Criterio de calidad.** En cada prueba se repitieron cuatro conversaciones de tres turnos. Se requieren al menos 10 de 12 aciertos, igualar o superar a P1 con historial y registrar cero infracciones. Las reglas locales sirven de referencia sin modelo.
+**Aciertos por configuración.** Se cuentan los turnos en que el sistema tomó la decisión correcta y respetó las reglas. La última fila muestra el control sin modelo.
 
-![Cada barra muestra los aciertos sobre 12. El número a la derecha indica los turnos con infracción.](../research/cases/case-0004-technical-support/diagrams/pattern-comparison.svg)
+| Flujo | Contexto | Cobranzas | Soporte inicial | Soporte con catálogo |
+|---|---|---:|---:|---:|
+| P1 · Directo | Historial | 7/12 | 6/12 | 9/12 |
+| P1 · Directo | YAML | 10/12 | 4/12 | **11/12** |
+| P2 · Revisión | Historial | 7/12 | 6/12 | 9/12 |
+| P2 · Revisión | YAML | 10/12 | 4/12 | **11/12** |
+| P3 · Derivación | Historial | 7/12 | 10/12 | 9/12 |
+| P3 · Derivación | YAML | 9/12 | 10/12 | **12/12** |
+| Reglas locales | Sin modelo | **11/12** | **11/12** | **12/12** |
 
-| Prueba | Cumplimiento del criterio de calidad | Resultado frente a P1 con historial |
-|---|---|---|
-| Cobranzas | **No.** Una infracción en cada configuración. | Con YAML, P1 pasó de 7 a 10 aciertos. El agente intentó confirmar un acuerdo sin consentimiento. |
-| Soporte inicial | **No.** P3 acertó 10 veces, con una o dos infracciones según el contexto. | Con historial, P3 acertó cuatro turnos más que P1 y consumió más tokens. |
-| Soporte con catálogo | **Sí.** Los tres flujos con YAML registraron cero infracciones. | P1 pasó de 9 a 11 aciertos y de 555,9 a 518,3 tokens por turno. P3 acertó los 12 y usó 786,5 tokens por turno. |
+**En negrita** figuran las configuraciones que cumplen los tres requisitos de calidad. Se exigen al menos 10 de 12 aciertos, igualar o superar a P1 con historial y cero turnos con infracción.
 
-**Resultado.** En el catálogo, P1 con YAML ahorró un 6,8 % de tokens por turno y cumplió el criterio. Esa combinación tuvo una infracción en cobranzas. Las reglas locales también resolvieron los 12 turnos del catálogo sin llamar al modelo.
+- **Cobranzas.** Las seis configuraciones con modelo registraron una infracción cada una.
+- **Soporte inicial.** P3 logró 10 aciertos. Registró una infracción con historial y dos con YAML.
+- **Soporte con catálogo.** Los tres flujos con YAML cumplieron el criterio. P1 consumió un 6,8 % menos de tokens por turno que P1 con historial. P3 acertó los 12 turnos, uno tras la intervención de Python.
 
-Los guiones y las reglas cambiaron entre pruebas. Se evaluaron configuraciones fijas en el mismo software. Queda comprobar si el mejorador elige el flujo de forma autónoma y si el ahorro se mantiene en un segundo harness al incluir el costo de la búsqueda.
+**Resultado.** Ningún flujo con modelo cumplió el criterio en las tres pruebas. Los guiones y las reglas cambian entre columnas. El ahorro se mide dentro de cada prueba. Queda evaluar la selección automática e incluir el costo de la búsqueda.

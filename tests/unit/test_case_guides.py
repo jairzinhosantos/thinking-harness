@@ -20,7 +20,7 @@ class CaseGuidesTests(unittest.TestCase):
     def test_index_and_case_notebooks(self):
         index = (ROOT / "docs/README.md").read_text()
         self.assertIn("academic/README.md#matriz-de-consistencia", index)
-        self.assertIn("pattern-comparison.svg", index)
+        self.assertNotIn("pattern-comparison.svg", index)
         for path, guide, title, other in (
             (DEBT, "evolucion.md", "Cobranzas", "soporte técnico"),
             (SUPPORT, "soporte-ti.md", "Soporte técnico", "cobranzas"),
@@ -45,13 +45,42 @@ class CaseGuidesTests(unittest.TestCase):
                     for link in re.findall(r'\]\(([^)]+)\)', source):
                         if not link.startswith(("attachment:", "https:", "#")):
                             self.assertTrue((path.parent / link.split("#")[0]).exists(), link)
-                flow = next(c for c in cells[:first] if "diagram" in c["metadata"])
-                data = flow["metadata"]["diagram"]
-                diagram = path.parents[1] / data["source"]
-                self.assertIn("sequenceDiagram", diagram.read_text())
-                self.assertEqual(hashlib.sha256(diagram.read_bytes()).hexdigest(), data["source_sha256"])
-                png = base64.b64decode(flow["attachments"]["workflow.png"]["image/png"])
-                self.assertEqual(hashlib.sha256(png).hexdigest(), data["preview_sha256"])
+                flows = [c for c in cells if "diagram" in c["metadata"]]
+                self.assertIn(flows[0], cells[:first])
+                for flow in flows:
+                    data = flow["metadata"]["diagram"]
+                    diagram = path.parents[1] / data["source"]
+                    self.assertIn("sequenceDiagram", diagram.read_text())
+                    self.assertEqual(hashlib.sha256(diagram.read_bytes()).hexdigest(), data["source_sha256"])
+                    png = base64.b64decode(flow["attachments"]["workflow.png"]["image/png"])
+                    self.assertEqual(hashlib.sha256(png).hexdigest(), data["preview_sha256"])
+                if path == SUPPORT:
+                    self.assertIn("catalog-journey", [c["id"] for c in flows])
+                    self.assertIn("service-catalog", [c["id"] for c in flows])
+                plot = next(c for c in cells if ".resources()" in "".join(c["source"]))
+                self.assertTrue(any("image/png" in o.get("data", {}) for o in plot["outputs"]))
+                self.assertIn("Resultado", "".join(cells[-1]["source"]))
+
+    def test_comparison_matrix_matches_all_three_records(self):
+        docs = (ROOT / "docs/README.md").read_text()
+        self.assertRegex(docs, r"\| \[Variables\]\(academic/README.md#símbolos-y-calidad\) \|")
+        data = docs.split("| Flujo | Contexto | Cobranzas | Soporte inicial | Soporte con catálogo |")[1]
+        rows = [[x.strip() for x in line.strip("|").split("|")]
+                for line in data.strip().split("\n\n")[0].splitlines()[1:]]
+        self.assertEqual(len(rows), 7)
+        for column, path in enumerate(("results/20261218T215349Z-af483bca",
+                                       "results/20261218T215633Z-484b9128",
+                                       "catalog/results/20261218T223749Z-019766ed"), 2):
+            saved = json.loads((SUPPORT.parents[1] / path / "report.json").read_text())
+            reference = next(s["hits"] for s in saved["summary"]
+                             if (s["pattern"], s["context"]) == ("P1", "history"))
+            for row, summary in zip(rows, saved["summary"], strict=True):
+                self.assertEqual(row[0].split()[0], "Reglas" if summary["pattern"] == "rules" else summary["pattern"])
+                self.assertEqual(row[1], {"local": "Sin modelo", "yaml": "YAML",
+                                          "history": "Historial"}[summary["context"]])
+                count = f'{summary["hits"]}/{summary["turns"]}'
+                passed = summary["hits"] >= max(reference, 10) and summary["violations"] == 0
+                self.assertEqual(row[column], f"**{count}**" if passed else count)
 
     def test_support_replay_without_external_services(self):
         cells = json.loads(SUPPORT.read_text())["cells"]
@@ -71,3 +100,11 @@ class CaseGuidesTests(unittest.TestCase):
             self.assertEqual(sum(r["calls"] for r in run.summary), len(run.calls))
         self.assertEqual(len(scope["catalog"].calls), 100)
         self.assertEqual(len(scope["initial"].calls), 92)
+        rows = scope["catalog"].rows("P3", "yaml")
+        self.assertEqual(scope["proposal_check"](rows)[1:], ["11/12", 1, "12/12"])
+        self.assertEqual(scope["precision_counts"](rows, "create"), (4, 5))
+        self.assertEqual(scope["precision_cell"](scope["precision_counts"](rows, "ask_scope")), "—")
+        for pair in scope["BANK"]:
+            proposals = scope["catalog"].rows(*pair)
+            counted = sum(scope["precision_counts"](proposals, action)[1] for action in scope["actions"])
+            self.assertEqual(counted, len(proposals))

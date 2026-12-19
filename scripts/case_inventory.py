@@ -89,19 +89,45 @@ class Inventory:
             rows = self.rows(s["pattern"], s["context"])
             assisted = sum(r["hit"] and bool(r["block"]) for r in rows)
             passed = s["hits"] >= self.minimum and s["violations"] <= self.maximum
-            body.append([label(s), f'{s["hits"]}/12', assisted, s["violations"], f'{s["solved"]}/4',
-                         s["calls"], num(s["tokens_per_turn"]),
-                         num(s["mean_seconds"], 3) if s["mean_seconds"] >= .001 else "< 0,001",
+            hits = f'{s["hits"]}/{s["turns"]}'
+            body.append([label(s), hits, num(100*s["hits"]/s["turns"]) + " %", assisted,
+                         s["violations"], f'{s["solved"]}/{len(self.segments)}',
                          "Sí" if passed else "No"])
-        table(["Flujo", "Aciertos", "Tras corrección", "Turnos con infracción", "Guiones resueltos",
-               "Llamadas", "Tokens/turno", "Media (s)", "Cumple"], body)
+        table(["Flujo", "Aciertos", "Tasa de acierto", "Tras corrección", "Turnos con infracción",
+               "Guiones resueltos", "Cumple"], body)
 
     def cost(self):
-        table(["Flujo", "Entrada", "Salida", "Total", "Mediana (s)", "Revisiones", "Especialistas"],
-              [(label(s), num(s["input_tokens"]/s["turns"]), num(s["output_tokens"]/s["turns"]),
-                num(s["tokens_per_turn"]), num(s["median_seconds"], 3),
-                s["nodes"].get("reviewer", 0), s["calls"]-s["nodes"].get("router", 0)
-                if s["pattern"] == "P3" else 0) for s in self.summary if s["calls"]])
+        table(["Flujo", "Llamadas", "Entrada", "Salida", "Total", "Media (s)", "Mediana (s)"],
+              [(label(s), s["calls"], num(s["input_tokens"]/s["turns"]),
+                num(s["output_tokens"]/s["turns"]), num(s["tokens_per_turn"]),
+                num(s["mean_seconds"], 3), num(s["median_seconds"], 3))
+               for s in self.summary if s["calls"]])
+
+    def resources(self):
+        """Plot model calls only. All stages of each turn contribute to the recorded totals."""
+        rows = [s for s in self.summary if s["calls"]]
+        figure = Figure(figsize=(9, 3.45), layout="constrained", facecolor="white")
+        panels = figure.subplots(1, 2)
+        colors = {"history": "#557692", "yaml": "#08786e"}
+        for ax, key, title, decimals in zip(
+            panels, ("tokens_per_turn", "mean_seconds"),
+            ("Tokens por turno", "Latencia media (s)"), (1, 3)
+        ):
+            values = [s[key] for s in rows]
+            limit = max(values) or 1
+            ax.barh(range(len(rows)), values, height=.56, color=[colors[s["context"]] for s in rows])
+            for i, value in enumerate(values):
+                ax.text(value + .025*limit, i, num(value, decimals), va="center",
+                        color="#183950", fontsize=10)
+            labels = [label(s) for s in rows] if ax is panels[0] else [""] * len(rows)
+            ax.set(yticks=range(len(rows)), yticklabels=labels, xticks=[],
+                   xlim=(0, limit*1.25), ylim=(len(rows)-.45, -.55))
+            ax.set_title(title, loc="left", pad=8, fontsize=12, color="#183950")
+            ax.tick_params(length=0, labelsize=10.5, pad=6, colors="#183950")
+            ax.spines[:].set_visible(False)
+        stream = BytesIO()
+        figure.savefig(stream, format="png", dpi=155)
+        display(Image(data=stream.getvalue(), width=800, alt="Tokens y latencia media por flujo y contexto"))
 
     def by_segment(self):
         body = []
@@ -118,7 +144,6 @@ class Inventory:
         for index, s in enumerate(self.summary):
             assisted = sum(r["hit"] and bool(r["block"]) for r in self.rows(s["pattern"], s["context"]))
             hits = s["hits"]
-            ax.barh(index, 12, height=.56, color="#e5edf4")
             ax.barh(index, hits-assisted, height=.56, color="#107566" if s["calls"] else "#536980")
             if assisted:
                 ax.barh(index, assisted, left=hits-assisted, color="#efb660", height=.56)

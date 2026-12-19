@@ -2,7 +2,7 @@
 id: dec-0006
 title: "Limpieza y conservación de evidencia"
 status: in-review
-revision: 7
+revision: 8
 created: 2026-10-16
 updated: 2026-12-18
 ---
@@ -46,3 +46,5 @@ En la versión de la semana 12, la matriz, el modelado y el cronograma se concen
 ## Guías por caso · 18 de diciembre de 2026
 
 [Docs](../README.md) conserva la entrada y la comparación. Los [fundamentos](../academic/README.md) reúnen la matriz, las variables, las fórmulas y el cronograma. Cada notebook presenta un caso. Los registros de la primera ejecución se mantienen en su ubicación original para conservar las rutas y las huellas del protocolo.
+
+La comparación de aciertos pasa a una matriz de Docs. El seguimiento del ticket se mantiene en Mermaid y la notebook genera los gráficos de consumo y latencia desde los registros. Estas vistas reemplazan las tres figuras generadas por `catalog_figures.py` en `332cdd0`. La precisión por acción se calcula sobre las propuestas guardadas y no modifica la evaluación original.

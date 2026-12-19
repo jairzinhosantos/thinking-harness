@@ -2,27 +2,36 @@
 from pathlib import Path
 import sys
 import unittest
-import tempfile
 from unittest.mock import patch
 import json
 
 CASE = Path(__file__).resolve().parents[2] / "research/cases/case-0004-technical-support"
 sys.path.insert(0, str(CASE/"utils"))
 import catalog_run as catalog
-import catalog_figures as figures
 
 
 class CatalogRunTests(unittest.TestCase):
-    def test_published_figures(self):
-        run = figures.read("catalog/results/20261218T223749Z-019766ed")
-        with tempfile.TemporaryDirectory() as tmp, patch.object(figures, "DEST", Path(tmp)):
-            figures.comparison([("Cobranzas", figures.read("results/20261218T215349Z-af483bca")),
-                                ("Soporte inicial", figures.read("results/20261218T215633Z-484b9128")),
-                                ("Soporte con catálogo", run)])
-            figures.journey(run)
-            figures.resources(run)
-            for filename in ("catalog-journey.svg", "catalog-resources.svg", "pattern-comparison.svg"):
-                self.assertEqual((Path(tmp)/filename).read_bytes(), (CASE/"diagrams"/filename).read_bytes())
+    def test_ticket_views_follow_recorded_writes(self):
+        record = catalog.verify(CASE / "catalog/results/20261218T223749Z-019766ed")
+        email = [r for r in record["turns"] if (r["pattern"], r["context"], r["segment"])
+                 == ("P3", "yaml", "correction")]
+        vpn = json.loads((CASE / "examples/ticket-trace.json").read_text())
+        for name, rows, methods in (
+            ("catalog-journey", email, ["POST", "PUT", None]),
+            ("service-catalog", vpn, [None, "POST", None, "PUT", None, None]),
+        ):
+            with self.subTest(trace=name):
+                calls = [(r.get("card_request") or r.get("request") or {}).get("method") for r in rows]
+                self.assertEqual(calls, methods)
+                diagram = CASE / "diagrams" / name
+                source = diagram.with_suffix(".mmd").read_text()
+                self.assertIn("sequenceDiagram", source)
+                self.assertEqual(source.count("U->>"), len(rows))
+                for verb in ("POST", "PUT"):
+                    self.assertEqual(source.count(verb), calls.count(verb))
+                    self.assertIn(verb, diagram.with_suffix(".svg").read_text())
+        self.assertEqual([r["after"]["ticket"]["version"] for r in email], [1, 2, 2])
+        self.assertEqual({r["after"]["ticket"]["id"] for r in email}, {"T-017"})
 
     @patch("socket.socket.connect", side_effect=AssertionError("Unexpected network"))
     def test_replay(self, _connect):

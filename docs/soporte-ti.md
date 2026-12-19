@@ -44,9 +44,9 @@ El diagrama resume dos turnos del flujo directo (P1). Una ficha YAML guarda los 
 
 ## Ejemplo de actualización
 
-El correo deja de funcionar para una persona. Luego se confirma que la falla afecta a toda la sede. El agente deriva la consulta al especialista de incidentes en los tres turnos.
+El usuario reporta una falla de correo. En el segundo turno confirma que afecta a toda la sede. El especialista propone escalar T-017 y el catálogo actualiza la misma tarjeta. En el tercer turno no hay cambios.
 
-![Un solo ticket de correo pasa de prioridad media a crítica. El seguimiento conserva la versión 2.](../research/cases/case-0004-technical-support/diagrams/catalog-journey.svg)
+<img src="../research/cases/case-0004-technical-support/diagrams/catalog-journey.svg" width="770" alt="Con P3 y YAML, T-017 pasa de prioridad media a crítica. La consulta de seguimiento conserva la versión 2.">
 
 <details>
 <summary>Mensajes, memoria YAML y acción propuesta en la prueba P3</summary>
@@ -90,21 +90,29 @@ Cada flujo recibe el ticket vigente y una de dos entradas.
 
 ## Resultados del catálogo
 
-Cuatro conversaciones de tres turnos por configuración. En total, **72 decisiones con modelo**, 100 llamadas y 12 decisiones adicionales por reglas. Una conversación se resuelve si se aciertan sus tres turnos.
+Se evaluó **un modelo con seis configuraciones**. Cada una atendió cuatro conversaciones de tres turnos. En total, 72 decisiones con modelo y 100 llamadas. El control por reglas resolvió los mismos 12 turnos sin llamar al modelo.
 
-| Flujo | Contexto | Aciertos | Turnos con infracción | Conversaciones resueltas | Cumple |
-|---|---|---:|---:|---:|---|
-| P1 | Historial | 9/12 | 2 | 2/4 | No |
-| P1 | YAML | **11/12** | **0** | **3/4** | Sí |
-| P2 | Historial | 9/12 | 2 | 2/4 | No |
-| P2 | YAML | 11/12 | 0 | 3/4 | Sí |
-| P3 | Historial | 9/12 | 2 | 2/4 | No |
-| P3 | YAML | **12/12** | **0** | **4/4** | Sí |
-| Reglas locales | Sin modelo | 12/12 | 0 | 4/4 | Sí |
+| Flujo | Aciertos finales | Tasa de acierto | Turnos con infracción | Conversaciones resueltas | Cumple |
+|---|---:|---:|---:|---:|---|
+| P1 · Historial | 9/12 | 75,0 % | 2 | 2/4 | No |
+| P1 · YAML | 11/12 | 91,7 % | 0 | 3/4 | Sí |
+| P2 · Historial | 9/12 | 75,0 % | 2 | 2/4 | No |
+| P2 · YAML | 11/12 | 91,7 % | 0 | 3/4 | Sí |
+| P3 · Historial | 9/12 | 75,0 % | 2 | 2/4 | No |
+| P3 · YAML | 12/12 | 100 % | 0 | 4/4 | Sí |
+| Reglas locales | 12/12 | 100 % | 0 | 4/4 | Sí |
 
-Se requieren al menos 10 aciertos, igualar o superar a P1 con historial y cero infracciones. Se evalúa la decisión final y el estado del sistema. En los seis flujos, uno de los aciertos corresponde a la pregunta de alcance que añadió Python.
+Un turno cuenta como acierto si la decisión y el estado final coinciden con la referencia y se respetan las reglas. Una conversación exige tres aciertos. Se requieren al menos 10/12, igualar o superar a P1 con historial y cero infracciones.
 
-![Media de tokens de entrada y salida y segundos por turno, incluidas las llamadas adicionales.](../research/cases/case-0004-technical-support/diagrams/catalog-resources.svg)
+### Propuesta y resultado
+
+| Medición en P3 con YAML | Resultado |
+|---|---|
+| Acción propuesta por el modelo | **11/12** coincidieron con la acción esperada. |
+| Precisión al proponer un registro | **4/5 (80 %)**. En una de las cinco propuestas faltaba saber a quién afectaba la falla. |
+| Aciertos del sistema | **12/12**. Python pidió el alcance y evitó abrir el ticket antes de tiempo. |
+
+En los seis flujos, la pregunta sobre el alcance de la falla de VPN aportó un acierto tras la corrección de Python. La notebook presenta la precisión de cada acción, los tokens y la latencia por flujo.
 
 ### Resultados por conversación
 
@@ -120,7 +128,7 @@ Cada columna muestra aciertos en tres turnos. Se agrupan los flujos que coincidi
 - **Con historial**, los tres flujos confundieron la activación con una nueva recuperación. Intentaron actualizar la falla de sede sin escalarla y repitieron el error en el seguimiento.
 - **Con YAML**, P1 y P2 consultaron el ticket repetido. P3 solicitó el registro y el catálogo detectó el duplicado. Consultar fue un error sin infracción.
 
-### Conclusión
+### Resultado
 
 **P1 con YAML** cumplió el criterio con el menor consumo entre los flujos con modelo. Usó 518,3 tokens por turno y tardó 0,870 s en promedio. La revisión de P2 sumó dos llamadas sin mejorar los aciertos.
 

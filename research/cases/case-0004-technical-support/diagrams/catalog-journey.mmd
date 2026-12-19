@@ -1,0 +1,41 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 60
+    messageMargin: 19
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
+sequenceDiagram
+    actor U as Usuario
+    participant A as Agente de soporte
+    participant H as Catálogo TI
+    participant T as Trello simulado
+    U->>A: 1 · Solo me falla a mí
+    A->>H: Registrar falla de correo
+    H->>T: Crear tarjeta · POST
+    H-->>U: T-017 · Prioridad media · Versión 1
+    U->>A: 2 · Afecta a toda la sede
+    A->>H: Escalar T-017
+    H->>T: Actualizar tarjeta · PUT
+    H-->>U: T-017 · Prioridad crítica · Versión 2
+    U->>A: 3 · Seguimos igual
+    A->>H: Actualizar T-017
+    Note over H,T: Sin cambios · Sin escritura
+    H-->>U: Se conserva la prioridad crítica · Versión 2
