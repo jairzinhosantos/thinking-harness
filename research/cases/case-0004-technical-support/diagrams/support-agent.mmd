@@ -1,0 +1,41 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 62
+    messageMargin: 29
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
+sequenceDiagram
+    actor U as Usuario
+    participant H as Harness · Python
+    participant M as Modelo de lenguaje
+    participant C as Catálogo simulado
+    U->>H: Mensaje
+    H->>H: Lee el ticket y actualiza la memoria
+    H->>M: Instrucciones, contexto y ticket
+    M-->>H: Acción propuesta en JSON
+    alt Falta un dato
+        H-->>U: Pide el dato pendiente
+    else Datos completos
+        H->>C: Operación y permisos de la sesión
+        C-->>H: Resultado y estado del ticket
+        H-->>U: Comunica el resultado
+    end
+    Note over H,C: El evaluador compara la decisión y el estado con la referencia del turno.
