@@ -2,7 +2,7 @@
 id: case-0004
 title: "Soporte técnico y patrones de ejecución"
 status: in-review
-revision: 7
+revision: 8
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -18,8 +18,8 @@ Se simulan solicitudes de acceso y fallas de correo o VPN. El agente propone una
 
 | Registro | Diseño | Sección de la notebook |
 |---|---|---|
-| [Catálogo inicial](catalog/results/20261218T223749Z-019766ed/) | Qwen3 8B sin razonamiento, temperatura 0 y seis configuraciones. | 7 a 9 |
-| [Siete perfiles](catalog/profile-results/) | Cuatro guiones de tres turnos repetidos en 42 configuraciones con el mismo catálogo. | 10 y 12 |
+| [Catálogo inicial](catalog/results/20261218T223749Z-019766ed/) | Qwen3 8B sin razonamiento, temperatura 0 y seis configuraciones. | 10.6 |
+| [Siete perfiles](catalog/profile-results/) | Cuatro guiones de tres turnos repetidos en 42 configuraciones con el mismo catálogo. | 7 a 10 y 12 |
 | [Instrucciones y flujo](catalog/prompt-trial/) | Una propuesta de Luna y dos ejecuciones sobre cuatro variantes de validación. | 11 |
 
 La [guía](../../../docs/soporte-ti.md#resultados-por-perfil) reúne los resultados por perfil. La comparación entre casos se mantiene en Docs.
@@ -83,7 +83,7 @@ Las reglas locales fallaron ante «A mis compañeros sí les funciona. A mí me 
 
 ## Simulador del catálogo TI
 
-**Seis turnos, un ticket, una tarjeta.** El usuario reporta una falla de VPN y luego corrige el alcance. El simulador crea T-017 con prioridad media, evita una segunda alta y escala la misma solicitud a crítica. La tarjeta existe solo en memoria. La [notebook, secciones 5 y 6](notebooks/pattern-inventory.ipynb) permite ejecutar el ejemplo y revisar cómo cambiaron las decisiones guardadas.
+**Seis turnos, un ticket, una tarjeta.** El usuario reporta una falla de VPN y luego corrige el alcance. El simulador crea T-017 con prioridad media, evita una segunda alta y escala la misma solicitud a crítica. La tarjeta existe solo en memoria. La [sección 3 de la notebook](notebooks/pattern-inventory.ipynb) reproduce el ejemplo y muestra el JSON de la tarjeta.
 
 <img src="diagrams/service-catalog.svg" width="720" alt="El usuario corrige el alcance de una falla de VPN. El sistema actualiza la tarjeta de T-017 y verifica el cambio de prioridad.">
 
@@ -157,7 +157,7 @@ python utils/prompt_trial.py --run
 
 El [diseño de la prueba](catalog/scenarios.yaml) se fijó antes de ejecutar. La [corrida del catálogo](catalog/results/20261218T223749Z-019766ed/) registró 100 llamadas, 46.117 tokens de entrada y 2.080 de salida. Los cuatro guiones nuevos se repitieron con los seis flujos y las reglas locales. El adaptador procesó el JSON de las tarjetas en memoria.
 
-Desde esta carpeta, el siguiente comando verifica la evidencia sin ejecutar el modelo. La sección 9 de la [notebook](notebooks/pattern-inventory.ipynb) calcula la precisión por acción y genera los gráficos con esos registros.
+Desde esta carpeta, el siguiente comando verifica la evidencia sin ejecutar el modelo. La sección 10.6 de la [notebook](notebooks/pattern-inventory.ipynb) calcula la precisión por acción y grafica el consumo con esos registros.
 
 ```sh
 python utils/catalog_run.py

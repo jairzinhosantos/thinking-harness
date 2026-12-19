@@ -82,6 +82,23 @@ class CaseGuidesTests(unittest.TestCase):
                 passed = summary["hits"] >= max(reference, 10) and summary["violations"] == 0
                 self.assertEqual(row[column], f"**{count}**" if passed else count)
 
+    def test_support_sections_and_vpn_walkthrough_match(self):
+        guide = (ROOT / "docs/soporte-ti.md").read_text()
+        cells = json.loads(SUPPORT.read_text())["cells"]
+        notebook = "\n".join("".join(c["source"]) for c in cells if c["cell_type"] == "markdown")
+        headings = r"^## (\d+)\. (.+)$"
+        sections = re.findall(headings, guide, re.MULTILINE)
+        self.assertEqual([int(n) for n, _ in sections], list(range(1, 13)))
+        self.assertEqual(sections, re.findall(headings, notebook, re.MULTILINE))
+
+        report = SUPPORT.parents[1] / "catalog/profile-results/gpt-6-luna/report.json"
+        turns = [r for r in json.loads(report.read_text())["turns"]
+                 if (r["pattern"], r["context"], r["segment"]) == ("P1", "yaml", "missing")]
+        self.assertEqual(len(turns), 3)
+        for row in turns:
+            line = f'| {row["turn"]} | {row["user"]} | `{row["proposal"]["action"]}` | {row["response"]} |'
+            self.assertIn(line, guide)
+
     def test_support_replay_without_external_services(self):
         cells = json.loads(SUPPORT.read_text())["cells"]
         scope = {}

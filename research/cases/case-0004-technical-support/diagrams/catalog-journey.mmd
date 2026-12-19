@@ -14,7 +14,7 @@ config:
     noteTextColor: "#0b493e"
     noteBorderColor: "#78b8a4"
   sequence:
-    actorMargin: 60
+    actorMargin: 62
     messageMargin: 19
     noteMargin: 8
     mirrorActors: false
@@ -24,18 +24,28 @@ config:
 ---
 sequenceDiagram
     actor U as Usuario
-    participant A as Agente de soporte
+    participant A as Harness · Python
+    participant M as Sol · P3 con YAML
     participant H as Catálogo TI
     participant T as Trello simulado
+    Note over A,H: Dos llamadas por turno · Clasificar y proponer la acción
     U->>A: 1 · Solo me falla a mí
-    A->>H: Registrar falla de correo
+    A->>M: Correo · Falla individual
+    M-->>A: Incidentes · Crear
+    A->>H: Validar y registrar
     H->>T: Crear tarjeta · POST
-    H-->>U: T-017 · Prioridad media · Versión 1
+    H-->>A: T-017 · Versión 1
+    A-->>U: Prioridad media
     U->>A: 2 · Afecta a toda la sede
+    A->>M: Nuevo alcance y ticket
+    M-->>A: Incidentes · Escalar
     A->>H: Escalar T-017
     H->>T: Actualizar tarjeta · PUT
-    H-->>U: T-017 · Prioridad crítica · Versión 2
+    H-->>A: T-017 · Versión 2
+    A-->>U: Prioridad crítica
     U->>A: 3 · Seguimos igual
+    A->>M: Mismos datos y ticket
+    M-->>A: Incidentes · Actualizar
     A->>H: Actualizar T-017
-    Note over H,T: Sin cambios · Sin escritura
-    H-->>U: Se conserva la prioridad crítica · Versión 2
+    H-->>A: Sin cambios · Versión 2
+    A-->>U: Se conserva la prioridad crítica
