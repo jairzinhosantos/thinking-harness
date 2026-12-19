@@ -1,31 +1,13 @@
 # Thinking Harness
 
-Bienvenido a Thinking Harness, un proyecto de investigación aplicada sobre la construcción
-y mejora de harnesses agénticos. Reúne lecturas, propuestas, prototipos y evidencia para
-acotar una pregunta de tesis.
-
-El **harness** es el andamiaje de software que permite operar a un modelo: instrucciones,
-herramientas, contexto, ejecución, controles y evaluación. La pregunta central es qué aporta
-mejorar al propio mejorador frente a mantenerlo fijo, considerando calidad, generalización y costo.
+Se estudia cómo ajustar las instrucciones, la memoria y el flujo de un agente para reducir los tokens por turno sin perder calidad. El harness es el software que conecta al modelo con los datos, las herramientas y las reglas de cada caso.
 
 ## Por dónde empezar
 
-- **[Entrega actual: Notebook en GitHub y guía visual](docs/README.md).** Ajuste de inferencia, caso simulado y resultados ejecutados.
-- [Casos de estudio](research/cases/README.md): explicación e historial de cada experimento.
-- [Literatura](research/synthesis/research-options.md): mapa de lectura y referencias.
-
-Se ejecutaron controles de inferencia y búsquedas de políticas con modelos locales. En el caso
-actual, Qwen 8B pasó de 3/8 a 7/8 decisiones correctas con políticas generadas, sin ventaja final
-observada del mejorador adaptativo. Son pruebas acotadas; no una reproducción de STOP ni una
-validación general de la tesis. El [plan](docs/doc-0002-research-plan.md) reúne alcance y evidencia.
-
-```mermaid
-flowchart LR
-    L[Leer fuentes] --> P[Acotar pregunta y protocolo]
-    P --> E[Ejecutar y evaluar]
-    E --> D[Interpretar evidencia y decidir]
-    D --> L
-```
+- [Docs](docs/README.md) reúne las guías, las notebooks y la comparación de resultados.
+- [Fundamentos](docs/academic/README.md) presenta la matriz de consistencia, las variables, las fórmulas y el cronograma.
+- [Casos de investigación](research/cases/README.md) conserva los protocolos y registros de ejecución.
+- [Literatura](research/synthesis/research-options.md) reúne los antecedentes del estudio.
 
 ## Estructura
 

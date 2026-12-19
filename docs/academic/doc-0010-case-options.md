@@ -2,7 +2,7 @@
 id: doc-0010
 title: "Casos para evaluar la transferencia del harness"
 status: in-review
-revision: 2
+revision: 3
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -14,7 +14,7 @@ language: es
 
 Este caso permite comprobar si el sistema puede **elegir cuándo responder directamente y cuándo pedir una revisión**. Si la prioridad es probar cómo gestiona compromisos que cambian, elegiría reprogramación de citas.
 
-[Diseño técnico y criterios de evaluación](../designs/doc-0011-pattern-bank.md) · [Matriz de consistencia](../README.md#matriz-de-consistencia)
+[Diseño técnico y criterios de evaluación](../designs/doc-0011-pattern-bank.md) · [Matriz de consistencia](README.md#matriz-de-consistencia)
 
 ## Qué queremos comprobar
 

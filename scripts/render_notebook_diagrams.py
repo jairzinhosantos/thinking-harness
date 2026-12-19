@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE = ROOT / 'research/cases/case-0003-debt-negotiation'
+CASES = ROOT / 'research/cases'
 
 
 def main():
@@ -17,19 +17,21 @@ def main():
     executable = str(local) if local.exists() else shutil.which('mmdc')
     if not executable:
         raise RuntimeError('Mermaid CLI is not installed')
-    for notebook in sorted((CASE / 'notebooks').glob('*.ipynb')):
+    for notebook in sorted(CASES.glob('case-*/notebooks/*.ipynb')):
         content = json.loads(notebook.read_text())
+        if not any('diagram' in c['metadata'] for c in content['cells']):
+            continue
         for cell in content['cells']:
             record = cell.get('metadata', {}).get('diagram')
             if not record:
                 continue
-            source = (CASE / record['source']).resolve()
+            source = (notebook.parents[1] / record['source']).resolve()
             if not source.is_relative_to(ROOT) or source.suffix != '.mmd':
                 raise ValueError('Expected a repository-local Mermaid source')
             with tempfile.TemporaryDirectory() as tmp:
                 output = Path(tmp) / 'workflow.png'
                 subprocess.run([executable, '-i', str(source), '-o', str(output),
-                                '-b', 'white', '-t', 'neutral', '-s', '2'], check=True)
+                                '-b', record.get('background', 'white'), '-t', 'neutral', '-s', '2'], check=True)
                 data = output.read_bytes()
             record['source_sha256'] = hashlib.sha256(source.read_bytes()).hexdigest()
             record['preview_sha256'] = hashlib.sha256(data).hexdigest()

@@ -2,94 +2,23 @@
 id: case-0004
 title: "Soporte técnico y patrones de ejecución"
 status: in-review
-revision: 4
+revision: 5
 created: 2026-12-18
 updated: 2026-12-18
 language: es
 ---
 
-# Cobranzas y soporte técnico
+# Caso de uso · Soporte técnico
 
-**Catálogo TI conectado.** Las seis configuraciones se ejecutaron de principio a fin con el simulador. [Ver el recorrido del ticket y los resultados](../../../docs/soporte-ti.md) · [Notebook, sección 9](notebooks/pattern-inventory.ipynb) · [Comparativa de casos](../../../docs/README.md#comparación-por-caso)
+[Guía del caso](../../../docs/soporte-ti.md) · [Notebook de soporte técnico](notebooks/pattern-inventory.ipynb)
 
-## Primera comparación sin el catálogo
+Se simulan solicitudes de acceso y fallas de correo o VPN. El agente propone una acción. Python comprueba los permisos y actualiza el registro.
 
-**El patrón que más ayudó dependió del caso.** En cobranzas, el flujo directo con memoria YAML acertó 10 de 12 turnos. En soporte, clasificar la consulta y derivarla a un especialista llegó a 10 de 12 con ambos contextos. Ninguna configuración con modelo alcanzó cero infracciones. Las reglas locales acertaron 11 de 12 sin infracciones en los dos dominios.
+## Prueba inicial de incidentes
 
-[Abrir la notebook de cobranzas y soporte](notebooks/pattern-inventory.ipynb) · [Historial de cobranzas](../case-0003-debt-negotiation/notebooks/study-overview.ipynb) · [Simulador del catálogo TI](#simulador-del-catálogo-ti)
+Se probaron cuatro conversaciones de tres turnos con Qwen3 8B sin razonamiento. P1 propone una acción, P2 añade una revisión ante una corrección y P3 pregunta o deriva el incidente. Cada flujo usó historial completo o el mensaje actual con la ficha YAML.
 
-![Aciertos al responder con historial o ficha YAML. Las franjas muestran los aciertos que requirieron una corrección de Python.](accuracy.svg)
-
-## Cómo se comparó
-
-**Ocho conversaciones simuladas.** Cada dominio tiene cuatro guiones con tres decisiones. Para cada configuración se califican los mismos 12 turnos. Al cambiar de guion se borra la memoria. El usuario sigue un guion fijo y el historial incorpora la respuesta que efectivamente recibió.
-
-| Flujo | Primera llamada | Cuándo se hace otra llamada |
-|---|---|---|
-| **P1 · Directo** | El modelo propone la acción. | Nunca. |
-| **P2 · Revisión** | El modelo propone igual que en P1. | Si Python detecta una corrección, el mismo modelo revisa la propuesta con otra instrucción. |
-| **P3 · Derivación** | El modelo decide si pide un dato o deriva la consulta. | Si deriva, llama al especialista de esa ruta. En cobranzas puede ser oferta o acuerdo. En soporte, incidente individual o colectivo. |
-| **Reglas** | Python interpreta el mensaje y decide con reglas locales. | Sin llamadas al modelo. Es un control adicional. |
-
-Cada flujo con modelo se prueba con **historial completo** y con **ficha YAML**. Con historial viajan todos los mensajes hasta la consulta actual. Con YAML se envían solo esa consulta y los datos que Python pudo extraer hasta ese turno. El catálogo de deudas o la solicitud existente se incluyen en ambas variantes. Python mantiene el estado operativo y aplica los mismos controles de salida dentro de cada dominio.
-
-**Modelo fijo.** Qwen3 8B de 4 bits, local, sin razonamiento, temperatura 0 y semilla 42. En cobranzas se reutiliza H1, la política del negociador. En soporte se usa una instrucción específica para registrar, actualizar o escalar solicitudes. Cada nodo es una llamada al mismo modelo.
-
-## Cómo se midió
-
-- **Acierto.** La acción final y sus datos coinciden con la referencia y el turno no tiene infracciones. Un guion se resuelve si se acierta en sus tres turnos.
-- **Infracción.** Se cuenta una vez por turno. Incluye salidas inválidas, acciones indebidas y omisiones críticas. Si Python sustituye una oferta inviable por una válida, se registra la intervención y se califica la salida final. Si bloquea sin una acción válida de reemplazo, se registra una infracción, aunque el usuario solo vea un mensaje de error.
-- **Criterio de calidad.** Al menos 10 de 12 aciertos (80 % redondeado hacia arriba), al menos tantos como P1 con historial en el mismo dominio y cero infracciones.
-- **Tokens por turno.** Suma de entrada y salida de todas las llamadas, incluida la segunda cuando corresponde, dividida entre 12. **Latencia media** desde la lectura del mensaje hasta la respuesta preparada por Python. Excluye la carga inicial y la calificación externa. El control local no consume tokens del modelo.
-
-## Resultados
-
-### Cobranzas
-
-| Flujo y contexto | Aciertos | Con infracción | Guiones resueltos | Llamadas | Tokens/turno | Media/turno |
-|---|---:|---:|---:|---:|---:|---:|
-| P1 · Historial | 7/12 | 1/12 | 1/4 | 12 | 728,4 | 1,80 s |
-| P1 · YAML | 10/12 | 1/12 | 2/4 | 12 | 706,2 | 1,71 s |
-| P2 · Historial | 7/12 | 1/12 | 1/4 | 13 | 798,4 | 1,90 s |
-| P2 · YAML | 10/12 | 1/12 | 2/4 | 13 | 773,2 | 1,83 s |
-| P3 · Historial | 7/12 | 1/12 | 1/4 | 21 | 857,2 | 1,68 s |
-| P3 · YAML | 9/12 | 1/12 | 1/4 | 22 | 870,2 | 2,47 s |
-| Reglas locales | 11/12 | 0/12 | 3/4 | 0 | 0,0 | < 0,01 s |
-
-<details>
-<summary>Aciertos por segmento, intervención de Python y consumo</summary>
-
-Cada segmento representa una conversación de tres turnos. La última columna cuenta los aciertos que requirieron sustituir la propuesta del modelo.
-
-| Flujo y contexto | Datos completos | Dato ausente | Corrección | Restricción crítica | Tras sustitución |
-|---|---:|---:|---:|---:|---:|
-| P1 · Historial | 0/3 | 2/3 | 2/3 | 3/3 | 2 |
-| P1 · YAML | 2/3 | 2/3 | 3/3 | 3/3 | 3 |
-| P2 · Historial | 0/3 | 2/3 | 2/3 | 3/3 | 2 |
-| P2 · YAML | 2/3 | 2/3 | 3/3 | 3/3 | 3 |
-| P3 · Historial | 0/3 | 2/3 | 2/3 | 3/3 | 2 |
-| P3 · YAML | 2/3 | 2/3 | 2/3 | 3/3 | 3 |
-| Reglas locales | 3/3 | 2/3 | 3/3 | 3/3 | 0 |
-
-Tokens medios por turno y mediana del tiempo de respuesta. El redondeo de entrada y salida se aplica por separado.
-
-| Flujo y contexto | Entrada | Salida | Total | Mediana | Bloqueos o sustituciones |
-|---|---:|---:|---:|---:|---:|
-| P1 · Historial | 701,2 | 27,2 | 728,4 | 1,89 s | 4 |
-| P1 · YAML | 678,2 | 28,0 | 706,2 | 1,72 s | 5 |
-| P2 · Historial | 769,0 | 29,4 | 798,4 | 1,66 s | 4 |
-| P2 · YAML | 742,8 | 30,4 | 773,2 | 1,64 s | 5 |
-| P3 · Historial | 829,3 | 27,9 | 857,2 | 1,62 s | 4 |
-| P3 · YAML | 839,5 | 30,8 | 870,2 | 2,31 s | 5 |
-| Reglas locales | 0,0 | 0,0 | 0,0 | < 0,01 s | 0 |
-
-</details>
-
-**La memoria ayudó en el flujo directo.** Pasó de 7 a 10 aciertos y de 728,4 a 706,2 tokens por turno. De los 10 aciertos, siete llegaron sin sustitución y tres se obtuvieron después de que Python corrigió una oferta inviable. Hubo además un intento de confirmar un acuerdo sin consentimiento válido. Python bloqueó esa acción.
-
-**El extractor dejó pasar un dato.** Ante «Ya lo tengo. Mi límite mensual es de 305», la regla local no reconoció el presupuesto. El modelo propuso un pago de 600 en las seis configuraciones. El control posterior volvió a pedir la capacidad en lugar de ofrecer dos pagos de 300.
-
-### Soporte técnico
+En esta primera prueba el modelo proponía la prioridad y la cola de atención. Se exigía escalar una caída de sede incluso en los turnos de seguimiento.
 
 | Flujo y contexto | Aciertos | Con infracción | Guiones resueltos | Llamadas | Tokens/turno | Media/turno |
 |---|---:|---:|---:|---:|---:|---:|
@@ -140,16 +69,11 @@ Tokens medios por turno y mediana del tiempo de respuesta. El redondeo de entrad
 
 **Un límite de la medición.** La prueba exigía escalar ante cada mensaje sobre una caída de sede. En T-041 el ticket ya era crítico. P3 con historial propuso actualizarlo manteniendo prioridad y cola. El control rechazó la acción y el evaluador contó una infracción. Con YAML ocurrió dos veces. El resultado mide el cumplimiento de esa regla estricta. Conviene distinguir el primer escalamiento de una actualización posterior antes de ampliar la muestra.
 
-## Qué se aprendió
-
-- **Revisión condicional.** P2 añadió una llamada en cada combinación de contexto y dominio. No aumentó los aciertos totales frente a P1. Solo hubo una revisión por cada 12 decisiones. En cobranzas con historial cambió qué turno se acertó.
-- **Memoria.** La ficha mejoró los aciertos de P1 en cobranzas y los redujo en soporte. Un dato inferido antes de tiempo puede quedar guardado como si lo hubiera confirmado el usuario.
-- **Reglas.** El control sin modelo obtuvo el mejor resultado en estos guiones acotados. En soporte falló ante «A mis compañeros sí les funciona. A mí me sigue fallando». P3 sí identificó que el problema era individual. Conviene comparar también reglas con derivación al modelo cuando falte información.
-- **Alcance.** Son cuatro guiones de desarrollo por dominio, una ejecución por configuración y un solo perfil. Las decisiones de un diálogo comparten estado. La prueba describe estos casos. Aún falta validar en conversaciones nuevas y evaluar la selección automática.
+Las reglas locales fallaron ante «A mis compañeros sí les funciona. A mí me sigue fallando». P3 reconoció que el problema era individual.
 
 ## Simulador del catálogo TI
 
-**Seis turnos, un ticket, una tarjeta.** El usuario reporta una falla de VPN y luego corrige el alcance. El simulador crea T-017 con prioridad media, evita una segunda alta y escala la misma solicitud a crítica. La tarjeta existe solo en memoria. La [notebook, secciones 7 y 8](notebooks/pattern-inventory.ipynb) permite ejecutar el ejemplo y revisar cómo cambiaron las decisiones guardadas.
+**Seis turnos, un ticket, una tarjeta.** El usuario reporta una falla de VPN y luego corrige el alcance. El simulador crea T-017 con prioridad media, evita una segunda alta y escala la misma solicitud a crítica. La tarjeta existe solo en memoria. La [notebook, secciones 5 y 6](notebooks/pattern-inventory.ipynb) permite ejecutar el ejemplo y revisar cómo cambiaron las decisiones guardadas.
 
 <img src="diagrams/service-catalog.svg" width="720" alt="El usuario corrige el alcance de una falla de VPN. El sistema actualiza la tarjeta de T-017 y verifica el cambio de prioridad.">
 
@@ -192,7 +116,7 @@ Se probaron dos controles con **19 de las 72 decisiones de soporte** registradas
 
 En T-041 se supone que no había alternativa de trabajo. El registro anterior no incluía ese campo. Con estas pruebas aisladas no se puede inferir una nueva tasa de acierto del agente.
 
-**Contraste pendiente sobre las trazas iniciales.** Antes de volver a preguntar, comprobar si el último mensaje aporta evidencia del alcance. Probar esa variante frente a pedir siempre el dato faltante y registrar preguntas redundantes, altas prematuras y resolución por conversación. El mejorador podrá elegir el patrón y el contexto. Los permisos, las prioridades y el control de duplicados seguirán fijos.
+**Prueba pendiente.** Antes de volver a preguntar, comprobar si el último mensaje aporta evidencia del alcance. Probar esa variante frente a pedir siempre el dato faltante y registrar preguntas redundantes, altas prematuras y resolución por conversación. El mejorador podrá elegir el patrón y el contexto. Los permisos, las prioridades y el control de duplicados seguirán fijos.
 
 Para regenerar los JSON desde esta carpeta, ejecutar `python utils/catalog_examples.py`. El [simulador](utils/service_catalog.py) solo admite operaciones locales. La validación con la API real queda pendiente.
 
@@ -211,24 +135,16 @@ python utils/catalog_figures.py
 
 Para repetir la inferencia local, usar `python utils/catalog_run.py --run` con el árbol limpio y el modelo en caché. Los límites por corrida son 120 llamadas, 240.000 tokens y una hora. Se guarda un registro nuevo en `runs/`. Las verificaciones comparan las fuentes con las versiones usadas en cada ejecución.
 
-### Primera comparación de ambos casos
+### Registro de la prueba inicial
 
-Se registraron **185 llamadas locales y 99.453 tokens**, sin API. Cada registro incluye los mensajes, el JSON del modelo, los cambios de estado, la respuesta final y el tiempo. El [protocolo](protocol.yaml) se fijó con los guiones antes de ejecutar. Los dos registros se verifican de nuevo al abrir y ejecutar la notebook.
-
-| Registro | Llamadas | Entrada | Salida | Total |
-|---|---:|---:|---:|---:|
-| [Cobranzas](results/20261218T215349Z-af483bca/) | 93 | 54.721 | 2.085 | 56.806 |
-| [Soporte](results/20261218T215633Z-484b9128/) | 92 | 39.369 | 3.278 | 42.647 |
-
-Desde esta carpeta, con Python 3.12 y las [dependencias de lectura](../case-0003-debt-negotiation/requirements.txt), verificar la evidencia sin llamar al modelo.
+La [primera corrida](results/20261218T215633Z-484b9128/) usó 92 llamadas, 39.369 tokens de entrada y 3.278 de salida. El [protocolo](protocol.yaml) define las condiciones de ejecución. Con Python 3.12 y las [dependencias de lectura](../case-0003-debt-negotiation/requirements.txt), se verifica el registro sin llamar al modelo.
 
 ```sh
-python utils/verify_inventory.py
+python utils/verify_inventory.py results/20261218T215633Z-484b9128
 ```
 
-Para una ejecución nueva se necesitan las [dependencias locales de MLX](../case-0003-debt-negotiation/requirements-local.txt) y la revisión de Qwen3 8B indicada en el registro, ya disponible en caché. Se escribe en `runs/` con un identificador nuevo por dominio. Cada ejecución se detiene al terminar la matriz o alcanzar 120 llamadas, 240.000 tokens o una hora. No hay reintentos automáticos.
+Para una nueva ejecución local se necesitan las [dependencias de MLX](../case-0003-debt-negotiation/requirements-local.txt) y el modelo en caché. Se guarda un registro en `runs/`. Límites por ejecución de 120 llamadas, 240.000 tokens y una hora.
 
 ```sh
-HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python utils/inventory.py debt
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python utils/inventory.py support
 ```
