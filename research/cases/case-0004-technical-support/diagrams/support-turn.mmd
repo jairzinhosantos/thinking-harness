@@ -14,8 +14,8 @@ config:
     noteTextColor: "#0b493e"
     noteBorderColor: "#78b8a4"
   sequence:
-    actorMargin: 58
-    messageMargin: 24
+    actorMargin: 62
+    messageMargin: 19
     noteMargin: 8
     mirrorActors: false
     height: 52
@@ -24,17 +24,27 @@ config:
 ---
 sequenceDiagram
     actor U as Usuario
-    participant H as Sistema · Python
-    participant A as Agente de soporte
+    participant A as Agente · Python
+    participant L as LLM · Luna
     participant C as Catálogo simulado
-    U->>H: VPN sin conexión
-    H->>A: Consulta y ficha YAML
-    A-->>H: Crear ticket individual
-    Note over H,A: Falta confirmar a quién afecta
-    H-->>U: ¿A quién afecta la falla?
-    U->>H: Solo a mí
-    H->>A: Alcance confirmado
-    A-->>H: Registrar incidente
-    H->>C: Solicitar el alta
-    C-->>H: T-017 · Prioridad media
-    H-->>U: Ticket T-017 registrado
+    U->>A: La VPN falla. No puedo trabajar
+    A->>C: Consultar ticket vigente
+    C-->>A: Sin ticket
+    Note over A,L: La ficha indica VPN y bloqueo. Falta el alcance
+    A->>L: Instrucciones, mensaje y ficha YAML
+    L-->>A: Pedir alcance
+    A-->>U: ¿A quién afecta la falla?
+    U->>A: Solo a mí. Registra el incidente
+    Note over A,L: La ficha incorpora el alcance individual
+    A->>L: Mensaje y ficha actualizada
+    L-->>A: Crear ticket · create
+    A->>C: Validar datos, permisos y duplicados
+    Note over A,C: El catálogo calcula la prioridad y crea una sola tarjeta
+    C-->>A: T-017 · Prioridad media
+    A-->>U: T-017 registrada con prioridad media
+    U->>A: ¿En qué estado está?
+    A->>L: Mensaje, ficha y ticket T-017
+    L-->>A: Consultar
+    A->>C: Leer T-017
+    C-->>A: Abierta
+    A-->>U: Sigue abierta con prioridad media

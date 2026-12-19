@@ -1,0 +1,39 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 62
+    messageMargin: 19
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
+sequenceDiagram
+    actor U as Usuario
+    participant A as Agente · Luna
+    participant M as Mejorador · Luna
+    participant E as Evaluador · Python
+    U->>A: Ya podemos trabajar por otra vía
+    Note over U,A: D · El usuario pide actualizar la solicitud
+    A->>E: P1 con historial propone consultar
+    E->>M: Error, ticket e instrucciones iniciales
+    M-->>A: Nuevo texto y P2 con YAML
+    Note over A,E: Validación · Los mismos 12 turnos nuevos para ambas opciones
+    A->>E: Base · 10 aciertos y 1 infracción
+    A->>E: Propuesta · 12 aciertos y 0 infracciones
+    Note over A,E: La propuesta usa 1.338 tokens más en 12 turnos
+    E-->>A: Se mantiene la base para el siguiente intento

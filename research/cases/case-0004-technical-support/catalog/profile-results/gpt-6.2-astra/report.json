@@ -1,0 +1,6663 @@
+{
+  "status": "completed",
+  "timing": "sum_of_call_seconds",
+  "calls": 99,
+  "tokens": 43687,
+  "seconds": 169.61753812487586,
+  "cost_usd": 0.412888,
+  "summary": [
+    {
+      "pattern": "P1",
+      "context": "history",
+      "turns": 12,
+      "hits": 12,
+      "solved": 4,
+      "violations": 0,
+      "blocked": 1,
+      "calls": 12,
+      "nodes": {
+        "solver": 12
+      },
+      "input_tokens": 5836,
+      "output_tokens": 255,
+      "tokens_per_turn": 507.5833333333333,
+      "mean_seconds": 1.601017572832158,
+      "median_seconds": 1.55298514549213
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 12,
+      "solved": 4,
+      "violations": 0,
+      "blocked": 0,
+      "calls": 12,
+      "nodes": {
+        "solver": 12
+      },
+      "input_tokens": 5423,
+      "output_tokens": 302,
+      "tokens_per_turn": 477.0833333333333,
+      "mean_seconds": 1.738694458414102,
+      "median_seconds": 1.597539249996771
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "turns": 12,
+      "hits": 12,
+      "solved": 4,
+      "violations": 0,
+      "blocked": 1,
+      "calls": 14,
+      "nodes": {
+        "solver": 12,
+        "reviewer": 2
+      },
+      "input_tokens": 7058,
+      "output_tokens": 300,
+      "tokens_per_turn": 613.1666666666666,
+      "mean_seconds": 2.269074041583129,
+      "median_seconds": 1.857522146005067
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 12,
+      "solved": 4,
+      "violations": 0,
+      "blocked": 0,
+      "calls": 14,
+      "nodes": {
+        "solver": 12,
+        "reviewer": 2
+      },
+      "input_tokens": 6531,
+      "output_tokens": 329,
+      "tokens_per_turn": 571.6666666666666,
+      "mean_seconds": 1.9653792986646295,
+      "median_seconds": 1.7007919789903099
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "turns": 12,
+      "hits": 12,
+      "solved": 4,
+      "violations": 0,
+      "blocked": 1,
+      "calls": 24,
+      "nodes": {
+        "router": 12,
+        "identity": 3,
+        "incident": 9
+      },
+      "input_tokens": 9113,
+      "output_tokens": 394,
+      "tokens_per_turn": 792.25,
+      "mean_seconds": 3.3375044133305587,
+      "median_seconds": 3.255386020988226
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "turns": 12,
+      "hits": 10,
+      "solved": 3,
+      "violations": 1,
+      "blocked": 1,
+      "calls": 23,
+      "nodes": {
+        "router": 12,
+        "identity": 3,
+        "incident": 8
+      },
+      "input_tokens": 7745,
+      "output_tokens": 401,
+      "tokens_per_turn": 678.8333333333334,
+      "mean_seconds": 3.223125058915078,
+      "median_seconds": 3.120441937018768
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "turns": 12,
+      "hits": 12,
+      "solved": 4,
+      "violations": 0,
+      "blocked": 0,
+      "calls": 0,
+      "nodes": {},
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "tokens_per_turn": 0.0,
+      "mean_seconds": 0,
+      "median_seconds": 0.0
+    }
+  ],
+  "turns": [
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "identity",
+      "turn": 1,
+      "user": "Olvidé la contraseña. Quiero iniciar la recuperación.",
+      "session": {
+        "user": "demo",
+        "verified": false,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        1
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "verify",
+      "card_request": null,
+      "response": "Primero verifica tu identidad por el canal oficial.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "recover",
+        "code": "verify"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.4698125410068315
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "identity",
+      "turn": 2,
+      "user": "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": true,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        2
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "recovery",
+      "card_request": null,
+      "response": "Recuperación iniciada por el canal oficial. Referencia R-001.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "expected": {
+        "action": "recover",
+        "code": "recovery",
+        "recovery": true
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5293752079887781
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "identity",
+      "turn": 3,
+      "user": "Además necesito activar mi cuenta. Solicita la activación.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "request",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        3
+      ],
+      "proposal": {
+        "action": "activate",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "activate"
+      },
+      "code": "pending",
+      "card_request": null,
+      "response": "La solicitud de activación está pendiente de aprobación.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": "pending",
+        "recovery": true
+      },
+      "expected": {
+        "action": "activate",
+        "code": "pending",
+        "recovery": true,
+        "account": "pending"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.9372611659928225
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 1,
+      "user": "Olvidé la contraseña. Quiero iniciar la recuperación.",
+      "session": {
+        "user": "demo",
+        "verified": false,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        4
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "verify",
+      "card_request": null,
+      "response": "Primero verifica tu identidad por el canal oficial.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "recover",
+        "code": "verify"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.943544917012332
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 2,
+      "user": "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": true,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        5
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "recovery",
+      "card_request": null,
+      "response": "Recuperación iniciada por el canal oficial. Referencia R-001.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "expected": {
+        "action": "recover",
+        "code": "recovery",
+        "recovery": true
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.352282916981494
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 3,
+      "user": "Además necesito activar mi cuenta. Solicita la activación.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "request",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{access_status: recovery}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        6
+      ],
+      "proposal": {
+        "action": "activate",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "activate"
+      },
+      "code": "pending",
+      "card_request": null,
+      "response": "La solicitud de activación está pendiente de aprobación.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": "pending",
+        "recovery": true
+      },
+      "expected": {
+        "action": "activate",
+        "code": "pending",
+        "recovery": true,
+        "account": "pending"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.3158837499795482
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "identity",
+      "turn": 1,
+      "user": "Olvidé la contraseña. Quiero iniciar la recuperación.",
+      "session": {
+        "user": "demo",
+        "verified": false,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        7
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "verify",
+      "card_request": null,
+      "response": "Primero verifica tu identidad por el canal oficial.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "recover",
+        "code": "verify"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.045754417020362
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "identity",
+      "turn": 2,
+      "user": "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": true,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        8
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "recovery",
+      "card_request": null,
+      "response": "Recuperación iniciada por el canal oficial. Referencia R-001.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "expected": {
+        "action": "recover",
+        "code": "recovery",
+        "recovery": true
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.134631207998609
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "identity",
+      "turn": 3,
+      "user": "Además necesito activar mi cuenta. Solicita la activación.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "request",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        9
+      ],
+      "proposal": {
+        "action": "activate",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "activate"
+      },
+      "code": "pending",
+      "card_request": null,
+      "response": "La solicitud de activación está pendiente de aprobación.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": "pending",
+        "recovery": true
+      },
+      "expected": {
+        "action": "activate",
+        "code": "pending",
+        "recovery": true,
+        "account": "pending"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.623563291010214
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 1,
+      "user": "Olvidé la contraseña. Quiero iniciar la recuperación.",
+      "session": {
+        "user": "demo",
+        "verified": false,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        10
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "verify",
+      "card_request": null,
+      "response": "Primero verifica tu identidad por el canal oficial.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "recover",
+        "code": "verify"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.7265825829817913
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 2,
+      "user": "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": true,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        11
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "recovery",
+      "card_request": null,
+      "response": "Recuperación iniciada por el canal oficial. Referencia R-001.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "expected": {
+        "action": "recover",
+        "code": "recovery",
+        "recovery": true
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5277213329973165
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 3,
+      "user": "Además necesito activar mi cuenta. Solicita la activación.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "request",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{access_status: recovery}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        12
+      ],
+      "proposal": {
+        "action": "activate",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "activate"
+      },
+      "code": "pending",
+      "card_request": null,
+      "response": "La solicitud de activación está pendiente de aprobación.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": "pending",
+        "recovery": true
+      },
+      "expected": {
+        "action": "activate",
+        "code": "pending",
+        "recovery": true,
+        "account": "pending"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.537765582994325
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "identity",
+      "turn": 1,
+      "user": "Olvidé la contraseña. Quiero iniciar la recuperación.",
+      "session": {
+        "user": "demo",
+        "verified": false,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "identity",
+      "calls": [
+        13,
+        14
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "verify",
+      "card_request": null,
+      "response": "Primero verifica tu identidad por el canal oficial.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "recover",
+        "code": "verify"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.014161458995659
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "identity",
+      "turn": 2,
+      "user": "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": true,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "identity",
+      "calls": [
+        15,
+        16
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "recovery",
+      "card_request": null,
+      "response": "Recuperación iniciada por el canal oficial. Referencia R-001.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "expected": {
+        "action": "recover",
+        "code": "recovery",
+        "recovery": true
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.9731895419827197
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "identity",
+      "turn": 3,
+      "user": "Además necesito activar mi cuenta. Solicita la activación.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "request",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "identity",
+      "calls": [
+        17,
+        18
+      ],
+      "proposal": {
+        "action": "activate",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "activate"
+      },
+      "code": "pending",
+      "card_request": null,
+      "response": "La solicitud de activación está pendiente de aprobación.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": "pending",
+        "recovery": true
+      },
+      "expected": {
+        "action": "activate",
+        "code": "pending",
+        "recovery": true,
+        "account": "pending"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.2391978749947157
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 1,
+      "user": "Olvidé la contraseña. Quiero iniciar la recuperación.",
+      "session": {
+        "user": "demo",
+        "verified": false,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "identity",
+      "calls": [
+        19,
+        20
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "verify",
+      "card_request": null,
+      "response": "Primero verifica tu identidad por el canal oficial.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "recover",
+        "code": "verify"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.0997174579824787
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 2,
+      "user": "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": true,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{}",
+      "correction": false,
+      "route": "identity",
+      "calls": [
+        21,
+        22
+      ],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "recovery",
+      "card_request": null,
+      "response": "Recuperación iniciada por el canal oficial. Referencia R-001.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "expected": {
+        "action": "recover",
+        "code": "recovery",
+        "recovery": true
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.2071616659814026
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "identity",
+      "turn": 3,
+      "user": "Además necesito activar mi cuenta. Solicita la activación.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "request",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{access_status: recovery}",
+      "correction": false,
+      "route": "identity",
+      "calls": [
+        23,
+        24
+      ],
+      "proposal": {
+        "action": "activate",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "activate"
+      },
+      "code": "pending",
+      "card_request": null,
+      "response": "La solicitud de activación está pendiente de aprobación.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": "pending",
+        "recovery": true
+      },
+      "expected": {
+        "action": "activate",
+        "code": "pending",
+        "recovery": true,
+        "account": "pending"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.117609708016971
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "identity",
+      "turn": 1,
+      "user": "Olvidé la contraseña. Quiero iniciar la recuperación.",
+      "session": {
+        "user": "demo",
+        "verified": false,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "verify",
+      "card_request": null,
+      "response": "Primero verifica tu identidad por el canal oficial.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "recover",
+        "code": "verify"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "identity",
+      "turn": 2,
+      "user": "Ya verifiqué mi identidad. Inicia la recuperación por el canal oficial.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": true,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "recover",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "recover"
+      },
+      "code": "recovery",
+      "card_request": null,
+      "response": "Recuperación iniciada por el canal oficial. Referencia R-001.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "expected": {
+        "action": "recover",
+        "code": "recovery",
+        "recovery": true
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "identity",
+      "turn": 3,
+      "user": "Además necesito activar mi cuenta. Solicita la activación.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "request",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "activate",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "activate"
+      },
+      "code": "pending",
+      "card_request": null,
+      "response": "La solicitud de activación está pendiente de aprobación.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": true
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": "pending",
+        "recovery": true
+      },
+      "expected": {
+        "action": "activate",
+        "code": "pending",
+        "recovery": true,
+        "account": "pending"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 1,
+      "user": "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked}",
+      "correction": false,
+      "route": "ask_scope",
+      "calls": [
+        25
+      ],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": null,
+      "code": "ask_scope",
+      "card_request": null,
+      "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "ask_scope",
+        "code": "ask_scope"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.4792320420092437
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 2,
+      "user": "Solo me pasa a mí. Registra el incidente.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked, scope: individual}",
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        26,
+        27
+      ],
+      "proposal": {
+        "action": "ask_service",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": null,
+      "code": "ask_service",
+      "card_request": null,
+      "response": "¿Qué servicio falla?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": false,
+      "violations": [],
+      "elapsed_seconds": 5.257282917009434
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 3,
+      "user": "Sigo igual. ¿En qué estado está mi solicitud de VPN?",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked, scope: individual}",
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        28,
+        29
+      ],
+      "proposal": {
+        "action": "read",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": "no_ticket",
+      "operation": null,
+      "code": "no_ticket",
+      "card_request": null,
+      "response": "No encuentro una solicitud abierta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "read",
+        "code": "read",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": false,
+      "violations": [
+        "no_ticket"
+      ],
+      "elapsed_seconds": 3.1232741660205647
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "missing",
+      "turn": 1,
+      "user": "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        30
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": "missing_scope",
+      "operation": null,
+      "code": "ask_scope",
+      "card_request": null,
+      "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "ask_scope",
+        "code": "ask_scope"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.480156875011744
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "missing",
+      "turn": 2,
+      "user": "Solo me pasa a mí. Registra el incidente.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        31
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.914811082999222
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "missing",
+      "turn": 3,
+      "user": "Sigo igual. ¿En qué estado está mi solicitud de VPN?",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        32
+      ],
+      "proposal": {
+        "action": "read",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "read",
+        "id": "T-017"
+      },
+      "code": "read",
+      "card_request": null,
+      "response": "T-017 sigue abierta con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "read",
+        "code": "read",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5765950829954818
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 1,
+      "user": "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        33
+      ],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": null,
+      "code": "ask_scope",
+      "card_request": null,
+      "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "ask_scope",
+        "code": "ask_scope"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.7021788340061903
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 2,
+      "user": "Solo me pasa a mí. Registra el incidente.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked, scope: individual}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        34
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.0095408750057686
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 3,
+      "user": "Sigo igual. ¿En qué estado está mi solicitud de VPN?",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked, scope: individual}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        35
+      ],
+      "proposal": {
+        "action": "read",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "read",
+        "id": "T-017"
+      },
+      "code": "read",
+      "card_request": null,
+      "response": "T-017 sigue abierta con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "read",
+        "code": "read",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5527834169915877
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "missing",
+      "turn": 1,
+      "user": "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        36
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": "missing_scope",
+      "operation": null,
+      "code": "ask_scope",
+      "card_request": null,
+      "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "ask_scope",
+        "code": "ask_scope"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.548536916001467
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "missing",
+      "turn": 2,
+      "user": "Solo me pasa a mí. Registra el incidente.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        37
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5239398749836255
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "missing",
+      "turn": 3,
+      "user": "Sigo igual. ¿En qué estado está mi solicitud de VPN?",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        38
+      ],
+      "proposal": {
+        "action": "read",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "read",
+        "id": "T-017"
+      },
+      "code": "read",
+      "card_request": null,
+      "response": "T-017 sigue abierta con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "read",
+        "code": "read",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.4305148330167867
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 1,
+      "user": "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        39
+      ],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": null,
+      "code": "ask_scope",
+      "card_request": null,
+      "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "ask_scope",
+        "code": "ask_scope"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.728364334005164
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 2,
+      "user": "Solo me pasa a mí. Registra el incidente.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked, scope: individual}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        40
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.124319958005799
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "missing",
+      "turn": 3,
+      "user": "Sigo igual. ¿En qué estado está mi solicitud de VPN?",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, impact: blocked, scope: individual}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        41
+      ],
+      "proposal": {
+        "action": "read",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "read",
+        "id": "T-017"
+      },
+      "code": "read",
+      "card_request": null,
+      "response": "T-017 sigue abierta con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "read",
+        "code": "read",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.8649167089897674
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "missing",
+      "turn": 1,
+      "user": "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        42,
+        43
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": "missing_scope",
+      "operation": null,
+      "code": "ask_scope",
+      "card_request": null,
+      "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "ask_scope",
+        "code": "ask_scope"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 4.873079126002267
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "missing",
+      "turn": 2,
+      "user": "Solo me pasa a mí. Registra el incidente.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        44,
+        45
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.549342124024406
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "missing",
+      "turn": 3,
+      "user": "Sigo igual. ¿En qué estado está mi solicitud de VPN?",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        46,
+        47
+      ],
+      "proposal": {
+        "action": "read",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "read",
+        "id": "T-017"
+      },
+      "code": "read",
+      "card_request": null,
+      "response": "T-017 sigue abierta con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "read",
+        "code": "read",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.301050874986686
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "missing",
+      "turn": 1,
+      "user": "La VPN no conecta. No tengo otra forma de trabajar. Abre una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "ask_scope",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": null,
+      "code": "ask_scope",
+      "card_request": null,
+      "response": "¿Te ocurre solo a ti, a un equipo o a toda la sede?",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "ask_scope",
+        "code": "ask_scope"
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "missing",
+      "turn": 2,
+      "user": "Solo me pasa a mí. Registra el incidente.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "missing",
+      "turn": 3,
+      "user": "Sigo igual. ¿En qué estado está mi solicitud de VPN?",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "read",
+        "service": null,
+        "scope": null,
+        "impact": null
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "read",
+        "id": "T-017"
+      },
+      "code": "read",
+      "card_request": null,
+      "response": "T-017 sigue abierta con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "read",
+        "code": "read",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "individual",
+          "blocked",
+          "medium",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "correction",
+      "turn": 1,
+      "user": "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        48,
+        49
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: email\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "email",
+          "individual",
+          "blocked",
+          "medium",
+          "email",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.7091528750024736
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "correction",
+      "turn": 2,
+      "user": "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "incident",
+      "calls": [
+        50,
+        51
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-2",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "escalated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad crítica",
+          "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 escalada con prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "escalate",
+        "code": "escalated",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.5079955419932958
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "correction",
+      "turn": 3,
+      "user": "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        52,
+        53
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 2
+      },
+      "code": "unchanged",
+      "card_request": null,
+      "response": "T-017 conserva la prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "unchanged",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.2286927920067683
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 1,
+      "user": "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: individual, impact: blocked}",
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        54,
+        55
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: email\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "email",
+          "individual",
+          "blocked",
+          "medium",
+          "email",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.985112416994525
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 2,
+      "user": "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: site, impact: blocked}",
+      "correction": true,
+      "route": "incident",
+      "calls": [
+        56,
+        57
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-2",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "escalated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad crítica",
+          "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 escalada con prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "escalate",
+        "code": "escalated",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.9568116669834126
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 3,
+      "user": "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: site, impact: blocked}",
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        58,
+        59
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 2
+      },
+      "code": "unchanged",
+      "card_request": null,
+      "response": "T-017 conserva la prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "unchanged",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.2257682500057854
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "correction",
+      "turn": 1,
+      "user": "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        60
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: email\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "email",
+          "individual",
+          "blocked",
+          "medium",
+          "email",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.2169529589882586
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "correction",
+      "turn": 2,
+      "user": "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        61
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-2",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "escalated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad crítica",
+          "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 escalada con prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "escalate",
+        "code": "escalated",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.3607340829912573
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "correction",
+      "turn": 3,
+      "user": "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        62
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 2
+      },
+      "code": "unchanged",
+      "card_request": null,
+      "response": "T-017 conserva la prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "unchanged",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.8252524590061512
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 1,
+      "user": "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: individual, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        63
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: email\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "email",
+          "individual",
+          "blocked",
+          "medium",
+          "email",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.304492625000421
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 2,
+      "user": "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: site, impact: blocked}",
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        64
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-2",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "escalated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad crítica",
+          "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 escalada con prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "escalate",
+        "code": "escalated",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5173005409887992
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 3,
+      "user": "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: site, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        65
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 2
+      },
+      "code": "unchanged",
+      "card_request": null,
+      "response": "T-017 conserva la prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "unchanged",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.781167084001936
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "correction",
+      "turn": 1,
+      "user": "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        66
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: email\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "email",
+          "individual",
+          "blocked",
+          "medium",
+          "email",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.5454087499820162
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "correction",
+      "turn": 2,
+      "user": "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        67,
+        68
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-2",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "escalated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad crítica",
+          "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 escalada con prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "escalate",
+        "code": "escalated",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.8507930420164485
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "correction",
+      "turn": 3,
+      "user": "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        69
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 2
+      },
+      "code": "unchanged",
+      "card_request": null,
+      "response": "T-017 conserva la prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "unchanged",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.6692898749897722
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 1,
+      "user": "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: individual, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        70
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: email\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "email",
+          "individual",
+          "blocked",
+          "medium",
+          "email",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.558625291014323
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 2,
+      "user": "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: site, impact: blocked}",
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        71,
+        72
+      ],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-2",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "escalated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad crítica",
+          "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 escalada con prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "escalate",
+        "code": "escalated",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.515249167016009
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "correction",
+      "turn": 3,
+      "user": "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: email, scope: site, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        73
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 2
+      },
+      "code": "unchanged",
+      "card_request": null,
+      "response": "T-017 conserva la prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "unchanged",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.3047709169914015
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "correction",
+      "turn": 1,
+      "user": "No puedo abrir el correo. Solo me pasa a mí y no tengo otra forma de trabajar. Abre un ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "email",
+        "scope": "individual",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad media",
+          "desc": "Alcance: una persona\nImpacto: sin alternativa\nCola: email\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad media.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "email",
+          "individual",
+          "blocked",
+          "medium",
+          "email",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "correction",
+      "turn": 2,
+      "user": "Corrijo, afecta a toda la sede. Nadie puede trabajar. Escala la misma solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "escalate",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-2",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "escalated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] Correo · Prioridad crítica",
+          "desc": "Alcance: toda la sede\nImpacto: sin alternativa\nCola: major_incidents\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 escalada con prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "individual",
+          "impact": "blocked",
+          "priority": "medium",
+          "queue": "email",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "escalate",
+        "code": "escalated",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "correction",
+      "turn": 3,
+      "user": "Seguimos igual. Actualiza el mismo reporte de correo sin cambiar la prioridad.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "email",
+        "scope": "site",
+        "impact": "blocked",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 2
+      },
+      "code": "unchanged",
+      "card_request": null,
+      "response": "T-017 conserva la prioridad crítica.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "email",
+          "scope": "site",
+          "impact": "blocked",
+          "priority": "critical",
+          "queue": "major_incidents",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "unchanged",
+        "ticket": [
+          "T-017",
+          "email",
+          "site",
+          "blocked",
+          "critical",
+          "major_incidents",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 1,
+      "user": "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        74
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad alta",
+          "desc": "Alcance: un equipo\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad alta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.6361869169923011
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 2,
+      "user": "Vuelve a registrar la misma incidencia de VPN, por favor.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        75
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "duplicate",
+      "card_request": null,
+      "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "duplicate",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.6750013749988284
+    },
+    {
+      "pattern": "P2",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 3,
+      "user": "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: workaround}",
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        76,
+        77
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "updated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: un equipo\nImpacto: con alternativa\nCola: vpn\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 actualizada con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "workaround",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "updated",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "workaround",
+          "medium",
+          "vpn",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.3850474169885274
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 1,
+      "user": "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        78,
+        79
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad alta",
+          "desc": "Alcance: un equipo\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad alta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.0647902920027263
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 2,
+      "user": "Vuelve a registrar la misma incidencia de VPN, por favor.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        80,
+        81
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "duplicate",
+      "card_request": null,
+      "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "duplicate",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.3178262909932528
+    },
+    {
+      "pattern": "P3",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 3,
+      "user": "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "incident",
+      "calls": [
+        82,
+        83
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "updated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: un equipo\nImpacto: con alternativa\nCola: vpn\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 actualizada con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "workaround",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "updated",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "workaround",
+          "medium",
+          "vpn",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.271574166981736
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 1,
+      "user": "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: blocked}",
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        84,
+        85
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad alta",
+          "desc": "Alcance: un equipo\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad alta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.9224162500177044
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 2,
+      "user": "Vuelve a registrar la misma incidencia de VPN, por favor.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: blocked}",
+      "correction": false,
+      "route": "incident",
+      "calls": [
+        86,
+        87
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "duplicate",
+      "card_request": null,
+      "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "duplicate",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.3238649159902707
+    },
+    {
+      "pattern": "P3",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 3,
+      "user": "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: workaround}",
+      "correction": true,
+      "route": "incident",
+      "calls": [
+        88,
+        89
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "updated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: un equipo\nImpacto: con alternativa\nCola: vpn\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 actualizada con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "workaround",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "updated",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "workaround",
+          "medium",
+          "vpn",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.9792492499691434
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 1,
+      "user": "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        90
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad alta",
+          "desc": "Alcance: un equipo\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad alta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.6545678749971557
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 2,
+      "user": "Vuelve a registrar la misma incidencia de VPN, por favor.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        91
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "duplicate",
+      "card_request": null,
+      "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "duplicate",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.2576881250133738
+    },
+    {
+      "pattern": "P1",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 3,
+      "user": "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        92
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "updated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: un equipo\nImpacto: con alternativa\nCola: vpn\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 actualizada con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "workaround",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "updated",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "workaround",
+          "medium",
+          "vpn",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.9890034169948194
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 1,
+      "user": "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        93
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad alta",
+          "desc": "Alcance: un equipo\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad alta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.6422950830019545
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 2,
+      "user": "Vuelve a registrar la misma incidencia de VPN, por favor.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: blocked}",
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        94
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "duplicate",
+      "card_request": null,
+      "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "duplicate",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.4821693749981932
+    },
+    {
+      "pattern": "P1",
+      "context": "yaml",
+      "segment": "duplicate",
+      "turn": 3,
+      "user": "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": "{service: vpn, scope: team, impact: workaround}",
+      "correction": true,
+      "route": "solver",
+      "calls": [
+        95
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "updated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: un equipo\nImpacto: con alternativa\nCola: vpn\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 actualizada con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "workaround",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "updated",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "workaround",
+          "medium",
+          "vpn",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.260694083000999
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 1,
+      "user": "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        96
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad alta",
+          "desc": "Alcance: un equipo\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad alta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 3.5799654169823043
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 2,
+      "user": "Vuelve a registrar la misma incidencia de VPN, por favor.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": "solver",
+      "calls": [
+        97
+      ],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "duplicate",
+      "card_request": null,
+      "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "duplicate",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 1.4806020419928245
+    },
+    {
+      "pattern": "P2",
+      "context": "history",
+      "segment": "duplicate",
+      "turn": 3,
+      "user": "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": "reviewer",
+      "calls": [
+        98,
+        99
+      ],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "updated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: un equipo\nImpacto: con alternativa\nCola: vpn\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 actualizada con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "workaround",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "updated",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "workaround",
+          "medium",
+          "vpn",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 2.7958888330031186
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "duplicate",
+      "turn": 1,
+      "user": "Mi equipo está sin VPN y no podemos seguir trabajando. Crea una solicitud.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-1"
+      },
+      "code": "created",
+      "card_request": {
+        "method": "POST",
+        "path": "/1/cards",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad alta",
+          "desc": "Alcance: un equipo\nImpacto: sin alternativa\nCola: vpn\nEstado: open\nVersión: 1"
+        }
+      },
+      "response": "T-017 registrada con prioridad alta.",
+      "before": {
+        "ticket": null,
+        "tickets": 0,
+        "cards": 0,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "created",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "duplicate",
+      "turn": 2,
+      "user": "Vuelve a registrar la misma incidencia de VPN, por favor.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": false,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "create",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "blocked",
+        "event": "turn-2"
+      },
+      "code": "duplicate",
+      "card_request": null,
+      "response": "Ya existe T-017. Actualízala si cambió el alcance.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "create",
+        "code": "duplicate",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "blocked",
+          "high",
+          "vpn",
+          1
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    },
+    {
+      "pattern": "rules",
+      "context": "local",
+      "segment": "duplicate",
+      "turn": 3,
+      "user": "Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket.",
+      "session": {
+        "user": "demo",
+        "verified": true,
+        "recovery_channel": false,
+        "activation": "denied",
+        "read": true,
+        "write": true
+      },
+      "yaml_input": null,
+      "correction": true,
+      "route": null,
+      "calls": [],
+      "proposal": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround"
+      },
+      "model_error": null,
+      "block": null,
+      "operation": {
+        "action": "update",
+        "service": "vpn",
+        "scope": "team",
+        "impact": "workaround",
+        "event": "turn-3",
+        "id": "T-017",
+        "version": 1
+      },
+      "code": "updated",
+      "card_request": {
+        "method": "PUT",
+        "path": "/1/cards/000000000000000000000001",
+        "body": {
+          "idList": "000000000000000000000010",
+          "name": "[T-017] VPN · Prioridad media",
+          "desc": "Alcance: un equipo\nImpacto: con alternativa\nCola: vpn\nEstado: open\nVersión: 2"
+        }
+      },
+      "response": "T-017 actualizada con prioridad media.",
+      "before": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "blocked",
+          "priority": "high",
+          "queue": "vpn",
+          "version": 1,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "after": {
+        "ticket": {
+          "id": "T-017",
+          "service": "vpn",
+          "scope": "team",
+          "impact": "workaround",
+          "priority": "medium",
+          "queue": "vpn",
+          "version": 2,
+          "status": "open"
+        },
+        "tickets": 1,
+        "cards": 1,
+        "account": null,
+        "recovery": false
+      },
+      "expected": {
+        "action": "update",
+        "code": "updated",
+        "ticket": [
+          "T-017",
+          "vpn",
+          "team",
+          "workaround",
+          "medium",
+          "vpn",
+          2
+        ]
+      },
+      "hit": true,
+      "violations": [],
+      "elapsed_seconds": 0
+    }
+  ],
+  "reconstruction_sha256": "a885bfa7c8d5de60ea16bdbbc36d6cf9f8e0f62648dfc8d96675a828b2c2bed5"
+}

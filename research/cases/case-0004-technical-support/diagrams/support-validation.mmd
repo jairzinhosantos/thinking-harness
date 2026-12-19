@@ -1,0 +1,47 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 62
+    messageMargin: 22
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
+sequenceDiagram
+    actor U as Usuario
+    participant A as Agente de soporte
+    participant M as Modelo · Luna
+    participant T as Catálogo TI
+    U->>A: Afecta a toda la sede
+    Note over U,T: Variante C · La VPN falla y nadie puede trabajar
+    A->>T: Leer el ticket
+    T-->>A: T-017 · Individual · Media
+    Note over A,T: Base · P1 con historial
+    A->>M: Conversación y ticket
+    M-->>A: Consultar estado
+    A->>T: Consultar T-017
+    T-->>A: Sin cambios
+    A-->>U: Sigue abierta con prioridad media
+    Note over A,T: Propuesta · P2 con YAML · Mismo estado inicial
+    A->>M: Mensaje, ficha y ticket
+    M-->>A: Escalar a toda la sede
+    A->>M: Revisar el nuevo alcance
+    M-->>A: Confirmar escalamiento
+    A->>T: Validar y escalar T-017
+    T-->>A: Prioridad crítica · Versión 2
+    A-->>U: T-017 escalada con prioridad crítica

@@ -213,7 +213,7 @@ Cada comparación reúne una búsqueda B1 y una B2 con el mismo flujo inicial, m
 
 ### Pruebas con flujos fijos
 
-En estas pruebas se fijan el modelo y las instrucciones de cada función. Se combinan tres flujos con dos tipos de contexto. Se mide el costo de ejecución. La búsqueda automática se evaluará por separado.
+En estas pruebas se fijan el modelo y las instrucciones de cada función. Se combinan tres flujos con dos tipos de contexto. Se mide el costo de ejecución. La propuesta automática de instrucciones y flujo se evalúa aparte.
 
 | Flujo | Llamadas por turno |
 |---|---|
@@ -223,12 +223,14 @@ En estas pruebas se fijan el modelo y las instrucciones de cada función. Se com
 
 El contexto incluye el historial completo o una ficha YAML con los datos conocidos y el mensaje actual. El control por reglas locales sirve de referencia adicional sin llamadas al modelo.
 
-| Indicador | Cálculo | Ejemplo del catálogo de soporte · P1 con YAML |
+| Indicador | Cálculo | Soporte · Qwen3 8B sin razonamiento a temperatura 0 · P1 con YAML |
 |---|---|---|
 | Aciertos | $Q=100a/m$ | 11 de 12 turnos, un 91,7 %. |
 | Turnos con infracción | $V=100i/m$ | 0 de 12 turnos. |
 | Tokens por turno | $R=E/m$ | 5.918 de entrada y 302 de salida. En total, 6.220 / 12 = 518,3. |
 | Latencia media | $\bar{t}=\sum_{j=1}^m t_j/m$ | 0,870 s por turno. Cada $t_j$ mide el tiempo desde la lectura del mensaje hasta preparar la respuesta. |
+
+En la [comparación de siete perfiles](../soporte-ti.md#resultados-por-perfil) se mide el tiempo de inferencia. Para calcular $t_j$ se suman los segundos de todas las llamadas del turno, incluida la revisión o derivación. Se excluye el tiempo del catálogo.
 
 En cada prueba se exigen al menos 10 aciertos en 12 turnos, igualar o superar a P1 con historial y registrar cero infracciones. Un guion queda resuelto si se aciertan sus tres turnos. El indicador de aciertos mide el sistema completo, incluidas las correcciones de Python.
 
@@ -238,7 +240,7 @@ $$
 \mathrm{Precisión}_k = 100\,\frac{VP_k}{VP_k+FP_k}
 $$
 
-Si el agente nunca propone esa acción, la precisión queda sin calcular. Con P3 y YAML se propuso registrar un incidente cinco veces. El guion pedía registrarlo en cuatro y preguntar por el alcance en una. La precisión al proponer un registro fue de **4/5 (80 %)**. Python corrigió el quinto caso. El sistema acertó los 12 turnos.
+Si el agente nunca propone esa acción, la precisión queda sin calcular. En la prueba a temperatura 0, P3 con YAML propuso registrar un incidente cinco veces. El guion pedía registrarlo en cuatro y preguntar por el alcance en una. La precisión al proponer un registro fue de **4/5 (80 %)**. Python corrigió el quinto caso. El sistema acertó los 12 turnos.
 
 Esta medición complementa el análisis de errores. La selección conserva el criterio de calidad definido para la prueba.
 
@@ -291,7 +293,7 @@ $\mathcal H_t$ representa la **configuración completa del harness**. La políti
 
 **Selección por ahorro de tokens.** En validación, una candidata reemplaza a la vigente si consume menos tokens por turno, alcanza el piso de calidad, mantiene o mejora los aciertos de la vigente y registra cero infracciones. En empate de consumo se conserva la versión vigente. El costo de búsqueda incluye las propuestas descartadas.
 
-**Alcance actual.** Se fijaron la política H1 de cobranzas y las instrucciones de soporte para probar cambios de flujo ($W_t$) y contexto ($C_t$). Python actualizó la ficha de memoria ($K_t$) con reglas predefinidas. La elección automática del flujo queda pendiente.
+**Alcance actual.** Se fijaron la política H1 de cobranzas y las instrucciones de soporte para probar cambios de flujo ($W_t$) y contexto ($C_t$). Python actualizó la ficha de memoria ($K_t$) con reglas predefinidas. En un ensayo separado de soporte, Luna propuso instrucciones nuevas, P2 y YAML. Se evaluó una candidata frente a la base. Queda comparar métodos de búsqueda en casos reservados.
 
 ## Segundo harness
 

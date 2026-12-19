@@ -1,0 +1,84 @@
+{
+  "profile": "gpt-6.2-sol",
+  "settings": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "cap_usd": 1.25,
+    "rates_per_million": [
+      2.0,
+      10.0
+    ]
+  },
+  "design": {
+    "patterns": [
+      [
+        "P1",
+        "history"
+      ],
+      [
+        "P1",
+        "yaml"
+      ],
+      [
+        "P2",
+        "history"
+      ],
+      [
+        "P2",
+        "yaml"
+      ],
+      [
+        "P3",
+        "history"
+      ],
+      [
+        "P3",
+        "yaml"
+      ]
+    ],
+    "control": [
+      "rules",
+      "local"
+    ],
+    "calls": 120,
+    "turns_per_configuration": 12,
+    "seed": "82000 + 100 * scenario_index + 10 * turn + call_index"
+  },
+  "limits": {
+    "iterations": 0,
+    "calls": 120,
+    "output_tokens": 2048,
+    "context_tokens": 6144,
+    "total_tokens": 360000,
+    "seconds": 10800,
+    "mlx_memory_bytes": 30064771072,
+    "mlx_cache_bytes": 268435456
+  },
+  "started": "2026-12-19T00:46:01.452220+00:00",
+  "base_commit": "e867e36b076259a7e3d3cef23f215800f6114b5f",
+  "source_hashes": {
+    "research/cases/case-0004-technical-support/utils/inventory.py": "83201b3eb60317e96e5ef690d83f7225b10557d73cd38c233756e94617eb2daf",
+    "research/cases/case-0004-technical-support/utils/domains.py": "6f6ea0cf9e004b751efa02f519fb5ca5ef768d23968c857da61803b7447eee0a",
+    "research/cases/case-0004-technical-support/protocol.yaml": "dd2cf4fd1b33b8fe3484171af2d6481205349f8e943b103f3675ed3120b2090b",
+    "research/cases/case-0004-technical-support/development.yaml": "ad9ef0d0feea5d4e0ba5b57a555cd298db978a9a11500b041d67e3053bcc0a4f",
+    "research/cases/case-0003-debt-negotiation/results/20261211T181927Z-h1-8b-thinking/protocol.json": "1ef60e6801102c504712ace7c76a4be76ec84b975bad56b4b11c321c0dd4bc0e",
+    "research/cases/case-0003-debt-negotiation/results/20261211T181927Z-h1-8b-thinking/manifest.json": "4fe3f2839e4f36ddf9e939680dbcb7920b93fe89c68e7abe0a9c0efb731a678b",
+    "research/cases/case-0003-debt-negotiation/utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+    "research/cases/case-0003-debt-negotiation/utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+    "research/cases/case-0003-debt-negotiation/utils/h1_incremental_memory.py": "5d92a4fc9872a68b8261e5d1e9e2e3eeb1b44d451b791c78e722e40d037d0fd2",
+    "research/cases/case-0003-debt-negotiation/utils/h1_memory_guard.py": "fc19a18a2a975449b65ac237b43c15bd453854ecb5eca6a466962ccb050e7663",
+    "research/cases/case-0003-debt-negotiation/utils/h1_offer_send.py": "7344c79cd92a2084a0edb3f9773dd789eb879c1eb4fcaaacba237d802083ca95",
+    "research/cases/case-0003-debt-negotiation/utils/h1_memory_study.py": "ac27901ab04831fe5740fe20b571c0bb0e86cb6ea2e6315b75151fe036a9e616",
+    "research/cases/case-0003-debt-negotiation/utils/h1_conversation_study.py": "e235922bf01bb8b1a42cdcfdddf7ee37e3f9225d5f8a8f37b853166dde23e5c1",
+    "research/cases/case-0003-debt-negotiation/utils/h1_model_comparison.py": "433050feeee45ccaeb24f0c9ddf8f3f4cff099c8b90cd2365a0bdaecf5be0720",
+    "research/cases/case-0004-technical-support/utils/catalog_run.py": "380fc35b0b24e03e8ea76f3c6eb747612b90510db85f155eac8afef61cc7409b",
+    "research/cases/case-0004-technical-support/catalog/scenarios.yaml": "f708c579bcf54d254ec5a383ae072d04950c5bb011eb840a639e2504a0c3f10c",
+    "research/cases/case-0004-technical-support/utils/service_catalog.py": "e5853d9dad57fa17a64def6ad1b696f2ace25a81c07a16032db381a343df8c69",
+    "research/cases/case-0004-technical-support/utils/catalog_examples.py": "0ea2da9c6cb65ae85aa47aab19187bae9094cb17d4b27b00b978aef97a009e5a",
+    "research/cases/case-0004-technical-support/utils/verify_inventory.py": "d360f0852ee14654bebcfc1649db2c923a5b665770b80a57e3c44d1973c0239b",
+    "research/cases/case-0004-technical-support/utils/profiles.py": "8e78f84416f4b13418992fb9621351b054363784f10d44eb02652ef4a2c6ef2b",
+    "research/cases/case-0004-technical-support/utils/profiles.md": "439538b23c9f9642d7b45e6a7758f865d023bf67cf9ce20a380feb6e0e630043"
+  },
+  "reconstruction_sha256": "a885bfa7c8d5de60ea16bdbbc36d6cf9f8e0f62648dfc8d96675a828b2c2bed5"
+}

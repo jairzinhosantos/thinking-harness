@@ -2,7 +2,7 @@
 id: case-0004
 title: "Soporte técnico y patrones de ejecución"
 status: in-review
-revision: 6
+revision: 7
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -13,6 +13,16 @@ language: es
 [Guía del caso](../../../docs/soporte-ti.md) · [Notebook de soporte técnico](notebooks/pattern-inventory.ipynb)
 
 Se simulan solicitudes de acceso y fallas de correo o VPN. El agente propone una acción. Python comprueba los permisos y actualiza el registro.
+
+## Evaluaciones del catálogo
+
+| Registro | Diseño | Sección de la notebook |
+|---|---|---|
+| [Catálogo inicial](catalog/results/20261218T223749Z-019766ed/) | Qwen3 8B sin razonamiento, temperatura 0 y seis configuraciones. | 7 a 9 |
+| [Siete perfiles](catalog/profile-results/) | Cuatro guiones de tres turnos repetidos en 42 configuraciones con el mismo catálogo. | 10 y 12 |
+| [Instrucciones y flujo](catalog/prompt-trial/) | Una propuesta de Luna y dos ejecuciones sobre cuatro variantes de validación. | 11 |
+
+La [guía](../../../docs/soporte-ti.md#resultados-por-perfil) reúne los resultados por perfil. La comparación entre casos se mantiene en Docs.
 
 ## Prueba inicial de incidentes
 
@@ -121,6 +131,27 @@ En T-041 se supone que no había alternativa de trabajo. El registro anterior no
 Para regenerar los JSON desde esta carpeta, ejecutar `python utils/catalog_examples.py`. El [simulador](utils/service_catalog.py) solo admite operaciones locales. La validación con la API real queda pendiente.
 
 ## Reproducción
+
+### Perfiles y automejora
+
+Con Python 3.12 y las [dependencias de lectura](../case-0003-debt-negotiation/requirements.txt), ejecutar desde esta carpeta para verificar ambos estudios sin inferencia.
+
+```sh
+python utils/support_study.py
+```
+
+- El [protocolo de perfiles](utils/profiles.md) fija los [guiones A a D](catalog/scenarios.yaml), límites y parámetros. La tabla usa la suma de las duraciones de las llamadas por turno en ambos motores.
+- Las trazas de la API guardan los mensajes, pero omiten el nombre del nodo. `profile_api.py` reconstruye los nodos con el orden de ejecución y verifica el contenido de cada mensaje. El registro de Luna se recuperó sin repetir las llamadas.
+- El [ensayo de mejora](utils/prompt_trial.py) usa solo un error de desarrollo de Luna. Se propone una combinación del banco y un texto. Se alterna el orden de las dos opciones en validación. La propuesta debe acertar al menos 10 turnos, igualar o superar a la base, evitar infracciones y reducir los tokens de ejecución. El límite es una propuesta, 37 llamadas, 8 minutos o US$0,10. Un fallo de transporte detiene la ejecución.
+- La validación cambia frases y servicios, conserva las cuatro estructuras y no sustituye una prueba en reserva. Los datos y el adaptador de tarjetas son simulados.
+
+**Inferencia nueva.** Los siguientes comandos generan registros en `runs/` y requieren carpetas de salida nuevas. Los de API consumen crédito y requieren `OPENAI_API_KEY`. El ensayo de mejora usa el registro publicado de Luna como punto de partida. La reproducción de los resultados guardados se hace con el primer comando de esta sección.
+
+```sh
+python utils/support_study.py --run 8b-thinking 8b-direct 32b-thinking 32b-direct
+python utils/support_study.py --run gpt-6-luna gpt-6.2-sol gpt-6.2-astra
+python utils/prompt_trial.py --run
+```
 
 ### Soporte con el catálogo conectado
 
