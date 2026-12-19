@@ -1,0 +1,43 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 54
+    messageMargin: 19
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
+sequenceDiagram
+    actor U as Usuario
+    participant H as Harness · Python
+    participant L as Luna
+    participant C as Catálogo simulado
+    U->>H: Ahora falla toda la sede
+    H->>L: Mismo prompt, YAML y ticket
+    L-->>H: Escalar T-017
+    Note over H,L: Se comparte la primera propuesta
+    alt P1 · Directo
+        H->>C: Escalar
+        C-->>H: Prioridad crítica
+    else P2 · Con revisión
+        H->>L: Revisar la propuesta
+        L-->>H: Confirmar escalamiento
+        H->>C: Escalar
+        C-->>H: Prioridad crítica
+    end
+    H-->>U: T-017 escalada con prioridad crítica

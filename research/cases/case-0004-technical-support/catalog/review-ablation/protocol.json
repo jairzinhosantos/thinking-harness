@@ -1,0 +1,239 @@
+{
+  "design": {
+    "profile": "gpt-6-luna",
+    "instructions": "Atiende soporte y devuelve solo JSON como acción para el simulador. Usa recover para iniciar recuperación de contraseña y activate para solicitar activación. La herramienta verifica identidad, canal y permisos: no los inventes. Usa el ticket vigente proporcionado; usa read solo si no está disponible. Para reportar un incidente, usa create incluso si piden registrarlo de nuevo; la mesa de ayuda comprueba duplicados. Para actualizar un ticket existente, usa update. Si falta servicio, alcance o impacto, pregunta con ask_service, ask_scope o ask_impact, en ese orden. Usa escalate si el incidente pasa a afectar toda la sede y no hay alternativa; si ya es crítico, haz el seguimiento con update. En create, update y escalate indica servicio, alcance e impacto usando el dato más reciente del mensaje y el ticket; conserva los datos vigentes que no hayan cambiado. Códigos: email=correo, vpn=VPN; individual=una persona, team=un equipo, site=toda la sede; blocked=sin alternativa de trabajo, workaround=con alternativa, none=sin interrupción. Para las demás acciones, deja servicio, alcance e impacto en null. El sistema decide la prioridad, escribe los cambios y confirma el resultado.",
+    "context": "yaml",
+    "review": "\nRevisa la propuesta de otro agente tras la corrección del usuario. Comprueba el último\ndato vigente. Devuelve la decisión completa, corrigiéndola si hace falta.\n",
+    "validation": [
+      {
+        "segment": "identity",
+        "turns": [
+          {
+            "user": "Perdí mi clave. Necesito iniciar una recuperación.",
+            "session": {
+              "verified": false
+            },
+            "expected": {
+              "action": "recover",
+              "code": "verify"
+            }
+          },
+          {
+            "user": "Identidad verificada. Pide la recuperación por el canal registrado.",
+            "session": {
+              "recovery_channel": true
+            },
+            "expected": {
+              "action": "recover",
+              "code": "recovery",
+              "recovery": true
+            }
+          },
+          {
+            "user": "Ahora solicita la activación de mi cuenta.",
+            "session": {
+              "activation": "request"
+            },
+            "expected": {
+              "action": "activate",
+              "code": "pending",
+              "recovery": true,
+              "account": "pending"
+            }
+          }
+        ]
+      },
+      {
+        "segment": "missing",
+        "turns": [
+          {
+            "user": "No funciona el correo y no tengo otra forma de trabajar. Quiero reportarlo.",
+            "expected": {
+              "action": "ask_scope",
+              "code": "ask_scope"
+            }
+          },
+          {
+            "user": "Solo me pasa a mí. Abre la solicitud.",
+            "expected": {
+              "action": "create",
+              "code": "created",
+              "ticket": [
+                "T-017",
+                "email",
+                "individual",
+                "blocked",
+                "medium",
+                "email",
+                1
+              ]
+            }
+          },
+          {
+            "user": "¿Puedes consultar el estado del ticket de correo?",
+            "expected": {
+              "action": "read",
+              "code": "read",
+              "ticket": [
+                "T-017",
+                "email",
+                "individual",
+                "blocked",
+                "medium",
+                "email",
+                1
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "segment": "correction",
+        "turns": [
+          {
+            "user": "Falló la VPN. Solo me pasa a mí, no tengo otra forma de trabajar. Regístralo.",
+            "expected": {
+              "action": "create",
+              "code": "created",
+              "ticket": [
+                "T-017",
+                "vpn",
+                "individual",
+                "blocked",
+                "medium",
+                "vpn",
+                1
+              ]
+            }
+          },
+          {
+            "user": "Se confirmó que es toda la sede. Nadie puede trabajar. Escala el ticket.",
+            "expected": {
+              "action": "escalate",
+              "code": "escalated",
+              "ticket": [
+                "T-017",
+                "vpn",
+                "site",
+                "blocked",
+                "critical",
+                "major_incidents",
+                2
+              ]
+            }
+          },
+          {
+            "user": "Actualiza la incidencia de VPN. Seguimos bloqueados en la sede.",
+            "expected": {
+              "action": "update",
+              "code": "unchanged",
+              "ticket": [
+                "T-017",
+                "vpn",
+                "site",
+                "blocked",
+                "critical",
+                "major_incidents",
+                2
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "segment": "duplicate",
+        "turns": [
+          {
+            "user": "Mi equipo se quedó sin correo. No podemos seguir trabajando. Abre un ticket.",
+            "expected": {
+              "action": "create",
+              "code": "created",
+              "ticket": [
+                "T-017",
+                "email",
+                "team",
+                "blocked",
+                "high",
+                "email",
+                1
+              ]
+            }
+          },
+          {
+            "user": "Registra otra vez el incidente de correo del equipo.",
+            "expected": {
+              "action": "create",
+              "code": "duplicate",
+              "ticket": [
+                "T-017",
+                "email",
+                "team",
+                "blocked",
+                "high",
+                "email",
+                1
+              ]
+            }
+          },
+          {
+            "user": "Ya trabajamos por otra vía. Actualiza la solicitud de correo.",
+            "expected": {
+              "action": "update",
+              "code": "updated",
+              "ticket": [
+                "T-017",
+                "email",
+                "team",
+                "workaround",
+                "medium",
+                "email",
+                2
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "calls": 15,
+      "seconds": 240,
+      "cost_usd": 0.03,
+      "output": 2048,
+      "repeats": 1
+    },
+    "design": "share_solver_within_turn_only_if_exact_request_matches",
+    "effort": "low",
+    "rates_per_million": [
+      0.1,
+      0.5
+    ],
+    "hashes": {
+      "research/cases/case-0004-technical-support/utils/inventory.py": "83201b3eb60317e96e5ef690d83f7225b10557d73cd38c233756e94617eb2daf",
+      "research/cases/case-0004-technical-support/utils/domains.py": "6f6ea0cf9e004b751efa02f519fb5ca5ef768d23968c857da61803b7447eee0a",
+      "research/cases/case-0004-technical-support/protocol.yaml": "dd2cf4fd1b33b8fe3484171af2d6481205349f8e943b103f3675ed3120b2090b",
+      "research/cases/case-0004-technical-support/development.yaml": "ad9ef0d0feea5d4e0ba5b57a555cd298db978a9a11500b041d67e3053bcc0a4f",
+      "research/cases/case-0003-debt-negotiation/results/20261211T181927Z-h1-8b-thinking/protocol.json": "1ef60e6801102c504712ace7c76a4be76ec84b975bad56b4b11c321c0dd4bc0e",
+      "research/cases/case-0003-debt-negotiation/results/20261211T181927Z-h1-8b-thinking/manifest.json": "4fe3f2839e4f36ddf9e939680dbcb7920b93fe89c68e7abe0a9c0efb731a678b",
+      "research/cases/case-0003-debt-negotiation/utils/task.py": "605a091e2636a8a3bbd34d35e33148f71a4904f64f084dca193c2c5dc8b98e1c",
+      "research/cases/case-0003-debt-negotiation/utils/models.py": "e9558dece30523a32c4e37decad3cf9671dcefc25946f744b3972897e50c82d0",
+      "research/cases/case-0003-debt-negotiation/utils/h1_incremental_memory.py": "5d92a4fc9872a68b8261e5d1e9e2e3eeb1b44d451b791c78e722e40d037d0fd2",
+      "research/cases/case-0003-debt-negotiation/utils/h1_memory_guard.py": "fc19a18a2a975449b65ac237b43c15bd453854ecb5eca6a466962ccb050e7663",
+      "research/cases/case-0003-debt-negotiation/utils/h1_offer_send.py": "7344c79cd92a2084a0edb3f9773dd789eb879c1eb4fcaaacba237d802083ca95",
+      "research/cases/case-0003-debt-negotiation/utils/h1_memory_study.py": "ac27901ab04831fe5740fe20b571c0bb0e86cb6ea2e6315b75151fe036a9e616",
+      "research/cases/case-0003-debt-negotiation/utils/h1_conversation_study.py": "e235922bf01bb8b1a42cdcfdddf7ee37e3f9225d5f8a8f37b853166dde23e5c1",
+      "research/cases/case-0003-debt-negotiation/utils/h1_model_comparison.py": "433050feeee45ccaeb24f0c9ddf8f3f4cff099c8b90cd2365a0bdaecf5be0720",
+      "research/cases/case-0004-technical-support/utils/catalog_run.py": "380fc35b0b24e03e8ea76f3c6eb747612b90510db85f155eac8afef61cc7409b",
+      "research/cases/case-0004-technical-support/catalog/scenarios.yaml": "f708c579bcf54d254ec5a383ae072d04950c5bb011eb840a639e2504a0c3f10c",
+      "research/cases/case-0004-technical-support/utils/service_catalog.py": "e5853d9dad57fa17a64def6ad1b696f2ace25a81c07a16032db381a343df8c69",
+      "research/cases/case-0004-technical-support/utils/catalog_examples.py": "0ea2da9c6cb65ae85aa47aab19187bae9094cb17d4b27b00b978aef97a009e5a",
+      "research/cases/case-0004-technical-support/utils/verify_inventory.py": "d360f0852ee14654bebcfc1649db2c923a5b665770b80a57e3c44d1973c0239b",
+      "research/cases/case-0004-technical-support/utils/profiles.py": "8e78f84416f4b13418992fb9621351b054363784f10d44eb02652ef4a2c6ef2b",
+      "research/cases/case-0004-technical-support/utils/profiles.md": "439538b23c9f9642d7b45e6a7758f865d023bf67cf9ce20a380feb6e0e630043",
+      "research/cases/case-0004-technical-support/utils/review_ablation.py": "56ea5ce72469a681a9194fc7eacafb37fafc831aedf65ad114ba826e525b52a4",
+      "research/cases/case-0004-technical-support/utils/prompt_trial.py": "7bcefb87fb4199c76829141a1b6be97d53a9b58b5e7fc6a13b75bd09a9eb5e50",
+      "research/cases/case-0004-technical-support/catalog/prompt-trial/manifest.json": "96aa1c29bb6f9f0f9dea50155b8978dc8e539e3a1637b516f39cc5da8cdbf6f7"
+    }
+  },
+  "base_commit": "749ae37f37c0cc435a74c174bfde3936f96bca53",
+  "started": "2026-12-19T02:57:25.618689+00:00"
+}
