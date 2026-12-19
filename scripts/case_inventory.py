@@ -45,11 +45,60 @@ def table(columns, rows):
     display(HTML(f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'))
 
 
-def text_block(title, content):
+def block_html(title, content):
     if not isinstance(content, str):
         content = json.dumps(content, ensure_ascii=False, indent=2)
-    display(HTML(f'<details><summary>{escape(title)}</summary>'
-                 f'<pre style="white-space:pre-wrap">{escape(content)}</pre></details>'))
+    return (f'<details style="margin:10px 0"><summary><b>{escape(title)}</b></summary>'
+            f'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">{escape(content)}</pre></details>')
+
+
+def text_block(title, content):
+    display(HTML(block_html(title, content)))
+
+
+def inspect_turn(row, calls, profile, scenario):
+    """One ordered trace per turn. Keep original requests available and outcomes visible."""
+    roles = {"solver": "Propuesta directa", "router": "Clasificador", "reviewer": "Revisión",
+             "incident": "Especialista en incidentes", "identity": "Especialista en identidad",
+             "site": "Especialista en fallas de sede", "individual": "Especialista en fallas individuales",
+             "offer": "Especialista en ofertas", "agreement": "Especialista en acuerdos"}
+    flows = {"P1": "Directo", "P2": "Revisión", "P3": "Derivación", "rules": "Control"}
+    title = f'{label(row)} · Turno {row["turn"]} · {flows[row["pattern"]]}'
+    parts = [f'<h3>{escape(title)}</h3>', f'<p>{escape(profile)} · {escape(scenario)}</p>',
+             f'<blockquote>{escape(row["user"])}</blockquote>']
+    count = len(row["calls"])
+    for index, number in enumerate(row["calls"], 1):
+        call = calls[number]
+        role = call["role"]
+        heading = f'{index} de {count} · {roles.get(role, role)}'
+        parts += [f'<hr><h4>{escape(heading)}</h4>',
+                  f'<p>Llamada {number} del registro · {call["input_tokens"]} tokens de entrada'
+                  f' · {call["output_tokens"]} de salida</p>']
+        for message in call["messages"]:
+            if message["role"] == "system":
+                parts.append(block_html("Instrucciones del sistema y esquema JSON", message["content"]))
+            else:
+                payload = json.loads(message["content"])
+                size = len(payload.get("history", []))
+                suffix = f"{size} mensajes" if size != 1 else "1 mensaje"
+                if "memoria_yaml" in payload:
+                    suffix += " y ficha YAML"
+                parts.append(block_html("Datos enviados por Python · " + suffix, payload))
+        parts.append('<p><b>Salida original del modelo</b></p>'
+                     f'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">{escape(call["raw_output"])}</pre>')
+    parts += ['<hr><h4>Resultado del turno</h4>']
+    if row["block"]:
+        parts.append(f'<p>Control de Python · <code>{escape(row["block"])}</code></p>')
+    parts.append(f'<p><b>Respuesta al usuario</b></p><blockquote>{escape(row["response"])}</blockquote>')
+    if row.get("session"):
+        parts.append(block_html("Sesión y permisos", row["session"]))
+    if row.get("operation"):
+        parts.append(block_html("Operación enviada al catálogo", row["operation"]))
+    if row.get("card_request"):
+        parts.append(block_html("JSON de la tarjeta simulada", row["card_request"]))
+    parts.append(block_html("Estado al cierre del turno", row["after"]))
+    parts.append('<p><b>Acierto</b> · ' + ("Sí" if row["hit"] else "No") + '</p>')
+    display(HTML("".join(parts)))
 
 
 class Inventory:
@@ -160,27 +209,14 @@ class Inventory:
 
     def conversation(self, pattern, context, segment):
         rows = self.rows(pattern, context, segment)
-        display(HTML(f"<b>{label(rows[0])} · {self.segments[segment]}</b>"))
+        display(HTML(f"<h4>{label(rows[0])} · {self.segments[segment]}</h4>"))
         table(["Turno", "Usuario", "Propuesta", "Control", "Respuesta al usuario", "Acierto"],
               [(r["turn"], r["user"], json.dumps(r["proposal"], ensure_ascii=False),
                 r["block"] or "Sin bloqueo", r["response"], "Sí" if r["hit"] else "No") for r in rows])
         return rows
 
     def inspect(self, row):
-        for number in row["calls"]:
-            call = self.calls[number]
-            print("Llamada", number, "·", call["role"], "·", call["input_tokens"],
-                  "tokens de entrada y", call["output_tokens"], "de salida")
-            for message in call["messages"]:
-                if message["role"] == "user":
-                    text_block("Datos enviados por Python", json.loads(message["content"]))
-                else:
-                    text_block("Instrucciones del sistema", message["content"])
-            text_block("Salida original", call["raw_output"])
-        if not row["calls"]:
-            print("Reglas locales sin llamadas al modelo.")
-        text_block("Estado posterior", row["after"])
-        print(row["response"])
+        inspect_turn(row, self.calls, "Qwen3 8B sin razonamiento · Temperatura 0", self.segments[row["segment"]])
 
     def reviews(self):
         body = []

@@ -35,6 +35,9 @@ def read(name, root=p.RESULTS):
     folder = Path(root) / name
     report = (p.verify if name in p.LOCAL else profile_api.verify)(folder)
     calls = calls_in(folder)
+    if name in p.CAPS:
+        # API logs have no node labels. Derive each label from the verified control flow.
+        list(p.grid(profile_api.Replay(name, calls)))
     threshold = max(10, report["summary"][0]["hits"])
     metrics = []
     for pair, score in zip(PAIRS, report["summary"][:-1], strict=True):

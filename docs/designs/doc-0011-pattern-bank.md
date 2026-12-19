@@ -2,7 +2,7 @@
 id: doc-0011
 title: "Banco de patrones y prueba de transferencia"
 status: in-review
-revision: 3
+revision: 4
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -14,7 +14,7 @@ language: es
 
 [Decisión de caso](../academic/doc-0010-case-options.md) · [Matriz vigente](../academic/README.md#matriz-de-consistencia) · [Evidencia de cobranzas](../evolucion.md)
 
-**Avance.** Se ejecutó el [inventario de desarrollo](../README.md#comparación-por-caso) y se conectó el [catálogo de soporte](../soporte-ti.md). Las trazas de ambos casos ya se revisaron. La selección automática y la prueba de transferencia requieren ejemplos nuevos.
+**Avance.** Se ejecutó el [inventario de desarrollo](../README.md#comparación-por-caso) y se conectó el [catálogo de soporte](../soporte-ti.md). Se repitieron las seis configuraciones de soporte con siete perfiles. En un [ensayo con Luna](../soporte-ti.md#construcción-del-flujo), una llamada propuso cambiar a la vez el texto y la combinación del banco. La comparación B1/B2 y la transferencia entre dominios requieren ejemplos nuevos.
 
 ## 1. Qué se transfiere
 
