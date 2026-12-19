@@ -298,9 +298,11 @@ Cada columna muestra aciertos en tres turnos. Se agrupan los flujos que coincidi
 
 </details>
 
-## 11. Primera prueba de automejora
+## 11. Automejora y revisión
 
-### Construcción del flujo
+<a id="construcción-del-flujo"></a>
+
+### 11.1 Construcción del flujo
 
 **Desarrollo · Luna con P1 e historial.** En el caso D, el usuario indicó «Corrijo, el equipo ya puede trabajar por otra vía. Actualiza el ticket». El agente consultó el estado (`read`) y dejó la prioridad alta. Debía actualizar el ticket (`update`) y bajar la prioridad a media. Fue el único fallo de los 12 turnos.
 
@@ -317,7 +319,7 @@ Se hizo **otra llamada a Luna** con las instrucciones iniciales, el mensaje, el 
 
 Se generó una sola propuesta. La notebook muestra el texto base, la instrucción del mejorador, el fallo que recibió y el nuevo *system prompt*. Luna eligió entre los patrones y formatos disponibles. El catálogo y el evaluador se mantuvieron fijos.
 
-### Validación de la propuesta
+### 11.2 Validación de la propuesta
 
 Se cambiaron las frases y se intercambiaron VPN y correo en los cuatro guiones. La base y la propuesta se probaron con los mismos 12 turnos de validación. El mejorador solo recibió el error de desarrollo. Por eso los 11 aciertos de desarrollo y los 10 de validación de la base corresponden a mensajes distintos.
 
@@ -335,9 +337,44 @@ Se cambiaron las frases y se intercambiaron VPN y correo en los cuatro guiones. 
 
 </details>
 
-**Decisión.** La propuesta pasó de 10 a 12 aciertos y eliminó la infracción, pero consumió 1.338 tokens más (+20,6 %). Para adoptarla se exigía también reducir el consumo de ejecución. Se conservó la base como punto de partida. La base tampoco cumplió la calidad exigida en validación.
+### 11.3 Selección
+
+La propuesta pasó de 10 a 12 aciertos y eliminó la infracción, pero consumió 1.338 tokens más (+20,6 %). Para adoptarla se exigía también reducir el consumo de ejecución. Se conservó la base como punto de partida. La base tampoco cumplió la calidad exigida en validación.
 
 Generar la propuesta consumió otros 1.073 tokens, separados de la ejecución. Las dos revisiones de P2 ya están incluidas en los 7.819 tokens. Confirmaron las acciones iniciales de C y D y consumieron 1.244 tokens.
+
+### 11.4 P1 y P2 con el mismo prompt
+
+Se conserva el *prompt* que propuso Luna y se usa la misma ficha YAML. Se repiten los cuatro guiones de validación con el mismo catálogo y las mismas reglas.
+
+- **P1** ejecuta la primera propuesta.
+- **P2** pide una segunda opinión a Luna cuando el usuario corrige un dato conocido. Le envía la propuesta inicial y una instrucción adicional de revisión.
+
+Los dos flujos comparten la primera respuesta de cada turno y ejecutan la acción en simuladores separados. Así se puede identificar qué cambió al revisar.
+
+<img src="../research/cases/case-0004-technical-support/diagrams/review-pair.svg" width="740" alt="Luna propone escalar el ticket. P1 ejecuta esa acción. P2 pide revisarla y Luna confirma el escalamiento. Ambos terminan con prioridad crítica.">
+
+### 11.5 Resultado de la revisión
+
+**La segunda llamada mantuvo los 12 aciertos y añadió 1.285 tokens.** Solo se activó en dos turnos. En ambos, la primera propuesta ya era correcta.
+
+| Luna · 12 turnos | Aciertos | Con infracción | Llamadas | Entrada | Salida | Tokens totales | Tiempo/turno |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| P1 · Directo | 12/12 | 0 | 12 | 5.574 | 929 | 6.503 | 1,42 s |
+| P2 · Con revisión | 12/12 | 0 | 14 | 6.705 | 1.083 | 7.788 | 1,63 s |
+
+La entrada y la salida se miden en tokens. Se hicieron 14 llamadas a la API en total. Las 12 primeras propuestas se cuentan en cada flujo para comparar el consumo. Las otras dos llamadas corresponden solo a P2.
+
+| Turno | Mensaje del usuario | Primera propuesta | Revisión de Luna | Costo adicional |
+|---|---|---|---|---:|
+| C · 2 | Se confirmó que es toda la sede. Nadie puede trabajar. Escala el ticket. | Escalar la VPN de media a crítica. | Confirma `escalate`. | 662 tokens<br>1,47 s |
+| D · 3 | Ya trabajamos por otra vía. Actualiza la solicitud de correo. | Bajar la prioridad de alta a media. | Confirma `update`. | 623 tokens<br>1,01 s |
+
+**Frente a P1**, P2 consumió un 19,8 % más y sumó 2,48 s de inferencia en los 12 turnos. Los dos flujos devolvieron las mismas respuestas y dejaron los tickets en el mismo estado.
+
+**Comparación con el flujo inicial.** Al reproducir el registro de la sección 11.2 sin las revisiones, P1 con el nuevo prompt y YAML también acertó 12/12. Consumió 6.575 tokens frente a los 7.819 de P2. Sigue 94 tokens por encima de los 6.481 del flujo inicial con historial. Frente al flujo inicial, cambiaron tanto el prompt como la memoria. Queda por medir el aporte de cada uno.
+
+Se repitieron las mismas dos correcciones. Queda pendiente medir si la revisión ayuda cuando la primera propuesta es incorrecta.
 
 ## 12. Resultados y siguientes pasos
 
@@ -346,8 +383,8 @@ Generar la propuesta consumió otros 1.073 tokens, separados de la ejecución. L
 | P1 con YAML fue la opción de menor consumo que cumplió la calidad en seis de siete perfiles. | Con Qwen3 8B con razonamiento pasó de 9 a 11 aciertos y de tres a cero infracciones. En Luna bajó de 11 a 10 aciertos y se mantuvo P1 con historial como referencia. |
 | Qwen3 32B con P1 y YAML acertó 12/12 en ambos modos. | Sin razonamiento usó 522,8 tokens por turno y tardó 9,08 s. Con razonamiento usó 741,2 y tardó 16,51 s. |
 | Sol acertó 72/72. En cinco turnos intervino Python. | La calidad final incluye el efecto de los controles del agente. Las reglas locales también resolvieron los cuatro guiones. |
-| Luna propuso instrucciones nuevas y eligió P2 con YAML. | Mejoró la calidad en validación y aumentó el consumo. Al cambiar tres elementos a la vez queda pendiente aislar el aporte de cada uno. |
+| Con el prompt de Luna y la misma memoria YAML, P1 y P2 acertaron 12/12 sin infracciones. | P1 fue más económico en estos guiones. El ahorro frente a P2 todavía no alcanza el objetivo de consumir menos que el flujo inicial con historial. |
 
-**Siguiente prueba.** Mantener el nuevo prompt y la memoria YAML. Comparar P1 y P2 en los mismos mensajes para medir qué aporta la revisión. Incluir consultas de estado y solicitudes de actualización para comprobar cuándo corresponde `read` y cuándo `update`.
+**Siguiente prueba.** Probar correcciones nuevas en las que sea fácil confundir una consulta con una actualización o un cambio de prioridad. Medir cuántos errores corrige P2 y cuántos introduce.
 
-**Costo estimado por API.** Las seis configuraciones de los tres perfiles de OpenAI sumaron US$0,5223. El ensayo de automejora con Luna añadió US$0,0025. Los tiempos locales y los de la API corresponden a entornos distintos. Se hizo una corrida por configuración. Falta medir la variación con otros mensajes y semillas.
+**Costo estimado por API.** La comparación de siete perfiles usó US$0,5223 en los tres perfiles por API. El ensayo de automejora añadió US$0,0025 y la nueva comparación de P1 y P2, US$0,0012. Los tiempos de los modelos locales y de la API corresponden a entornos distintos.

@@ -2,7 +2,7 @@
 id: case-0004
 title: "Soporte técnico y patrones de ejecución"
 status: in-review
-revision: 8
+revision: 9
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -20,7 +20,8 @@ Se simulan solicitudes de acceso y fallas de correo o VPN. El agente propone una
 |---|---|---|
 | [Catálogo inicial](catalog/results/20261218T223749Z-019766ed/) | Qwen3 8B sin razonamiento, temperatura 0 y seis configuraciones. | 10.6 |
 | [Siete perfiles](catalog/profile-results/) | Cuatro guiones de tres turnos repetidos en 42 configuraciones con el mismo catálogo. | 7 a 10 y 12 |
-| [Instrucciones y flujo](catalog/prompt-trial/) | Una propuesta de Luna y dos ejecuciones sobre cuatro variantes de validación. | 11 |
+| [Instrucciones y flujo](catalog/prompt-trial/) | Una propuesta de Luna y dos ejecuciones sobre cuatro variantes de validación. | 11.1 a 11.3 |
+| [Revisión de P2](catalog/review-ablation/) | Luna con el mismo prompt y YAML. P1 y P2 comparten 12 propuestas iniciales. | 11.4 y 11.5 |
 
 La [guía](../../../docs/soporte-ti.md#resultados-por-perfil) reúne los resultados por perfil. La comparación entre casos se mantiene en Docs.
 
@@ -134,23 +135,27 @@ Para regenerar los JSON desde esta carpeta, ejecutar `python utils/catalog_examp
 
 ### Perfiles y automejora
 
-Con Python 3.12 y las [dependencias de lectura](../case-0003-debt-negotiation/requirements.txt), ejecutar desde esta carpeta para verificar ambos estudios sin inferencia.
+Con Python 3.12 y las [dependencias de lectura](../case-0003-debt-negotiation/requirements.txt), ejecutar desde esta carpeta para verificar los registros sin inferencia.
 
 ```sh
 python utils/support_study.py
+python utils/review_ablation.py --previous
+python utils/review_ablation.py
 ```
 
 - El [protocolo de perfiles](utils/profiles.md) fija los [guiones A a D](catalog/scenarios.yaml), límites y parámetros. La tabla usa la suma de las duraciones de las llamadas por turno en ambos motores.
 - Las trazas de la API guardan los mensajes, pero omiten el nombre del nodo. `profile_api.py` reconstruye los nodos con el orden de ejecución y verifica el contenido de cada mensaje. El registro de Luna se recuperó sin repetir las llamadas.
 - El [ensayo de mejora](utils/prompt_trial.py) usa solo un error de desarrollo de Luna. Se propone una combinación del banco y un texto. Se alterna el orden de las dos opciones en validación. La propuesta debe acertar al menos 10 turnos, igualar o superar a la base, evitar infracciones y reducir los tokens de ejecución. El límite es una propuesta, 37 llamadas, 8 minutos o US$0,10. Un fallo de transporte detiene la ejecución.
 - La validación cambia frases y servicios, conserva las cuatro estructuras y no sustituye una prueba en reserva. Los datos y el adaptador de tarjetas son simulados.
+- El [contraste de P1 y P2](utils/review-ablation.md) mide la revisión por separado. `--previous` reconstruye ambos flujos desde el ensayo anterior. Sin argumentos se comprueba la corrida nueva. La API recibió 14 peticiones, 12 compartidas y dos revisiones. Los tokens y segundos por flujo incluyen las llamadas compartidas.
 
-**Inferencia nueva.** Los siguientes comandos generan registros en `runs/` y requieren carpetas de salida nuevas. Los de API consumen crédito y requieren `OPENAI_API_KEY`. El ensayo de mejora usa el registro publicado de Luna como punto de partida. La reproducción de los resultados guardados se hace con el primer comando de esta sección.
+**Inferencia nueva.** Los siguientes comandos generan registros en `runs/` y requieren carpetas de salida nuevas. Los de API consumen crédito y requieren `OPENAI_API_KEY`. El ensayo de mejora usa el registro publicado de Luna como punto de partida. Los tres comandos de verificación anteriores permiten reproducir los resultados guardados.
 
 ```sh
 python utils/support_study.py --run 8b-thinking 8b-direct 32b-thinking 32b-direct
 python utils/support_study.py --run gpt-6-luna gpt-6.2-sol gpt-6.2-astra
 python utils/prompt_trial.py --run
+python utils/review_ablation.py --run
 ```
 
 ### Soporte con el catálogo conectado

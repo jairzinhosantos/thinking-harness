@@ -59,6 +59,8 @@ P1 propone la acción, P2 la revisa cuando se corrige un dato y P3 pregunta o de
 
 **Automejora con Luna.** En otra prueba, Luna reescribió las instrucciones y propuso P2 con YAML. En 12 turnos nuevos pasó de 10 a 12 aciertos y eliminó la infracción. El consumo subió un 20,6 %. La propuesta quedó fuera por consumo y la base quedó por debajo del requisito de calidad.
 
+**[Revisión de P2 en soporte](soporte-ti.md#114-p1-y-p2-con-el-mismo-prompt).** Con las instrucciones de Luna y la misma memoria YAML, P1 y P2 acertaron 12/12 sin infracciones. P2 revisó dos acciones y confirmó ambas. En la nueva corrida usó 7.788 tokens frente a los 6.503 de P1 (+19,8 %).
+
 <details>
 <summary>Prueba anterior · Seis configuraciones en ambos casos con Qwen3 8B</summary>
 
