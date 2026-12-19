@@ -2,14 +2,14 @@
 id: doc-0008
 title: "Variables y análisis de componentes del harness"
 status: in-review
-revision: 6
+revision: 7
 created: 2026-10-30
-updated: 2026-12-04
+updated: 2026-12-18
 ---
 
 # Variables y análisis de componentes del harness
 
-Detalle del [siguiente sprint y su matriz](../README.md#matriz-de-consistencia), aplicado al [caso de negociación sintética](https://github.com/jairzinhosantos/thinking-harness/blob/develop/research/cases/case-0003-debt-negotiation/README.md).
+Detalle del [siguiente sprint y su matriz](README.md#matriz-de-consistencia), aplicado al [caso de negociación sintética](https://github.com/jairzinhosantos/thinking-harness/blob/develop/research/cases/case-0003-debt-negotiation/README.md).
 Se preparan las comparaciones entre componentes. El [Test 1](https://github.com/jairzinhosantos/thinking-harness/blob/develop/research/cases/case-0003-debt-negotiation/notebooks/harness-smoke-test.ipynb) ya ejecuta el bucle sobre prompts, pero no mide todavía el aporte de cada componente.
 
 ## Qué significa importancia en este caso
@@ -81,7 +81,7 @@ Se priorizará un régimen para la ablación según factibilidad, antes de abrir
 
 ## Indicadores
 
-`q` mide respuestas con acción, deuda, pagos y cuota correctos, sin infracciones; `v`, respuestas con alguna infracción. Las [definiciones y reglas del caso](README.md#qué-se-considera-un-resultado-correcto) precisan formato, plan, capacidad, rechazo y consentimiento. No son complementos.
+`q` mide respuestas con acción, deuda, pagos y cuota correctos, sin infracciones; `v`, respuestas con alguna infracción. Las [definiciones y reglas del caso](README.md#símbolos-y-calidad) precisan formato, plan, capacidad, rechazo y consentimiento. No son complementos.
 
 Para `m` pares de búsquedas independientes, el aporte estimado de permitir el grupo `g` será:
 
@@ -111,7 +111,7 @@ un umbral provisional no autoriza cambiar la prueba ni descartar búsquedas fall
 
 ## Correspondencia con el plan de tesis
 
-La [matriz de consistencia](../README.md#matriz-de-consistencia) reúne objetivos, hipótesis, variables y criterios.
+La [matriz de consistencia](README.md#matriz-de-consistencia) reúne objetivos, hipótesis, variables y criterios.
 
 - **OE1 / HE1:** configuración con al menos 80% de decisiones correctas en test y ninguna infracción observada, sin edición humana durante
   el ciclo; en B2, actualización de instrucciones utilizada en una propuesta posterior.

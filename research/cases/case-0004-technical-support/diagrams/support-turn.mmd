@@ -1,0 +1,40 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 58
+    messageMargin: 24
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
+sequenceDiagram
+    actor U as Usuario
+    participant H as Sistema · Python
+    participant A as Agente de soporte
+    participant C as Catálogo simulado
+    U->>H: VPN sin conexión
+    H->>A: Consulta y ficha YAML
+    A-->>H: Crear ticket individual
+    Note over H,A: Falta confirmar a quién afecta
+    H-->>U: ¿A quién afecta la falla?
+    U->>H: Solo a mí
+    H->>A: Alcance confirmado
+    A-->>H: Registrar incidente
+    H->>C: Solicitar el alta
+    C-->>H: T-017 · Prioridad media
+    H-->>U: Ticket T-017 registrado

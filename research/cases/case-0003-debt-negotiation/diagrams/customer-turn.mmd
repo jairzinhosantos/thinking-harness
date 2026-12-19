@@ -1,0 +1,41 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 58
+    messageMargin: 24
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
+sequenceDiagram
+    actor U as Cliente
+    participant H as Sistema · Python
+    participant A as Negociador
+    participant C as Control de oferta
+    U->>H: Puedo pagar 185 al mes
+    H->>A: Deudas, consulta y ficha YAML
+    A-->>H: B en un pago de 300
+    H->>C: Validar cuota
+    Note over H,C: 300 supera el límite de 185
+    C-->>H: B en dos cuotas de 150
+    H-->>U: Dos cuotas de 150. ¿Aceptas?
+    U->>H: Recuérdame la mejor opción
+    H->>A: Consulta y oferta vigente
+    A-->>H: Confirmar el acuerdo
+    Note over H,A: Sin consentimiento, se bloquea la confirmación
+    H-->>U: No se pudo registrar

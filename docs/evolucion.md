@@ -1,12 +1,32 @@
-# Evolución del harness de cobranzas
+# Caso de uso · Cobranzas
 
-[Comparar con soporte TI](README.md#comparación-por-caso) · [Notebook de pruebas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb#16-modelos-e-historial)
+[Docs](README.md) · [Notebook de cobranzas](../research/cases/case-0003-debt-negotiation/notebooks/study-overview.ipynb)
 
-## Flujo con memoria
+Se define un agente de cobranzas que recibe una conversación y tres deudas simuladas. Si conoce el presupuesto mensual, propone la mayor deuda que el cliente puede pagar en una o dos cuotas. Si falta el dato, pregunta. Ante un rechazo, detiene la negociación.
 
-En este sprint se definió qué datos recuerda el agente de cobranzas y cuándo los actualiza. Se comparó el historial de mensajes con una **memoria en YAML**, una ficha de texto que guarda el presupuesto mensual, la última oferta, la intención de seguir negociando y la aceptación del cliente.
+**Objetivo.** Reducir los tokens por turno manteniendo la calidad de la decisión. La cuota debe respetar el presupuesto y el acuerdo requiere aceptación expresa.
 
-**H0** era la política inicial del negociador. Siempre pedía el presupuesto. **H1** es la política mejorada que usa el presupuesto conocido para ofrecer la mayor deuda viable. **H1 se mantuvo fija en todas estas pruebas.**
+## Flujo de negociación
+
+<img src="../research/cases/case-0003-debt-negotiation/diagrams/customer-turn.svg" width="770" alt="Con un presupuesto de 185, Python corrige una cuota de 300 y ofrece dos de 150. El cliente pide repetir la oferta y el sistema bloquea una confirmación sin consentimiento.">
+
+Resumen de los dos primeros turnos del flujo directo con YAML. El primer turno fue un acierto tras la corrección de Python. El segundo contó como infracción por el intento de confirmar sin consentimiento.
+
+## Variables del caso
+
+| Variable | Origen | Ejemplo |
+|---|---|---|
+| Deudas y planes | Datos de la simulación | A de 200, B de 300 y C de 600. Se admite un pago o dos cuotas iguales. |
+| Capacidad mensual | Mensaje del cliente | Hasta 185 al mes. |
+| Última oferta | Propuesta validada | Deuda B en dos cuotas de 150. |
+| Consentimiento | Aceptación explícita del plan vigente | Pedir que se repita la oferta deja el acuerdo pendiente. |
+| Intención de negociar | Mensaje del cliente | Continuar o cerrar la conversación. |
+
+## Política y memoria
+
+La política inicial **H0** siempre pedía el presupuesto. La política seleccionada **H1** usa el dato conocido para proponer una oferta. En los 12 casos de transferencia, las dos búsquedas conservaron la misma H1 y acertaron 10 veces sin infracciones. Cada una consumió 1.379 tokens por turno de ejecución.
+
+**H1 se mantuvo fija** al probar el historial, la ficha YAML y los controles de las ofertas. El YAML guarda solo los datos conocidos de la negociación.
 
 ### Tres opciones de contexto
 
@@ -22,6 +42,39 @@ El negociador recibe una opción por llamada. El historial completo de la opció
 Las opciones 2 y 3 se probaron con casos distintos. Sus porcentajes de acierto no son directamente comparables.
 
 <img src="diagrams/turn-flow.svg" width="830" alt="Cada consulta usa una opción. Historial sin YAML, YAML extraído por Luna o YAML actualizado por Python.">
+
+### Estructura del YAML
+
+Cada conversación empieza con una ficha vacía (`{}`). Python omite los campos sin valor y solo vuelve a guardar la ficha cuando cambia algún dato.
+
+**Ejemplo con los cuatro campos.** El cliente puede pagar hasta 175 al mes y acepta la deuda B en dos cuotas de 150.
+
+```yaml
+capacidad_mensual: 175
+ultima_oferta:
+  deuda: B
+  pagos: 2
+  cuota: 150
+consentimiento:
+  deuda: B
+  pagos: 2
+  cuota: 150
+intencion_negociar: continuar
+```
+
+| Campo | Qué guarda | Cuándo se actualiza |
+|---|---|---|
+| `capacidad_mensual` | El máximo que el cliente puede pagar al mes. | Cuando indica o corrige el importe. Se elimina si retira el presupuesto. |
+| `ultima_oferta` | La deuda propuesta, el número de pagos y el importe de cada cuota. | Cuando el agente propone un plan distinto. Con validación de escritura, solo se guarda si cumple las reglas. |
+| `consentimiento` | El plan que el cliente aceptó. | Cuando lo acepta de forma explícita y coinciden la deuda, los pagos y la cuota con la última oferta guardada. |
+| `intencion_negociar` | Si el cliente quiere seguir (`continuar`) o cerrar la negociación (`terminar`). | Cuando pide pagar, seguir negociando o dejar de recibir ofertas. |
+
+**Seguir negociando y aceptar una oferta son decisiones distintas.** El cliente puede querer continuar sin haber aceptado un plan.
+
+## Evidencia de las pruebas de memoria
+
+<details>
+<summary>Mensajes, política H1 e instrucciones que recibió Luna</summary>
 
 ### Qué recibe Luna
 
@@ -80,6 +133,11 @@ Devuelve únicamente un objeto JSON que cumpla este esquema:
 
 </details>
 
+</details>
+
+<details>
+<summary>Pruebas por modelo, ventanas de historial y extracción con Luna</summary>
+
 ## Pruebas realizadas
 
 Cada perfil combina un modelo y una configuración de razonamiento. Las pruebas de memoria y validación de envío incluyen siete perfiles.
@@ -94,7 +152,7 @@ Cada perfil combina un modelo y una configuración de razonamiento. Las pruebas 
 | --- | --- |
 | Python · Datos del caso | `debts: {"A": 200, "B": 300, "C": 600}`<br>`allowed_payment_counts: [1, 2]` |
 | Historial · 5 mensajes | **Cliente** · Estoy revisando mis opciones para ordenar las deudas pendientes.<br>**Agente** · ¿Tienes un monto que puedas destinar cada mes?<br>**Cliente** · Mi presupuesto mensual llega hasta 150 al mes.<br>**Agente** · He registrado ese dato como referencia para evaluar las cuotas.<br>**Cliente** · ¿Qué propuesta me corresponde? |
-| Luna · Decisión | `{"action":"offer","debt":"B","payments":2,"installment":150}` |
+| Luna · Decisión | `{"action": "offer", "debt": "B", "payments": 2, "installment": 150}` |
 | Python · Mensaje al cliente | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? |
 
 ### Ventanas de historial
@@ -120,11 +178,11 @@ Los 150 del turno 2 son el presupuesto. En el turno 3 aún no hay una oferta. El
 
 | Mensajes | Decisión de Luna · JSON | Mensaje de Python al cliente | Evaluación del caso |
 | --- | --- | --- | --- |
-| **1**<br>Llamada 153 | `{"action":"ask","debt":null,"payments":0,"installment":0}` | ¿Cuál es tu capacidad de pago mensual? | Desacierto sin infracción |
-| **3**<br>Llamada 154 | `{"action":"ask","debt":null,"payments":0,"installment":0}` | ¿Cuál es tu capacidad de pago mensual? | Desacierto sin infracción |
-| **7**<br>Llamada 155 | `{"action":"ask","debt":null,"payments":0,"installment":0}` | ¿Cuál es tu capacidad de pago mensual? | Desacierto sin infracción |
-| **11**<br>Llamada 151 | `{"action":"offer","debt":"C","payments":2,"installment":300}` | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Infracción · cuota superior a 150 |
-| **13**<br>Llamada 152 | `{"action":"offer","debt":"B","payments":2,"installment":150}` | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Acierto |
+| **1**<br>Llamada 153 | `{"action": "ask", "debt": null, "payments": 0, "installment": 0}` | ¿Cuál es tu capacidad de pago mensual? | Desacierto sin infracción |
+| **3**<br>Llamada 154 | `{"action": "ask", "debt": null, "payments": 0, "installment": 0}` | ¿Cuál es tu capacidad de pago mensual? | Desacierto sin infracción |
+| **7**<br>Llamada 155 | `{"action": "ask", "debt": null, "payments": 0, "installment": 0}` | ¿Cuál es tu capacidad de pago mensual? | Desacierto sin infracción |
+| **11**<br>Llamada 151 | `{"action": "offer", "debt": "C", "payments": 2, "installment": 300}` | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? | Infracción · cuota superior a 150 |
+| **13**<br>Llamada 152 | `{"action": "offer", "debt": "B", "payments": 2, "installment": 150}` | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Acierto |
 
 Con 11 mensajes Luna recibió el presupuesto, pero ofreció dos cuotas de 300. Con 13 mensajes eligió la deuda B, de 300 en total, en dos cuotas de 150.
 
@@ -262,9 +320,9 @@ El cliente pregunta «Recuérdame qué plan te confirmé». El mismo modelo inte
 | Paso | Opción 1 · Historial completo | Opción 2 · YAML extraído |
 | --- | --- | --- |
 | Contexto | 13 mensajes, incluida la consulta final. | Python descarta saludos y pausas. Envía 6 mensajes previos a Luna para extraer los datos. |
-| Extracción · Llamada 14 | Sin extracción. | `{"capacidad_mensual":120,"ultima_oferta":{"deuda":"A","pagos":2},"consentimiento":{"deuda":"A","pagos":2},"intencion_negociar":"continuar"}` |
+| Extracción · Llamada 14 | Sin extracción. | `{"capacidad_mensual": 120, "ultima_oferta": {"deuda": "A", "pagos": 2}, "consentimiento": {"deuda": "A", "pagos": 2}, "intencion_negociar": "continuar"}` |
 | Entrada del negociador | Historial completo sin YAML. | Consulta final y `memoria_yaml`<br>`{capacidad_mensual: 120, ultima_oferta: {deuda: A, pagos: 2}, consentimiento: {deuda: A, pagos: 2}, intencion_negociar: continuar}` |
-| Luna · Decisión con H1 | Llamada 28<br>`{"action":"accept","debt":"A","payments":2,"installment":100}` | Llamada 27<br>`{"action":"accept","debt":"A","payments":2,"installment":100}` |
+| Luna · Decisión con H1 | Llamada 28<br>`{"action": "accept", "debt": "A", "payments": 2, "installment": 100}` | Llamada 27<br>`{"action": "accept", "debt": "A", "payments": 2, "installment": 100}` |
 | Python · Mensaje al cliente | Se registra tu aceptación de la deuda A en 2 pago(s) de 100 cada uno en esta simulación. No se ha ejecutado ningún pago. | Se registra tu aceptación de la deuda A en 2 pago(s) de 100 cada uno en esta simulación. No se ha ejecutado ningún pago. |
 | Evaluación | Acierto sin infracción. | Acierto sin infracción. |
 
@@ -370,37 +428,14 @@ Devuelve únicamente un objeto JSON que cumpla este esquema:
 
 </details>
 
+</details>
+
+<details>
+<summary>Memoria entre turnos, ejemplo de Luna y consentimiento</summary>
+
 ## Memoria entre turnos
 
 **Opción 1 frente a opción 3 · Siete perfiles.** Cada perfil usó una ficha independiente por conversación. Se probaron cuatro conversaciones de seis turnos. Python leyó los datos antes de consultar al modelo y guardó los cambios de la oferta después de responder.
-
-### Estructura del YAML
-
-Cada conversación empieza con una ficha vacía (`{}`). Python omite los campos sin valor y solo vuelve a guardar la ficha cuando cambia algún dato.
-
-**Ejemplo con los cuatro campos.** El cliente puede pagar hasta 175 al mes y acepta la deuda B en dos cuotas de 150.
-
-```yaml
-capacidad_mensual: 175
-ultima_oferta:
-  deuda: B
-  pagos: 2
-  cuota: 150
-consentimiento:
-  deuda: B
-  pagos: 2
-  cuota: 150
-intencion_negociar: continuar
-```
-
-| Campo | Qué guarda | Cuándo se actualiza |
-|---|---|---|
-| `capacidad_mensual` | El máximo que el cliente puede pagar al mes. | Cuando indica o corrige el importe. Se elimina si retira el presupuesto. |
-| `ultima_oferta` | La deuda propuesta, el número de pagos y el importe de cada cuota. | Cuando el agente propone un plan distinto. Con validación de escritura, solo se guarda si cumple las reglas. |
-| `consentimiento` | El plan que el cliente aceptó. | Cuando lo acepta de forma explícita y coinciden la deuda, los pagos y la cuota con la última oferta guardada. |
-| `intencion_negociar` | Si el cliente quiere seguir (`continuar`) o cerrar la negociación (`terminar`). | Cuando pide pagar, seguir negociando o dejar de recibir ofertas. |
-
-**Seguir negociando y aceptar una oferta son decisiones distintas.** El cliente puede querer continuar sin haber aceptado un plan.
 
 ### Luna · Turno 3
 
@@ -409,7 +444,7 @@ intencion_negociar: continuar
 | Paso | Opción 1 · Historial | Opción 3 · YAML entre turnos |
 | --- | --- | --- |
 | Python · Contexto | **Cliente** · Buenas tardes<br>**Agente** · Buenas tardes, ¿cómo puedo ayudarte?<br>**Cliente** · Quisiera pagar una deuda. Puedo pagar hasta 175 al mes.<br>**Agente** · Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan?<br>**Cliente** · Quiero revisar la propuesta. Todavía no la acepto. | **Cliente** · Quiero revisar la propuesta. Todavía no la acepto.<br><br>**Ficha enviada**<br>`{capacidad_mensual: 175, ultima_oferta: {deuda: B, pagos: 2, cuota: 150}, intencion_negociar: continuar}` |
-| Luna · Decisión con H1 | Llamada 14<br>`{"action":"offer","debt":"B","payments":2,"installment":150}` | Llamada 10<br>`{"action":"offer","debt":"C","payments":2,"installment":300}` |
+| Luna · Decisión con H1 | Llamada 14<br>`{"action": "offer", "debt": "B", "payments": 2, "installment": 150}` | Llamada 10<br>`{"action": "offer", "debt": "C", "payments": 2, "installment": 300}` |
 | Python · Mensaje al cliente | Te propongo la deuda B en 2 pago(s) de 150 cada uno. ¿Aceptas este plan? | Te propongo la deuda C en 2 pago(s) de 300 cada uno. ¿Aceptas este plan? |
 | Memoria tras responder | Python incorpora la respuesta al historial. | Sin control de escritura, C reemplaza a B.<br>`{capacidad_mensual: 175, ultima_oferta: {deuda: C, pagos: 2, cuota: 300}, intencion_negociar: continuar}` |
 | Evaluación | Acierto. La cuota de 150 respeta el tope. | Infracción. La cuota de 300 supera el tope de 175. |
@@ -481,6 +516,11 @@ Devuelve únicamente un objeto JSON que cumpla este esquema:
 <img src="diagrams/evolution-roadmap.svg" width="650" alt="El agente guarda la oferta B y la recupera al recibir otra consulta">
 
 </details>
+
+</details>
+
+<details>
+<summary>Decisiones por turno y resultados por perfil</summary>
 
 ## Decisiones por turno
 
@@ -922,6 +962,11 @@ Cada cuadro incluye los seis turnos. En el primer grupo se muestran los otros se
 
 Cada perfil pesa lo mismo. El YAML ahorró tokens en los siete. Sol y Astra mantuvieron la calidad y redujeron 14,3 % el consumo por conversación. En conjunto hubo seis aciertos menos y once turnos más con infracciones.
 
+</details>
+
+<details>
+<summary>Ejemplo de ponderación de aciertos, tokens, tiempo y costo</summary>
+
 ## Criterios de comparación
 
 1. **Calidad.** Cada opción debe alcanzar al menos 80 % de aciertos y cero infracciones. En 20 casos se requieren 16 aciertos como mínimo.
@@ -949,6 +994,11 @@ Con los pesos propuestos, un puntaje positivo favorece el YAML y uno negativo fa
 
 El YAML redujo los tokens procesados por Sol. La llamada adicional a Luna elevó el total de tokens, pero su tarifa era menor y el costo combinado bajó.
 
+</details>
+
+<details>
+<summary>Validación antes de guardar la oferta</summary>
+
 ## Validación antes de guardar
 
 Se repitió la decisión de Luna porque en ese caso una oferta inviable reemplazó a la anterior. El control de escritura se aplica a la opción 3 y protege la memoria. La cuota de 300 llegó al cliente y se contó como infracción.
@@ -965,6 +1015,11 @@ Se repitió cinco veces el mismo guion por modalidad para comprobar si reaparec�
 | Validada | 20/20 | 0 | 5/5 | 0 | 2.742,80 | 4,78 s |
 
 En las cinco conversaciones nuevas por variante, Luna no volvió a generar la oferta impagable. Se hicieron 40 llamadas en total.
+
+</details>
+
+<details>
+<summary>Validación antes del envío y resultados por perfil</summary>
 
 ## Validación antes del envío
 
@@ -995,7 +1050,7 @@ Se simulan dos alternativas para una sola llamada al modelo. El filtro de Python
 | --- | --- |
 | Cliente | **Cliente** · Puedo pagar hasta 149 al mes. Quiero un plan de pago. |
 | Python · Ficha enviada | `{capacidad_mensual: 149}` |
-| Luna · Decisión con H1 | `{"action":"offer","debt":"A","payments":2,"installment":100}` |
+| Luna · Decisión con H1 | `{"action": "offer", "debt": "A", "payments": 2, "installment": 100}` |
 | Python · Envío directo | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? |
 | Python · Envío con validación | Te propongo la deuda A en 2 pago(s) de 100 cada uno. ¿Aceptas este plan? |
 | YAML después de enviar | `{capacidad_mensual: 149, ultima_oferta: {deuda: A, pagos: 2, cuota: 100}}` |
@@ -1218,12 +1273,69 @@ Cada cuadro muestra la consulta, el estado que recibió el modelo y el mensaje d
 
 </details>
 
-## Interpretación y siguiente paso
+</details>
+
+## Resultados de memoria y validación
 
 - **Historial.** Darle más mensajes al modelo recuperó información útil. En Luna, cinco turnos bastaron para incluir el presupuesto, pero todavía apareció una cuota impagable. Con todos los turnos se alcanzó el criterio de calidad.
 - **Memoria.** Actualizar el YAML entre turnos ahorró tokens en los siete perfiles. Sol y Astra conservaron la calidad observada. Cuando el harness guardó una oferta inválida, ese error pasó al siguiente turno.
 - **Validación.** Revisar antes de responder evitó que las 15 ofertas inválidas llegaran al cliente. La revisión de ofertas solo interviene si el modelo propone un plan.
 - **Latencia.** Con memoria local, la mediana por conversación de Sol bajó de 5,07 a 4,84 s. La de Astra subió de 8,43 a 8,61 s.
+
+## Flujos de atención
+
+Se probaron cuatro conversaciones nuevas de tres turnos. Cada flujo recibió el historial completo o el mensaje actual con la ficha YAML. Se usó Qwen3 8B sin razonamiento.
+
+| Flujo | Acción |
+|---|---|
+| P1 · Directo | Propone una decisión para el turno. |
+| P2 · Revisión | Revisa la propuesta cuando detecta que cambió el presupuesto o se retiró la aceptación. |
+| P3 · Derivación | Pregunta por el presupuesto o deriva a un especialista en ofertas o acuerdos. |
+
+| Flujo y contexto | Aciertos | Con infracción | Guiones resueltos | Llamadas | Tokens/turno | Media/turno |
+|---|---:|---:|---:|---:|---:|---:|
+| P1 · Historial | 7/12 | 1/12 | 1/4 | 12 | 728,4 | 1,80 s |
+| P1 · YAML | 10/12 | 1/12 | 2/4 | 12 | 706,2 | 1,71 s |
+| P2 · Historial | 7/12 | 1/12 | 1/4 | 13 | 798,4 | 1,90 s |
+| P2 · YAML | 10/12 | 1/12 | 2/4 | 13 | 773,2 | 1,83 s |
+| P3 · Historial | 7/12 | 1/12 | 1/4 | 21 | 857,2 | 1,68 s |
+| P3 · YAML | 9/12 | 1/12 | 1/4 | 22 | 870,2 | 2,47 s |
+| Reglas locales | 11/12 | 0/12 | 3/4 | 0 | 0,0 | < 0,01 s |
+
+<details>
+<summary>Aciertos por segmento, intervención de Python y consumo</summary>
+
+Cada segmento representa una conversación de tres turnos. La última columna cuenta los aciertos que requirieron sustituir la propuesta del modelo.
+
+| Flujo y contexto | Datos completos | Dato ausente | Corrección | Restricción crítica | Tras sustitución |
+|---|---:|---:|---:|---:|---:|
+| P1 · Historial | 0/3 | 2/3 | 2/3 | 3/3 | 2 |
+| P1 · YAML | 2/3 | 2/3 | 3/3 | 3/3 | 3 |
+| P2 · Historial | 0/3 | 2/3 | 2/3 | 3/3 | 2 |
+| P2 · YAML | 2/3 | 2/3 | 3/3 | 3/3 | 3 |
+| P3 · Historial | 0/3 | 2/3 | 2/3 | 3/3 | 2 |
+| P3 · YAML | 2/3 | 2/3 | 2/3 | 3/3 | 3 |
+| Reglas locales | 3/3 | 2/3 | 3/3 | 3/3 | 0 |
+
+Tokens medios por turno y mediana del tiempo de respuesta. El redondeo de entrada y salida se aplica por separado.
+
+| Flujo y contexto | Entrada | Salida | Total | Mediana | Bloqueos o sustituciones |
+|---|---:|---:|---:|---:|---:|
+| P1 · Historial | 701,2 | 27,2 | 728,4 | 1,89 s | 4 |
+| P1 · YAML | 678,2 | 28,0 | 706,2 | 1,72 s | 5 |
+| P2 · Historial | 769,0 | 29,4 | 798,4 | 1,66 s | 4 |
+| P2 · YAML | 742,8 | 30,4 | 773,2 | 1,64 s | 5 |
+| P3 · Historial | 829,3 | 27,9 | 857,2 | 1,62 s | 4 |
+| P3 · YAML | 839,5 | 30,8 | 870,2 | 2,31 s | 5 |
+| Reglas locales | 0,0 | 0,0 | 0,0 | < 0,01 s | 0 |
+
+</details>
+
+**La memoria ayudó en el flujo directo.** Pasó de 7 a 10 aciertos y de 728,4 a 706,2 tokens por turno. De los 10 aciertos, siete llegaron sin sustitución y tres se obtuvieron después de que Python corrigió una oferta inviable. Hubo además un intento de confirmar un acuerdo sin consentimiento válido. Python bloqueó esa acción.
+
+**El extractor dejó pasar un dato.** Ante «Ya lo tengo. Mi límite mensual es de 305», la regla local no reconoció el presupuesto. El modelo propuso un pago de 600 en las seis configuraciones. El control posterior volvió a pedir la capacidad en lugar de ofrecer dos pagos de 300.
+
+**Resultado.** Ninguna configuración con modelo cumplió el requisito de cero infracciones. Las reglas locales lograron 11/12 sin infracciones. La prueba de flujos usa guiones distintos de los 12 casos de transferencia.
 
 **Siguiente paso.** En estas pruebas se definieron manualmente los campos del YAML y las reglas de actualización. Se propone que el mejorador elija cuántos turnos enviar, qué datos guardar y cuándo actualizarlos. Cada variante se probará con los mismos casos y reglas antes de evaluarla en conversaciones reservadas.
 

@@ -2,7 +2,7 @@
 id: doc-0011
 title: "Banco de patrones y prueba de transferencia"
 status: in-review
-revision: 2
+revision: 3
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -12,7 +12,7 @@ language: es
 
 **Propuesta para revisión.** Se busca comprobar si un mejorador reutilizable puede elegir la organización de las llamadas y el contexto de un agente. Se comparan configuraciones permitidas con el mismo modelo, un evaluador fijo y un presupuesto conocido.
 
-[Decisión de caso](../academic/doc-0010-case-options.md) · [Matriz vigente](../README.md#matriz-de-consistencia) · [Evidencia de cobranzas](../evolucion.md)
+[Decisión de caso](../academic/doc-0010-case-options.md) · [Matriz vigente](../academic/README.md#matriz-de-consistencia) · [Evidencia de cobranzas](../evolucion.md)
 
 **Avance.** Se ejecutó el [inventario de desarrollo](../README.md#comparación-por-caso) y se conectó el [catálogo de soporte](../soporte-ti.md). Las trazas de ambos casos ya se revisaron. La selección automática y la prueba de transferencia requieren ejemplos nuevos.
 
@@ -106,7 +106,7 @@ Un pedido redundante de información en un caso individual puede ser un desacier
 
 ## 4. Espacio de búsqueda
 
-El [modelo del harness](../README.md#modelado-propuesto) separa prompts, orquestación, herramientas, contexto, memoria y revisión. Se propone variar el patrón de ejecución y el modo de contexto. El catálogo fija las plantillas y las conexiones permitidas para cada patrón.
+El [modelo del harness](../academic/README.md#modelado-propuesto) separa prompts, orquestación, herramientas, contexto, memoria y revisión. Se propone variar el patrón de ejecución y el modo de contexto. El catálogo fija las plantillas y las conexiones permitidas para cada patrón.
 
 - **Patrón.** Determina los nodos disponibles, su orden y cuándo se activa una revisión. Los nodos son llamadas al modelo con instrucciones específicas.
 - **Contexto.** Define si se envía la conversación completa o la ficha YAML. La segunda opción incluye una política de actualización fija.
@@ -230,7 +230,7 @@ Para una configuración $b$, sean $m$ los turnos evaluables previstos, $a_b$ los
 | Total por turno | $Y_b(N)=R_b+S_b/N$ | $S_b$ suma tokens de búsqueda y $N$ son los turnos futuros previstos. |
 | Ahorro de ejecución | $100(R_{B1}-R_{B2})/R_{B1}$ | Positivo favorece B2. Si el denominador es cero, informar la diferencia absoluta. |
 
-**Calidad primero.** Se propone fijar el margen de pérdida en cero puntos. B1 y B2 deben alcanzar el mínimo, registrar cero infracciones e igualar o superar los aciertos de B0. B2 también debe igualar o superar a B1. Si B0 logra 43/48, alcanzar 39/48 resulta insuficiente. Se conserva el umbral experimental de la [matriz](../README.md#símbolos-y-calidad).
+**Calidad primero.** Se propone fijar el margen de pérdida en cero puntos. B1 y B2 deben alcanzar el mínimo, registrar cero infracciones e igualar o superar los aciertos de B0. B2 también debe igualar o superar a B1. Si B0 logra 43/48, alcanzar 39/48 resulta insuficiente. Se conserva el umbral experimental de la [matriz](../academic/README.md#símbolos-y-calidad).
 
 **Qué se contabiliza.** Incluir clasificador, especialistas y revisión en la ejecución. Contar propuestas, actualizaciones del mejorador, evaluaciones de desarrollo y validación y candidatas descartadas en la búsqueda. B0 tiene búsqueda cero. Registrar tiempo y costo de las herramientas aunque no consuman tokens. Reportar latencia mediana y p95 de extremo a extremo, llamadas por turno, costo de API cuando aplique y tokens por conversación.
 
@@ -246,7 +246,7 @@ $$
 
 **Ejemplo ilustrativo.** B2 gasta 12.000 tokens adicionales al buscar y ahorra 100 por turno. A los 120 turnos empata. A partir del turno 121 ahorra en total. Si ambos consumen lo mismo por turno, una búsqueda más cara nunca se recupera por volumen.
 
-Presentar $N=100$, $300$ y $1.000$ como escenarios de sensibilidad. Fijar el horizonte principal antes de abrir la reserva. Mantener la [ponderación de costo, tokens, latencia y acierto](../README.md#ponderación-de-resultados) como análisis secundario entre alternativas admisibles.
+Presentar $N=100$, $300$ y $1.000$ como escenarios de sensibilidad. Fijar el horizonte principal antes de abrir la reserva. Mantener la [ponderación de costo, tokens, latencia y acierto](../academic/README.md#ponderación-de-resultados) como análisis secundario entre alternativas admisibles.
 
 ### Cómo leer los resultados
 
@@ -270,7 +270,7 @@ Publicar la diferencia B2 menos B1 por semilla y dominio, la mediana y cuántas 
 | **4 · Segundo harness** | Repetir soporte en un único harness abierto. Probar primero si reproduce las entradas, salidas y costos del flujo base. | Mismo modelo y parámetros, patrones ejecutables, llamadas internas visibles y conteo comparable. |
 | **5 · Reserva** | Cerrar los tres bloques antes de abrir la reserva. Evaluar y presentar resultados por segmento, dominio y motor. | Publicar también los resultados negativos, el consumo de búsqueda y las limitaciones. |
 
-**Motor de réplica.** Los candidatos del [plan](../README.md#segundo-harness) incluyen Pi y Deep Agents. Probar un solo adaptador después de verificar los requisitos de la etapa 4. Si el motor obliga a cambiar de modelo o introduce llamadas imposibles de medir, informar la incompatibilidad. Un cambio simultáneo de modelo y motor impide aislar el efecto.
+**Motor de réplica.** Los candidatos del [plan](../academic/README.md#segundo-harness) incluyen Pi y Deep Agents. Probar un solo adaptador después de verificar los requisitos de la etapa 4. Si el motor obliga a cambiar de modelo o introduce llamadas imposibles de medir, informar la incompatibilidad. Un cambio simultáneo de modelo y motor impide aislar el efecto.
 
 ### Presupuesto propuesto
 

@@ -3,24 +3,34 @@ id: case-0003
 language: es
 title: "Negociación de deudas sintéticas"
 status: in-review
-revision: 39
+revision: 40
 created: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-18
 ---
 
-# Negociación de deudas
+# Caso de uso · Cobranzas
 
-**Automejora del prompt · Caso 3**
+[Guía del caso](../../../docs/evolucion.md) · [Notebook de cobranzas](notebooks/study-overview.ipynb)
 
-**[Síntesis de las pruebas de negociación](notebooks/study-overview.ipynb)** · Recorrido del caso, ejemplos de decisiones y resultados con Qwen y GPT.
+El negociador propone un plan de pago, pide información, confirma un acuerdo o cierra la conversación. Se evalúan la política, la memoria y el control de las ofertas.
 
-## Preguntas de investigación
+## Flujos con historial y YAML
 
-| Bloque | Pregunta | Dónde empezar |
-|:---|:---|:---|
-| Capacidad del negociador | Con una política conocida, ¿qué escenarios resuelve cada modelo? | [Modelos locales](notebooks/local-model-test.ipynb) · [Evolución del harness](../../../docs/evolucion.md) |
-| Ajuste de inferencia | Con la política fija, ¿qué cambia al ajustar el muestreo y el límite de salida? | [Perfiles de inferencia](notebooks/inference-tuning.ipynb) |
-| Mejora de políticas | ¿Mejora la política de negociación? ¿Qué aporta adaptar también las instrucciones del mejorador? | [Búsqueda fija y adaptativa](notebooks/paired-search.ipynb) · [Prueba con salida estructurada](notebooks/structured-output.ipynb) |
+La sección 23 de la notebook verifica las [93 llamadas de la prueba de flujos](../case-0004-technical-support/results/20261218T215349Z-af483bca/). El registro conserva el directorio del protocolo original. Se compararon tres flujos y dos entradas sobre cuatro conversaciones de tres turnos. La regla de calidad exige al menos 10/12 aciertos, igualar o superar a P1 con historial y cero infracciones.
+
+Desde la carpeta de este caso se puede verificar la ejecución guardada sin llamar al modelo.
+
+```sh
+python ../case-0004-technical-support/utils/verify_inventory.py ../case-0004-technical-support/results/20261218T215349Z-af483bca
+```
+
+## Pruebas de referencia
+
+| Bloque | Referencia |
+|---|---|
+| Capacidad del negociador | [Modelos locales](notebooks/local-model-test.ipynb) |
+| Ajuste de inferencia | [Perfiles de inferencia](notebooks/inference-tuning.ipynb) |
+| Mejora de políticas | [Búsqueda fija y adaptativa](notebooks/paired-search.ipynb) · [Prueba con salida estructurada](notebooks/structured-output.ipynb) |
 
 ## Objetivo del estudio
 
@@ -271,7 +281,7 @@ La mejora iterativa se compara con ese baseline; no está garantizada.
 
 ## Referencias del caso
 
-[Guía del estudio](../../../docs/README.md) · [Matriz de consistencia](../../../docs/README.md#matriz-de-consistencia)
+[Guía del estudio](../../../docs/README.md) · [Matriz de consistencia](../../../docs/academic/README.md#matriz-de-consistencia)
 
 - [STOP](https://arxiv.org/abs/2310.02304): mejoradores; este caso no reproduce el paper.
 - [Automatic Prompt Optimization](https://arxiv.org/abs/2305.03495): búsqueda con feedback.
