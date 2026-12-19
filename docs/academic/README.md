@@ -1,6 +1,14 @@
 # Fundamentos del estudio
 
-[Docs](../README.md) · [Matriz de consistencia](#matriz-de-consistencia) · [Variables](#símbolos-y-calidad) · [Modelo](#modelo-del-harness) · [Medición](#cómo-se-mide) · [Cronograma](#cronograma)
+[Docs](../README.md)
+
+| Sección | Contenido |
+|---|---|
+| [Matriz de consistencia](#matriz-de-consistencia) | Problemas, objetivos e hipótesis. |
+| [Variables](#símbolos-y-calidad) | Definición, ejemplo y criterio de calidad. |
+| [Modelo del harness](#modelo-del-harness) | Ejecución, evaluación y selección de instrucciones. |
+| [Medición](#cómo-se-mide) | Calidad, consumo, latencia y ponderación. |
+| [Cronograma](#cronograma) | Actividades y entregables por sprint. |
 
 El **harness** es el software que organiza las instrucciones, los datos, las llamadas al modelo y el uso de herramientas. El modelo de lenguaje (LLM) propone una acción. El sistema aplica los controles y devuelve la respuesta.
 
@@ -223,6 +231,16 @@ El contexto incluye el historial completo o una ficha YAML con los datos conocid
 | Latencia media | $\bar{t}=\sum_{j=1}^m t_j/m$ | 0,870 s por turno. Cada $t_j$ mide el tiempo desde la lectura del mensaje hasta preparar la respuesta. |
 
 En cada prueba se exigen al menos 10 aciertos en 12 turnos, igualar o superar a P1 con historial y registrar cero infracciones. Un guion queda resuelto si se aciertan sus tres turnos. El indicador de aciertos mide el sistema completo, incluidas las correcciones de Python.
+
+**Precisión por acción en soporte.** Se revisa la propuesta del agente antes del control de Python. Para una acción $k$, se cuentan las propuestas que coinciden con la acción esperada ($VP_k$) y las que corresponden a otra acción ($FP_k$).
+
+$$
+\mathrm{Precisión}_k = 100\,\frac{VP_k}{VP_k+FP_k}
+$$
+
+Si el agente nunca propone esa acción, la precisión queda sin calcular. Con P3 y YAML se propuso registrar un incidente cinco veces. El guion pedía registrarlo en cuatro y preguntar por el alcance en una. La precisión al proponer un registro fue de **4/5 (80 %)**. Python corrigió el quinto caso. El sistema acertó los 12 turnos.
+
+Esta medición complementa el análisis de errores. La selección conserva el criterio de calidad definido para la prueba.
 
 ### Ponderación de resultados
 

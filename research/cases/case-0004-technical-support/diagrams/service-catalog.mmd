@@ -1,20 +1,43 @@
-%%{init: {"theme": "base", "themeVariables": {"background":"transparent","fontFamily":"Arial","fontSize":"15px","actorBkg":"#EAF2FA","actorBorder":"#6D879C","actorTextColor":"#183950","signalColor":"#48728B","signalTextColor":"#183950","noteBkgColor":"#E2F2EB","noteTextColor":"#12453E","noteBorderColor":"#75A79B"}, "sequence":{"mirrorActors":false,"actorMargin":38,"width":138,"height":74,"messageMargin":24}}}%%
+---
+config:
+  theme: base
+  themeVariables:
+    background: transparent
+    fontFamily: Arial
+    fontSize: 16px
+    actorBkg: "#eef5fb"
+    actorBorder: "#81a1b8"
+    actorTextColor: "#183950"
+    signalColor: "#38627c"
+    signalTextColor: "#183950"
+    noteBkgColor: "#e0f4ed"
+    noteTextColor: "#0b493e"
+    noteBorderColor: "#78b8a4"
+  sequence:
+    actorMargin: 60
+    messageMargin: 19
+    noteMargin: 8
+    mirrorActors: false
+    height: 52
+    width: 154
+    useMaxWidth: true
+---
 sequenceDiagram
     actor U as Usuario
-    participant A as Agente simulado
-    participant G as Control local
+    participant H as Catálogo TI
     participant T as Trello simulado
-    U->>A: No puedo usar la VPN
-    A->>G: Solicita un ticket
-    G-->>U: ¿A quién afecta?
-    U->>A: Solo a mí, sin alternativa
-    A->>G: Registrar falla individual
-    G->>T: POST · Crear tarjeta
-    T-->>G: Identificador de tarjeta
-    G-->>U: T-017 · Prioridad media
-    U->>A: Afecta a toda la sede
-    A->>G: Escalar T-017
-    G->>T: PUT · Misma tarjeta
-    T-->>G: Cambio verificado
-    G-->>U: T-017 · Prioridad crítica
-    Note over G,T: Una tarjeta, dos versiones
+    U->>H: 1 · La VPN no conecta
+    H-->>U: ¿A quién afecta?
+    U->>H: 2 · Solo a mí. No puedo trabajar
+    H->>T: Crear tarjeta · POST
+    H-->>U: T-017 · Prioridad media
+    U->>H: 3 · Volver a registrar la falla
+    H-->>U: T-017 ya existe
+    U->>H: 4 · Afecta a toda la sede
+    H->>T: Actualizar tarjeta · PUT
+    H-->>U: T-017 · Prioridad crítica
+    U->>H: 5 · La falla continúa
+    H-->>U: Se mantiene la prioridad
+    U->>H: 6 · Consultar el estado
+    H-->>U: T-017 sigue abierto
+    Note over H,T: Una tarjeta · Dos escrituras

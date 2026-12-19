@@ -2,7 +2,7 @@
 id: case-0004
 title: "Soporte técnico y patrones de ejecución"
 status: in-review
-revision: 5
+revision: 6
 created: 2026-12-18
 updated: 2026-12-18
 language: es
@@ -126,11 +126,10 @@ Para regenerar los JSON desde esta carpeta, ejecutar `python utils/catalog_examp
 
 El [diseño de la prueba](catalog/scenarios.yaml) se fijó antes de ejecutar. La [corrida del catálogo](catalog/results/20261218T223749Z-019766ed/) registró 100 llamadas, 46.117 tokens de entrada y 2.080 de salida. Los cuatro guiones nuevos se repitieron con los seis flujos y las reglas locales. El adaptador procesó el JSON de las tarjetas en memoria.
 
-Desde esta carpeta, el primer comando verifica la evidencia guardada sin ejecutar el modelo. El segundo genera las tres figuras de Docs.
+Desde esta carpeta, el siguiente comando verifica la evidencia sin ejecutar el modelo. La sección 9 de la [notebook](notebooks/pattern-inventory.ipynb) calcula la precisión por acción y genera los gráficos con esos registros.
 
 ```sh
 python utils/catalog_run.py
-python utils/catalog_figures.py
 ```
 
 Para repetir la inferencia local, usar `python utils/catalog_run.py --run` con el árbol limpio y el modelo en caché. Los límites por corrida son 120 llamadas, 240.000 tokens y una hora. Se guarda un registro nuevo en `runs/`. Las verificaciones comparan las fuentes con las versiones usadas en cada ejecución.
